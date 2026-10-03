@@ -30,6 +30,15 @@ public class StudentProfile {
     @Column(name = "current_semester")
     private int currentSemester = 1;
 
+    @Column(name = "department", length = 100)
+    private String department;
+
+    @Column(name = "section_name", length = 20)
+    private String sectionName;
+
+    @Column(name = "profile_image_url", length = 500)
+    private String profileImageUrl;
+
     @Column(name = "academic_status", length = 50)
     private String academicStatus = "ENROLLED";
 
@@ -71,6 +80,15 @@ public class StudentProfile {
 
     public int getCurrentSemester() { return currentSemester; }
     public void setCurrentSemester(int currentSemester) { this.currentSemester = currentSemester; }
+
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+
+    public String getSectionName() { return sectionName; }
+    public void setSectionName(String sectionName) { this.sectionName = sectionName; }
+
+    public String getProfileImageUrl() { return profileImageUrl; }
+    public void setProfileImageUrl(String profileImageUrl) { this.profileImageUrl = profileImageUrl; }
 
     public String getAcademicStatus() { return academicStatus; }
     public void setAcademicStatus(String academicStatus) { this.academicStatus = academicStatus; }

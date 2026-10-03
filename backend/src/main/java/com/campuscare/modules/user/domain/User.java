@@ -1,11 +1,18 @@
 package com.campuscare.modules.user.domain;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "users")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class User {
 
     @Id
@@ -27,15 +34,18 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "account_status", nullable = false, length = 50)
+    @Builder.Default
     private AccountStatus accountStatus = AccountStatus.PENDING_VERIFICATION;
 
     @Column(name = "is_two_factor_enabled")
+    @Builder.Default
     private boolean twoFactorEnabled = false;
 
     @Column(name = "two_factor_secret_encrypted")
     private String twoFactorSecretEncrypted;
 
     @Column(name = "failed_login_count")
+    @Builder.Default
     private int failedLoginCount = 0;
 
     @Column(name = "lockout_until")
@@ -45,9 +55,11 @@ public class User {
     private Instant lastLoginAt;
 
     @Column(name = "created_at", nullable = false, updatable = false)
+    @Builder.Default
     private Instant createdAt = Instant.now();
 
     @Column(name = "updated_at", nullable = false)
+    @Builder.Default
     private Instant updatedAt = Instant.now();
 
     @PrePersist

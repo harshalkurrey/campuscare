@@ -23,10 +23,46 @@ public class UserController {
 
     private final AuthService authService;
     private final LoginHistoryRepository loginHistoryRepository;
+    private final com.campuscare.modules.user.service.ProfileService profileService;
 
-    public UserController(AuthService authService, LoginHistoryRepository loginHistoryRepository) {
+    public UserController(AuthService authService, LoginHistoryRepository loginHistoryRepository, com.campuscare.modules.user.service.ProfileService profileService) {
         this.authService = authService;
         this.loginHistoryRepository = loginHistoryRepository;
+        this.profileService = profileService;
+    }
+
+    @GetMapping("/students/{userId}")
+    @PreAuthorize("@resourceSecurity.isOwner(authentication, #userId) or hasAnyRole('FACULTY', 'ADMIN')")
+    @Operation(summary = "Get Student Profile", description = "Retrieves student profile by user ID with IDOR protection")
+    public ResponseEntity<ApiResponse<com.campuscare.modules.user.dto.StudentProfileDto.Response>> getStudentProfile(
+            @PathVariable Long userId) {
+        return ResponseEntity.ok(ApiResponse.success(profileService.getStudentProfile(userId)));
+    }
+
+    @PutMapping("/students/{userId}")
+    @PreAuthorize("@resourceSecurity.isOwner(authentication, #userId) or hasRole('ADMIN')")
+    @Operation(summary = "Update Student Profile", description = "Updates student profile with IDOR protection")
+    public ResponseEntity<ApiResponse<com.campuscare.modules.user.dto.StudentProfileDto.Response>> updateStudentProfile(
+            @PathVariable Long userId,
+            @Valid @RequestBody com.campuscare.modules.user.dto.StudentProfileDto.UpdateRequest request) {
+        return ResponseEntity.ok(ApiResponse.success("Profile updated successfully", profileService.updateStudentProfile(userId, request)));
+    }
+
+    @GetMapping("/faculty/{userId}")
+    @PreAuthorize("@resourceSecurity.isOwner(authentication, #userId) or hasAnyRole('FACULTY', 'ADMIN')")
+    @Operation(summary = "Get Faculty Profile", description = "Retrieves faculty profile by user ID")
+    public ResponseEntity<ApiResponse<com.campuscare.modules.user.dto.FacultyProfileDto.Response>> getFacultyProfile(
+            @PathVariable Long userId) {
+        return ResponseEntity.ok(ApiResponse.success(profileService.getFacultyProfile(userId)));
+    }
+
+    @PutMapping("/faculty/{userId}")
+    @PreAuthorize("@resourceSecurity.isOwner(authentication, #userId) or hasRole('ADMIN')")
+    @Operation(summary = "Update Faculty Profile", description = "Updates faculty profile with IDOR protection")
+    public ResponseEntity<ApiResponse<com.campuscare.modules.user.dto.FacultyProfileDto.Response>> updateFacultyProfile(
+            @PathVariable Long userId,
+            @Valid @RequestBody com.campuscare.modules.user.dto.FacultyProfileDto.UpdateRequest request) {
+        return ResponseEntity.ok(ApiResponse.success("Profile updated successfully", profileService.updateFacultyProfile(userId, request)));
     }
 
     @GetMapping("/me")

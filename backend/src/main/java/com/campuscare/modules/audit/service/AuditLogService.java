@@ -39,4 +39,8 @@ public class AuditLogService {
             log.error("Failed to write audit log entry: {}", e.getMessage());
         }
     }
+
+    public void log(String actionVerb, String targetResource, String details) {
+        recordEvent(null, null, actionVerb, targetResource, "INTERNAL", null, details);
+    }
 }
