@@ -1,0 +1,9 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+logging:
+  level:
+    com.campuscare: DEBUG
+    org.hibernate.SQL: false
