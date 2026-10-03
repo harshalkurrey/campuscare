@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { useAuthStore } from '../auth/store/auth.store';
-import { ShieldCheck, ShieldAlert, KeyRound, Key, LogOut, CheckCircle2, Lock, QrCode } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, KeyRound, Key, LogOut, CheckCircle2, Lock, QrCode, MessageSquareText, Shield } from 'lucide-react';
 import { ChangePasswordModal } from '../auth/components/ChangePasswordModal';
 import { authApiService } from '../auth/services/auth.service';
 import type { TotpSetupResponseData } from '../../types/auth.types';
+import { ComplaintDashboardView } from '../complaint/ComplaintDashboardView';
 
 export const AdminPortal: React.FC = () => {
   const { user, setUser, logout, logoutAll } = useAuthStore();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState<'grievances' | 'security'>('grievances');
 
   const handleLogout = async () => {
     setActionLoading(true);
@@ -71,7 +73,7 @@ export const AdminPortal: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-6 lg:p-8">
-      <div className="max-w-5xl mx-auto space-y-6">
+      <div className="max-w-6xl mx-auto space-y-6">
         {/* Navigation / Header */}
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl backdrop-blur-xl">
           <div className="flex items-center gap-4">
@@ -108,8 +110,43 @@ export const AdminPortal: React.FC = () => {
           </div>
         </header>
 
-        {/* 2FA & Security Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Tab Navigation */}
+        <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+          <button
+            onClick={() => setActiveTab('grievances')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+              activeTab === 'grievances'
+                ? 'bg-amber-600 text-slate-950 shadow-lg shadow-amber-600/20'
+                : 'text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent'
+            }`}
+          >
+            <MessageSquareText className="w-4 h-4" />
+            Grievances Triage & Analytics
+          </button>
+          <button
+            onClick={() => setActiveTab('security')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+              activeTab === 'security'
+                ? 'bg-amber-600 text-slate-950 shadow-lg shadow-amber-600/20'
+                : 'text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent'
+            }`}
+          >
+            <Shield className="w-4 h-4" />
+            Security & 2FA Configuration
+          </button>
+        </div>
+
+        {/* Tab Content */}
+        {activeTab === 'grievances' && (
+          <div className="pt-2">
+            <ComplaintDashboardView isAdmin={true} />
+          </div>
+        )}
+
+        {activeTab === 'security' && (
+          <div className="space-y-6">
+            {/* 2FA & Security Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Admin 2FA Management */}
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-lg">
             <div className="flex items-center gap-3 mb-4">
@@ -266,6 +303,8 @@ export const AdminPortal: React.FC = () => {
             )}
           </div>
         </div>
+          </div>
+        )}
       </div>
 
       <ChangePasswordModal

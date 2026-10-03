@@ -1,10 +1,17 @@
 package com.campuscare.modules.user.domain;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+
 import java.time.Instant;
 
 @Entity
 @Table(name = "student_profiles")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class StudentProfile {
 
     @Id
@@ -28,6 +35,7 @@ public class StudentProfile {
     private String phoneNumber;
 
     @Column(name = "current_semester")
+    @Builder.Default
     private int currentSemester = 1;
 
     @Column(name = "department", length = 100)
@@ -40,12 +48,15 @@ public class StudentProfile {
     private String profileImageUrl;
 
     @Column(name = "academic_status", length = 50)
+    @Builder.Default
     private String academicStatus = "ENROLLED";
 
     @Column(name = "created_at", nullable = false, updatable = false)
+    @Builder.Default
     private Instant createdAt = Instant.now();
 
     @Column(name = "updated_at", nullable = false)
+    @Builder.Default
     private Instant updatedAt = Instant.now();
 
     @PrePersist

@@ -59,6 +59,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ApiErrorResponse> handleForbiddenException(
+            ForbiddenException ex, HttpServletRequest request) {
+        
+        String requestId = getOrGenerateRequestId(request);
+        ApiErrorResponse error = new ApiErrorResponse("FORBIDDEN", ex.getMessage());
+        error.setRequestId(requestId);
+
+        log.warn("[{}] Forbidden action: {}", requestId, ex.getMessage());
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiErrorResponse> handleAccessDeniedException(
             AccessDeniedException ex, HttpServletRequest request) {
