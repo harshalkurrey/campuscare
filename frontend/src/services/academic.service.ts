@@ -232,10 +232,10 @@ export const academicService = {
   },
 
   markNotificationAsRead: async (id: number) => {
-    await apiClient.put<ApiResponse<void>>(`/notifications/${id}/read`);
+    await apiClient.patch<ApiResponse<void>>(`/notifications/${id}/read`);
   },
 
   markAllNotificationsAsRead: async () => {
-    await apiClient.put<ApiResponse<void>>('/notifications/mark-all-read');
+    await apiClient.patch<ApiResponse<void>>('/notifications/read-all');
   },
 };
