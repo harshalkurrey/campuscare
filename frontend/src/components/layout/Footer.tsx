@@ -1,6 +1,8 @@
 import React from 'react';
 import { ShieldCheck, Server, Database, Code2 } from 'lucide-react';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 py-12 text-sm text-zinc-600 dark:text-zinc-400">
@@ -55,7 +57,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-zinc-200 dark:border-zinc-800 text-xs text-center text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span>© {new Date().getFullYear()} Campus Care SaaS Platform. All rights reserved.</span>
+        <span>© {CURRENT_YEAR} Campus Care SaaS Platform. All rights reserved.</span>
         <span>Version 1.0.0-PROD-FOUNDATION</span>
       </div>
     </footer>
