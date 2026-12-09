@@ -213,6 +213,7 @@ async function issueEmailOtp({ email, name }) {
     otpHash: hashOtp(normalized, otp),
     expiresAt,
     attempts: 0,
+    verified: false,
   });
 
   const { subject, text, html } = buildOtpEmailContent({ name, otp });
@@ -278,9 +279,14 @@ async function issueEmailOtp({ email, name }) {
 
 /**
  * Verifies a 6-digit OTP against the stored hash, enforcing expiry (5m) and max attempts (5).
- * Set `consume: true` during account creation to invalidate the OTP after verification.
+ * `markVerified` records that the user completed the verification step; `requireVerified`
+ * prevents account creation from bypassing that step. Consume the record after account creation.
  */
-function verifyOtp(rawEmail, rawOtp, { consume = true } = {}) {
+function verifyOtp(
+  rawEmail,
+  rawOtp,
+  { consume = true, markVerified = false, requireVerified = false } = {}
+) {
   pruneExpiredOtps();
 
   const normalized = normalizeEmail(rawEmail);
@@ -309,6 +315,13 @@ function verifyOtp(rawEmail, rawOtp, { consume = true } = {}) {
     };
   }
 
+  if (requireVerified && !entry.verified) {
+    return {
+      ok: false,
+      error: 'Please verify the email OTP before creating an account.',
+    };
+  }
+
   const candidateBuf = Buffer.from(hashOtp(normalized, String(rawOtp || '').trim()), 'hex');
   const storedBuf = Buffer.from(entry.otpHash, 'hex');
   const matches =
@@ -329,6 +342,10 @@ function verifyOtp(rawEmail, rawOtp, { consume = true } = {}) {
       ok: false,
       error: `Invalid verification OTP. ${remaining} attempt${remaining === 1 ? '' : 's'} remaining.`,
     };
+  }
+
+  if (markVerified) {
+    entry.verified = true;
   }
 
   if (consume) {

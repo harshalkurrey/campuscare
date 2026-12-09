@@ -87,6 +87,11 @@ export function AuthProvider({ children }) {
     return data;
   }, []);
 
+  const verifyOtp = useCallback(async (payload) => {
+    const { data } = await apiClient.post('/auth/verify-otp', payload);
+    return data;
+  }, []);
+
   const register = useCallback(async (payload) => {
     const { data } = await apiClient.post('/auth/register', payload);
     localStorage.setItem(TOKEN_STORAGE_KEY, data.token);
@@ -114,6 +119,7 @@ export function AuthProvider({ children }) {
       login,
       loginWithGoogle,
       sendOtp,
+      verifyOtp,
       register,
       updateProfile,
       logout,
@@ -126,6 +132,7 @@ export function AuthProvider({ children }) {
       login,
       loginWithGoogle,
       sendOtp,
+      verifyOtp,
       register,
       updateProfile,
       logout,

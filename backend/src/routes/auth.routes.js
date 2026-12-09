@@ -89,7 +89,10 @@ router.post('/verify-otp', async (req, res, next) => {
       });
     }
 
-    const otpCheck = verifyOtp(emailCheck.email, cleanOtp, { consume: false });
+    const otpCheck = verifyOtp(emailCheck.email, cleanOtp, {
+      consume: false,
+      markVerified: true,
+    });
     if (!otpCheck.ok) {
       return res.status(400).json({ error: otpCheck.error });
     }
@@ -163,7 +166,10 @@ router.post('/register', async (req, res, next) => {
         .json({ error: 'An account with this email already exists' });
     }
 
-    const otpCheck = verifyOtp(emailCheck.email, cleanOtp, { consume: true });
+    const otpCheck = verifyOtp(emailCheck.email, cleanOtp, {
+      consume: false,
+      requireVerified: true,
+    });
     if (!otpCheck.ok) {
       return res.status(400).json({ error: otpCheck.error });
     }
@@ -180,6 +186,11 @@ router.post('/register', async (req, res, next) => {
         phone: normalizeOptionalString(phone),
         isVerified: true,
       },
+    });
+
+    verifyOtp(emailCheck.email, cleanOtp, {
+      consume: true,
+      requireVerified: true,
     });
 
     const token = signAccessToken(user);
