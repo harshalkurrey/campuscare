@@ -20,6 +20,10 @@ services:
         sync: false
       - key: FRONTEND_URL
         sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SENDER_EMAIL
+        sync: false
       - key: SMTP_EMAIL
         sync: false
       - key: SMTP_PASS

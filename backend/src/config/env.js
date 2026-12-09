@@ -53,6 +53,8 @@ const env = {
   wildcardCors,
   normalizeOrigin,
   googleClientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
+  brevoApiKey: (process.env.BREVO_API_KEY || '').trim(),
+  senderEmail: (process.env.SENDER_EMAIL || '').trim(),
   smtpEmail: (process.env.SMTP_EMAIL || '').trim(),
   smtpPass: (process.env.SMTP_PASS || '').trim(),
 };
