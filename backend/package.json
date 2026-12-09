@@ -1,0 +1,30 @@
+{
+  "name": "campus-care-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Campus Care (College Complaint & Grievance Management Platform)",
+  "main": "server.js",
+  "scripts": {
+    "build": "npm install && npx prisma generate && npx prisma db push",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "node prisma/seed.js"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "google-auth-library": "^11.4.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3"
+  }
+}

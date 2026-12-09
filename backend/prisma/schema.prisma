@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  STAFF
+  HOD
+  ADMIN
+  DIRECTOR
+}
+
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum Status {
+  SUBMITTED
+  UNDER_REVIEW
+  AWAITING_ASSIGNMENT
+  ASSIGNED
+  IN_PROGRESS
+  AWAITING_STUDENT_RESPONSE
+  ESCALATED
+  RESOLVED
+  APPEAL_SUBMITTED
+  REOPENED
+  CLOSED
+  REJECTED
+}
+
+model User {
+  id                  String         @id @default(uuid())
+  name                String
+  email               String         @unique
+  password            String?
+  role                Role           @default(STUDENT)
+  department          String?
+  avatarUrl           String?
+  googleId            String?        @unique
+  isVerified          Boolean        @default(true)
+  phone               String?
+  createdAt           DateTime       @default(now())
+  submittedComplaints Complaint[]    @relation("StudentComplaints")
+  assignedComplaints  Complaint[]    @relation("AssignedComplaints")
+  messages            Message[]
+  notifications       Notification[]
+
+  @@index([role])
+  @@index([department])
+}
+
+model Complaint {
+  id             String       @id @default(uuid())
+  complaintCode  String       @unique
+  trackingSecret String
+  recoveryCode   String       @unique
+  title          String
+  description    String
+  category       String
+  department     String
+  priority       Priority     @default(NORMAL)
+  status         Status       @default(SUBMITTED)
+  slaDeadline    DateTime     @default(now())
+  isSensitive    Boolean      @default(false)
+  resolutionNote String?
+  resolvedAt     DateTime?
+  appealReason   String?
+  appealedAt     DateTime?
+  studentId      String
+  student        User         @relation("StudentComplaints", fields: [studentId], references: [id], onDelete: Cascade)
+  assignedToId   String?
+  assignedTo     User?        @relation("AssignedComplaints", fields: [assignedToId], references: [id], onDelete: SetNull)
+  attachments    Attachment[]
+  messages       Message[]
+  auditLogs      AuditLog[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([studentId])
+  @@index([assignedToId])
+  @@index([department])
+  @@index([status])
+  @@index([priority])
+  @@index([slaDeadline])
+}
+
+model Attachment {
+  id          String    @id @default(uuid())
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  fileName    String
+  fileUrl     String
+  fileType    String
+  fileSize    Int
+  uploadedAt  DateTime  @default(now())
+
+  @@index([complaintId])
+}
+
+model Message {
+  id             String    @id @default(uuid())
+  complaintId    String
+  complaint      Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User      @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  senderRole     Role
+  senderName     String
+  content        String
+  isInternalNote Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+
+  @@index([complaintId, createdAt])
+}
+
+model AuditLog {
+  id          String    @id @default(uuid())
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  actorName   String
+  actorRole   String
+  action      String
+  createdAt   DateTime  @default(now())
+
+  @@index([complaintId, createdAt])
+}
+
+model Notification {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String
+  message       String
+  complaintCode String?
+  isRead        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@index([userId, isRead, createdAt])
+}
