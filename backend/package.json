@@ -22,7 +22,8 @@
     "express": "^4.21.2",
     "google-auth-library": "^11.4.0",
     "jsonwebtoken": "^9.0.2",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.5"
   },
   "devDependencies": {
     "prisma": "^6.19.3"

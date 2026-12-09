@@ -20,3 +20,7 @@ services:
         sync: false
       - key: FRONTEND_URL
         sync: false
+      - key: SMTP_EMAIL
+        sync: false
+      - key: SMTP_PASS
+        sync: false

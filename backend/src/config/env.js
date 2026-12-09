@@ -53,6 +53,8 @@ const env = {
   wildcardCors,
   normalizeOrigin,
   googleClientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
+  smtpEmail: (process.env.SMTP_EMAIL || '').trim(),
+  smtpPass: (process.env.SMTP_PASS || '').trim(),
 };
 
 module.exports = env;
