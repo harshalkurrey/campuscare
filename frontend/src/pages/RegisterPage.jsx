@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import {
   AlertCircle,
-  ArrowLeft,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -31,13 +30,68 @@ const REGISTER_ROLES = [
   ROLES.DIRECTOR,
 ];
 
-const RESEND_COOLDOWN_SECONDS = 60;
+const RESEND_COOLDOWN_SECONDS = 30;
+const RFC_EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const BLOCKED_FAKE_DOMAINS = new Set([
+  'test.com',
+  'example.com',
+  'mailinator.com',
+  'tempmail.com',
+  'fake.com',
+]);
+
+function checkEmailValidity(rawEmail) {
+  const normalized = String(rawEmail || '')
+    .trim()
+    .toLowerCase();
+
+  if (!normalized) {
+    return { valid: false, normalized: '', reason: '' };
+  }
+
+  if (normalized.includes('..') || !RFC_EMAIL_REGEX.test(normalized)) {
+    return {
+      valid: false,
+      normalized,
+      reason: 'Enter a valid email address (e.g., name@rungta.org or name@gmail.com).',
+    };
+  }
+
+  const [localPart, domain] = normalized.split('@');
+  if (
+    !localPart ||
+    localPart.startsWith('.') ||
+    localPart.endsWith('.') ||
+    !domain ||
+    domain.startsWith('-') ||
+    domain.endsWith('-') ||
+    domain.startsWith('.') ||
+    domain.endsWith('.')
+  ) {
+    return {
+      valid: false,
+      normalized,
+      reason: 'Enter a valid email address.',
+    };
+  }
+
+  for (const blocked of BLOCKED_FAKE_DOMAINS) {
+    if (domain === blocked || domain.endsWith(`.${blocked}`)) {
+      return {
+        valid: false,
+        normalized,
+        reason: `Disposable/test domain "${blocked}" is not allowed.`,
+      };
+    }
+  }
+
+  return { valid: true, normalized, reason: '' };
+}
 
 export default function RegisterPage() {
   const { sendOtp, register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
-  const [step, setStep] = useState(1);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -46,13 +100,16 @@ export default function RegisterPage() {
   const [department, setDepartment] = useState('CSE');
 
   const [otp, setOtp] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpSentForEmail, setOtpSentForEmail] = useState('');
+  const [devOtpHint, setDevOtpHint] = useState('');
   const [resendSeconds, setResendSeconds] = useState(0);
-  const [otpInfo, setOtpInfo] = useState('');
-  const [fallbackLogged, setFallbackLogged] = useState(false);
 
+  const [sendingOtp, setSendingOtp] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [resending, setResending] = useState(false);
   const [error, setError] = useState('');
+
+  const emailValidation = useMemo(() => checkEmailValidity(email), [email]);
 
   useEffect(() => {
     if (resendSeconds <= 0) return undefined;
@@ -62,55 +119,62 @@ export default function RegisterPage() {
     return () => window.clearInterval(timer);
   }, [resendSeconds]);
 
-  const requestVerificationOtp = async () => {
-    const data = await sendOtp({
-      name: name.trim(),
-      email: email.trim(),
-      password,
-      role,
-    });
-    setOtpInfo(
-      data?.message || `Verification OTP sent to ${email.trim().toLowerCase()}.`
-    );
-    setFallbackLogged(Boolean(data?.fallbackLogged));
-    setResendSeconds(RESEND_COOLDOWN_SECONDS);
+  const handleEmailChange = (value) => {
+    setEmail(value);
+    const nextNormalized = value.trim().toLowerCase();
+    if (otpSent && nextNormalized !== otpSentForEmail) {
+      setOtpSent(false);
+      setOtpSentForEmail('');
+      setOtp('');
+      setDevOtpHint('');
+      setResendSeconds(0);
+    }
   };
 
-  const handleSendOtp = async (e) => {
-    e.preventDefault();
+  const handleSendOtp = async () => {
+    if (!emailValidation.valid || sendingOtp || submitting) {
+      if (emailValidation.reason) {
+        setError(emailValidation.reason);
+      }
+      return;
+    }
+
     setError('');
-    setSubmitting(true);
+    setSendingOtp(true);
     try {
-      await requestVerificationOtp();
+      const data = await sendOtp({
+        name: name.trim(),
+        email: emailValidation.normalized,
+      });
+      setOtpSent(true);
+      setOtpSentForEmail(emailValidation.normalized);
       setOtp('');
-      setStep(2);
+      setDevOtpHint(data?.devOtp ? String(data.devOtp) : '');
+      setResendSeconds(RESEND_COOLDOWN_SECONDS);
     } catch (err) {
       setError(getApiErrorMessage(err, 'Failed to send verification OTP'));
     } finally {
-      setSubmitting(false);
+      setSendingOtp(false);
     }
   };
 
-  const handleResendOtp = async () => {
-    if (resendSeconds > 0 || resending || submitting) return;
-    setError('');
-    setResending(true);
-    try {
-      await requestVerificationOtp();
-    } catch (err) {
-      setError(getApiErrorMessage(err, 'Failed to resend verification OTP'));
-    } finally {
-      setResending(false);
-    }
-  };
-
-  const handleVerifyAndRegister = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
+    if (!emailValidation.valid) {
+      setError(emailValidation.reason || 'Please enter a valid email address.');
+      return;
+    }
+
+    if (!otpSent || emailValidation.normalized !== otpSentForEmail) {
+      setError('Please click "Send OTP" and enter the 6-digit verification code.');
+      return;
+    }
+
     const cleanOtp = otp.trim();
     if (!/^\d{6}$/.test(cleanOtp)) {
-      setError('Please enter the 6-digit numeric verification code.');
+      setError('Please enter the 6-digit numeric OTP sent to your email.');
       return;
     }
 
@@ -118,7 +182,7 @@ export default function RegisterPage() {
     try {
       const user = await register({
         name: name.trim(),
-        email: email.trim(),
+        email: emailValidation.normalized,
         password,
         role,
         department: department || null,
@@ -126,7 +190,9 @@ export default function RegisterPage() {
       });
       navigate(getDashboardPath(user.role), { replace: true });
     } catch (err) {
-      setError(getApiErrorMessage(err, 'OTP verification or registration failed'));
+      setError(
+        getApiErrorMessage(err, 'Verification failed or OTP has expired.')
+      );
     } finally {
       setSubmitting(false);
     }
@@ -150,6 +216,16 @@ export default function RegisterPage() {
       setSubmitting(false);
     }
   };
+
+  const isSubmitReady =
+    name.trim().length >= 2 &&
+    emailValidation.valid &&
+    password.length >= 6 &&
+    Boolean(role) &&
+    otpSent &&
+    emailValidation.normalized === otpSentForEmail &&
+    /^\d{6}$/.test(otp) &&
+    !submitting;
 
   return (
     <AuthShell
@@ -198,39 +274,6 @@ export default function RegisterPage() {
         </div>
       </div>
 
-      <div className="mb-4 grid grid-cols-2 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-1">
-        <div
-          className={`flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-            step === 1
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-emerald-700'
-          }`}
-        >
-          <span className="tabular-nums inline-flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white">
-            1
-          </span>
-          <span>Account Details</span>
-        </div>
-        <div
-          className={`flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-            step === 2
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-slate-400'
-          }`}
-        >
-          <span
-            className={`tabular-nums inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold ${
-              step === 2
-                ? 'bg-[#1D4ED8] text-white'
-                : 'bg-slate-200 text-slate-600'
-            }`}
-          >
-            2
-          </span>
-          <span>Verify OTP</span>
-        </div>
-      </div>
-
       {error ? (
         <div
           role="alert"
@@ -241,259 +284,242 @@ export default function RegisterPage() {
         </div>
       ) : null}
 
-      {step === 1 ? (
-        <form onSubmit={handleSendOtp} className="space-y-4">
-          <div>
-            <label
-              htmlFor="reg-name"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-            >
-              Full Name
-            </label>
-            <input
-              id="reg-name"
-              type="text"
-              required
-              minLength={2}
-              autoComplete="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., Priya Nair"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
-            />
-          </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label
+            htmlFor="reg-name"
+            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          >
+            Full Name
+          </label>
+          <input
+            id="reg-name"
+            type="text"
+            required
+            minLength={2}
+            autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Harshal Kurrey"
+            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+          />
+        </div>
 
-          <div>
-            <label
-              htmlFor="reg-email"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-            >
-              Email Address
-            </label>
+        <div>
+          <label
+            htmlFor="reg-email"
+            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          >
+            Email Address
+          </label>
+          <div className="mt-1.5 flex items-stretch gap-2">
             <input
               id="reg-email"
               type="email"
               required
               autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@gmail.com or name@campuscare.edu"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+              onChange={(e) => handleEmailChange(e.target.value)}
+              placeholder="name@rungta.org or you@gmail.com"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
             />
-          </div>
-
-          <div>
-            <label
-              htmlFor="reg-password"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-            >
-              Password
-            </label>
-            <div className="relative mt-1.5">
-              <input
-                id="reg-password"
-                type={showPassword ? 'text' : 'password'}
-                required
-                minLength={6}
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 6 characters"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 top-2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-              >
-                {showPassword ? (
-                  <EyeOff className="h-4 w-4" />
-                ) : (
-                  <Eye className="h-4 w-4" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="reg-role"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-              >
-                Role
-              </label>
-              <select
-                id="reg-role"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
-              >
-                {REGISTER_ROLES.map((r) => (
-                  <option key={r} value={r}>
-                    {ROLE_LABELS[r]} ({r})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="reg-dept"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-              >
-                Department
-              </label>
-              <select
-                id="reg-dept"
-                value={department}
-                onChange={(e) => setDepartment(e.target.value)}
-                className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
-              >
-                <option value="">None / Central</option>
-                {DEPARTMENTS.map((dept) => (
-                  <option key={dept} value={dept}>
-                    {dept}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {submitting ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Sending Verification OTP...
-              </>
-            ) : (
-              <>
-                <Mail className="h-4 w-4" />
-                Send Verification OTP
-              </>
-            )}
-          </button>
-        </form>
-      ) : (
-        <form onSubmit={handleVerifyAndRegister} className="space-y-4">
-          <div
-            className={`rounded-lg border p-3 text-xs ${
-              fallbackLogged
-                ? 'border-amber-200 bg-amber-50/80 text-amber-900'
-                : 'border-emerald-200 bg-emerald-50/70 text-emerald-900'
-            }`}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2">
-                <CheckCircle2
-                  className={`mt-0.5 h-4 w-4 shrink-0 ${
-                    fallbackLogged ? 'text-amber-600' : 'text-emerald-600'
-                  }`}
-                />
-                <div>
-                  <p className="font-semibold">
-                    {fallbackLogged
-                      ? 'Local Dev OTP Fallback Active'
-                      : 'Verification Code Sent'}
-                  </p>
-                  <p className="mt-0.5 leading-relaxed opacity-90">
-                    {otpInfo || `Enter the 6-digit code sent to ${email.trim()}.`}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setError('');
-                  setStep(1);
-                }}
-                className="inline-flex shrink-0 items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold underline hover:bg-white/60"
-              >
-                <ArrowLeft className="h-3 w-3" />
-                Edit
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between">
-              <label
-                htmlFor="reg-otp"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-              >
-                6-Digit Verification OTP
-              </label>
-              <span className="text-[11px] font-medium text-slate-500">
-                Expires in 5 min
-              </span>
-            </div>
-            <input
-              id="reg-otp"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              required
-              autoFocus
-              value={otp}
-              onChange={(e) =>
-                setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))
-              }
-              placeholder="000000"
-              className="tabular-nums mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-center font-mono text-2xl font-bold tracking-[0.45em] text-slate-900 placeholder:text-slate-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting || otp.length !== 6}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {submitting ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Verifying & Creating Account...
-              </>
-            ) : (
-              <>
-                <KeyRound className="h-4 w-4" />
-                Verify & Create Account
-              </>
-            )}
-          </button>
-
-          <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
-            <span className="text-slate-600">
-              Didn&apos;t receive the code?
-            </span>
             <button
               type="button"
-              onClick={handleResendOtp}
-              disabled={resendSeconds > 0 || resending || submitting}
-              className="tabular-nums inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8] transition-colors hover:text-blue-800 disabled:cursor-not-allowed disabled:text-slate-400"
+              onClick={handleSendOtp}
+              disabled={
+                !emailValidation.valid ||
+                sendingOtp ||
+                submitting ||
+                (otpSent && resendSeconds > 0)
+              }
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
             >
-              {resending ? (
+              {sendingOtp ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   Sending...
                 </>
-              ) : resendSeconds > 0 ? (
-                <span>Resend OTP in {resendSeconds}s</span>
+              ) : otpSent && resendSeconds > 0 ? (
+                <span className="tabular-nums">Sent ({resendSeconds}s)</span>
               ) : (
                 <>
-                  <RefreshCw className="h-3.5 w-3.5" />
-                  Resend OTP
+                  <Mail className="h-3.5 w-3.5" />
+                  Send OTP
                 </>
               )}
             </button>
           </div>
-        </form>
-      )}
+          {email.trim() && !emailValidation.valid ? (
+            <p className="mt-1 text-[11px] font-medium text-rose-600">
+              {emailValidation.reason}
+            </p>
+          ) : null}
+        </div>
+
+        {otpSent ? (
+          <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+            <div className="flex items-start gap-2 text-xs text-emerald-900">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">
+                  6-digit verification code sent to {otpSentForEmail}
+                </p>
+                {devOtpHint ? (
+                  <p className="mt-1 font-mono text-[11px] text-amber-800">
+                    Local Dev OTP: <span className="font-bold">{devOtpHint}</span>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="reg-otp"
+                  className="block text-[11px] font-semibold uppercase tracking-wide text-slate-700"
+                >
+                  Enter 6-Digit OTP
+                </label>
+                <span className="text-[11px] font-medium text-slate-500">
+                  Valid for 5 min
+                </span>
+              </div>
+              <input
+                id="reg-otp"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                required
+                value={otp}
+                onChange={(e) =>
+                  setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))
+                }
+                placeholder="000000"
+                className="tabular-nums mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-center font-mono text-xl font-bold tracking-[0.45em] text-slate-900 placeholder:text-slate-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+              />
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-slate-600">
+                Didn&apos;t receive the code?
+              </span>
+              {resendSeconds > 0 ? (
+                <span className="tabular-nums font-medium text-slate-500">
+                  Resend available in {resendSeconds}s
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleSendOtp}
+                  disabled={sendingOtp || submitting || !emailValidation.valid}
+                  className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline disabled:cursor-not-allowed disabled:text-slate-400"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  Resend OTP
+                </button>
+              )}
+            </div>
+          </div>
+        ) : null}
+
+        <div>
+          <label
+            htmlFor="reg-password"
+            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          >
+            Password
+          </label>
+          <div className="relative mt-1.5">
+            <input
+              id="reg-password"
+              type={showPassword ? 'text' : 'password'}
+              required
+              minLength={6}
+              autoComplete="new-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Minimum 6 characters"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-2.5 top-2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="reg-role"
+              className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            >
+              Role
+            </label>
+            <select
+              id="reg-role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
+            >
+              {REGISTER_ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {ROLE_LABELS[r]} ({r})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="reg-dept"
+              className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            >
+              Department
+            </label>
+            <select
+              id="reg-dept"
+              value={department}
+              onChange={(e) => setDepartment(e.target.value)}
+              className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
+            >
+              <option value="">None / Central</option>
+              {DEPARTMENTS.map((dept) => (
+                <option key={dept} value={dept}>
+                  {dept}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={!isSubmitReady}
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Verifying & Creating Account...
+            </>
+          ) : (
+            <>
+              <KeyRound className="h-4 w-4" />
+              Verify & Create Account
+            </>
+          )}
+        </button>
+      </form>
 
       <p className="mt-6 border-t border-slate-200 pt-4 text-center text-xs text-slate-600">
         Already registered?{' '}

@@ -11,14 +11,13 @@ const {
   normalizeOptionalString,
 } = require('../utils/complaintHelpers');
 const {
+  validateEmail,
   issueEmailOtp,
-  verifyAndConsumeOtp,
+  verifyOtp,
 } = require('../utils/otpService');
 
 const router = express.Router();
 const googleClient = new OAuth2Client(env.googleClientId || undefined);
-const STRICT_EMAIL_REGEX =
-  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
 function signAccessToken(user) {
   return jwt.sign(
@@ -28,57 +27,17 @@ function signAccessToken(user) {
   );
 }
 
-function validateRegistrationInput(body = {}, { requireRole = true } = {}) {
-  const { name, email, password, role } = body;
-  const cleanName = typeof name === 'string' ? name.trim() : '';
-  const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-  const cleanPassword = typeof password === 'string' ? password : '';
-
-  if (!cleanName || cleanName.length < 2) {
-    return { error: 'Full name must be at least 2 characters long' };
-  }
-  if (!cleanEmail || !STRICT_EMAIL_REGEX.test(cleanEmail)) {
-    return { error: 'A valid email address is required' };
-  }
-  if (!cleanPassword || cleanPassword.length < 6) {
-    return { error: 'Password must be at least 6 characters long' };
-  }
-
-  const rawRole =
-    role !== undefined && role !== null ? String(role).trim().toUpperCase() : '';
-
-  if (requireRole && !rawRole) {
-    return { error: 'Role is required' };
-  }
-
-  const requestedRole = rawRole || ROLES.STUDENT;
-  if (!VALID_ROLES.includes(requestedRole)) {
-    return {
-      error: `Invalid role. Must be one of: ${VALID_ROLES.join(', ')}`,
-    };
-  }
-
-  return {
-    cleanName,
-    cleanEmail,
-    cleanPassword,
-    requestedRole,
-  };
-}
-
 router.post('/send-otp', async (req, res, next) => {
   try {
-    const validated = validateRegistrationInput(req.body || {}, {
-      requireRole: false,
-    });
-    if (validated.error) {
-      return res.status(400).json({ error: validated.error });
+    const { email, name } = req.body || {};
+    const emailCheck = validateEmail(email);
+
+    if (!emailCheck.valid) {
+      return res.status(400).json({ error: emailCheck.error });
     }
 
-    const { cleanName, cleanEmail } = validated;
-
     const existingUser = await prisma.user.findUnique({
-      where: { email: cleanEmail },
+      where: { email: emailCheck.email },
       select: { id: true },
     });
 
@@ -88,31 +47,31 @@ router.post('/send-otp', async (req, res, next) => {
         .json({ error: 'An account with this email already exists' });
     }
 
-    const otpResult = await issueEmailOtp({
-      email: cleanEmail,
-      name: cleanName,
+    const result = await issueEmailOtp({
+      email: emailCheck.email,
+      name: typeof name === 'string' ? name.trim() : '',
     });
 
-    return res.status(200).json({
-      message: otpResult.fallbackLogged
-        ? 'SMTP is not configured locally — 6-digit OTP logged to backend console (valid for 5 minutes).'
-        : `Verification OTP sent to ${cleanEmail} (valid for 5 minutes).`,
-      expiresInSeconds: otpResult.expiresInSeconds,
-      fallbackLogged: otpResult.fallbackLogged,
-    });
+    const payload = {
+      success: true,
+      message: '6-digit OTP sent to your email.',
+    };
+    if (result.devOtp !== undefined) {
+      payload.devOtp = result.devOtp;
+    }
+
+    return res.status(200).json(payload);
   } catch (err) {
     return next(err);
   }
 });
 
-router.post('/register', async (req, res, next) => {
+router.post('/verify-otp', async (req, res, next) => {
   try {
-    const { otp, department, phone } = req.body || {};
-    const validated = validateRegistrationInput(req.body || {}, {
-      requireRole: true,
-    });
-    if (validated.error) {
-      return res.status(400).json({ error: validated.error });
+    const { email, otp } = req.body || {};
+    const emailCheck = validateEmail(email);
+    if (!emailCheck.valid) {
+      return res.status(400).json({ error: emailCheck.error });
     }
 
     const cleanOtp =
@@ -122,14 +81,70 @@ router.post('/register', async (req, res, next) => {
 
     if (!/^\d{6}$/.test(cleanOtp)) {
       return res.status(400).json({
+        error: 'A valid 6-digit verification OTP is required.',
+      });
+    }
+
+    const otpCheck = verifyOtp(emailCheck.email, cleanOtp, { consume: false });
+    if (!otpCheck.ok) {
+      return res.status(400).json({ error: otpCheck.error });
+    }
+
+    return res.status(200).json({
+      success: true,
+      valid: true,
+      message: '6-digit OTP verified successfully.',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.post('/register', async (req, res, next) => {
+  try {
+    const { name, email, password, role, department, phone, otp } = req.body || {};
+
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    const emailCheck = validateEmail(email);
+    const cleanPassword = typeof password === 'string' ? password : '';
+    const cleanOtp =
+      typeof otp === 'string' || typeof otp === 'number'
+        ? String(otp).trim()
+        : '';
+
+    if (!cleanName || cleanName.length < 2) {
+      return res
+        .status(400)
+        .json({ error: 'Full name must be at least 2 characters long' });
+    }
+    if (!emailCheck.valid) {
+      return res.status(400).json({ error: emailCheck.error });
+    }
+    if (!cleanPassword || cleanPassword.length < 6) {
+      return res
+        .status(400)
+        .json({ error: 'Password must be at least 6 characters long' });
+    }
+
+    const rawRole =
+      role !== undefined && role !== null ? String(role).trim().toUpperCase() : '';
+    if (!rawRole) {
+      return res.status(400).json({ error: 'Role is required' });
+    }
+    if (!VALID_ROLES.includes(rawRole)) {
+      return res.status(400).json({
+        error: `Invalid role. Must be one of: ${VALID_ROLES.join(', ')}`,
+      });
+    }
+
+    if (!/^\d{6}$/.test(cleanOtp)) {
+      return res.status(400).json({
         error: 'A valid 6-digit email verification OTP is required',
       });
     }
 
-    const { cleanName, cleanEmail, cleanPassword, requestedRole } = validated;
-
     const existingUser = await prisma.user.findUnique({
-      where: { email: cleanEmail },
+      where: { email: emailCheck.email },
       select: { id: true },
     });
 
@@ -139,7 +154,7 @@ router.post('/register', async (req, res, next) => {
         .json({ error: 'An account with this email already exists' });
     }
 
-    const otpCheck = verifyAndConsumeOtp(cleanEmail, cleanOtp);
+    const otpCheck = verifyOtp(emailCheck.email, cleanOtp, { consume: true });
     if (!otpCheck.ok) {
       return res.status(400).json({ error: otpCheck.error });
     }
@@ -149,9 +164,9 @@ router.post('/register', async (req, res, next) => {
     const user = await prisma.user.create({
       data: {
         name: cleanName,
-        email: cleanEmail,
+        email: emailCheck.email,
         password: hashedPassword,
-        role: requestedRole,
+        role: rawRole,
         department: normalizeOptionalString(department),
         phone: normalizeOptionalString(phone),
         isVerified: true,
