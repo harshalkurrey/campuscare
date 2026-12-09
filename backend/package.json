@@ -9,7 +9,9 @@
     "dev": "node --watch server.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:seed": "node prisma/seed.js"
+    "prisma:seed": "node prisma/seed.js",
+    "users:cleanup": "node src/scripts/manageUsers.js cleanup-test-users",
+    "users:rotate-tokens": "node src/scripts/manageUsers.js rotate-tokens"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

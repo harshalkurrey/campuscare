@@ -9,11 +9,10 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import AuthShell from '../components/AuthShell';
 import { useAuth } from '../context/AuthContext';
-import { DEMO_ACCOUNTS, getDashboardPath } from '../constants/campus';
+import { getDashboardPath } from '../constants/campus';
 import { getApiErrorMessage } from '../api/client';
 
 export default function LoginPage() {
@@ -23,16 +22,8 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedDemo, setSelectedDemo] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-
-  const handleDemoFill = (account) => {
-    setEmail(account.email);
-    setPassword('123456');
-    setSelectedDemo(account.role);
-    setError('');
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -87,7 +78,7 @@ export default function LoginPage() {
             Sign in to Campus Care
           </h1>
           <p className="text-xs text-slate-500">
-            Access your role-scoped grievance dashboard
+            Enter your account credentials or continue with Google
           </p>
         </div>
       </div>
@@ -114,51 +105,6 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Compact 1-click Demo Role Pills */}
-      <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-            <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8]" />
-            Quick Demo Accounts
-          </span>
-          <span className="tabular-nums font-mono text-[11px] text-slate-500">
-            pass: 123456
-          </span>
-        </div>
-        <div className="mt-2.5 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
-          {DEMO_ACCOUNTS.map((acc) => {
-            const active = selectedDemo === acc.role;
-            return (
-              <button
-                key={acc.role}
-                type="button"
-                onClick={() => handleDemoFill(acc)}
-                className={`rounded-lg border px-2 py-1.5 text-xs font-semibold transition-all ${
-                  active
-                    ? 'border-[#0F172A] bg-[#0F172A] text-white ring-2 ring-slate-900/15'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-100'
-                }`}
-              >
-                {acc.label}
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-[11px] text-slate-500">
-          {selectedDemo ? (
-            <>
-              Loaded{' '}
-              <span className="font-mono font-semibold text-slate-900">
-                {email}
-              </span>{' '}
-              ({selectedDemo}).
-            </>
-          ) : (
-            'Click any role pill above to autofill demo credentials.'
-          )}
-        </p>
-      </div>
-
       {error ? (
         <div
           role="alert"
@@ -175,7 +121,7 @@ export default function LoginPage() {
             htmlFor="login-email"
             className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
           >
-            Institutional Email
+            Email Address
           </label>
           <div className="relative mt-1.5">
             <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -185,11 +131,8 @@ export default function LoginPage() {
               required
               autoComplete="email"
               value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setSelectedDemo(null);
-              }}
-              placeholder="name@campuscare.edu"
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@gmail.com or name@rungta.org"
               className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
             />
           </div>
@@ -246,12 +189,12 @@ export default function LoginPage() {
       </form>
 
       <p className="mt-6 border-t border-slate-200 pt-4 text-center text-xs text-slate-600">
-        New student or need a test account?{' '}
+        New student?{' '}
         <Link
           to="/register"
           className="font-semibold text-[#1D4ED8] hover:underline"
         >
-          Create an account
+          Create a verified account
         </Link>
       </p>
     </AuthShell>

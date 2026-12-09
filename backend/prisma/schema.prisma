@@ -48,6 +48,7 @@ model User {
   googleId            String?        @unique
   isVerified          Boolean        @default(true)
   phone               String?
+  tokenVersion        Int            @default(1)
   createdAt           DateTime       @default(now())
   submittedComplaints Complaint[]    @relation("StudentComplaints")
   assignedComplaints  Complaint[]    @relation("AssignedComplaints")

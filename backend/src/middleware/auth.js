@@ -30,6 +30,7 @@ async function authenticate(req, res, next) {
         avatarUrl: true,
         isVerified: true,
         phone: true,
+        tokenVersion: true,
         createdAt: true,
       },
     });
@@ -38,7 +39,17 @@ async function authenticate(req, res, next) {
       return res.status(401).json({ error: 'User no longer exists' });
     }
 
-    req.user = user;
+    if (
+      typeof decoded.tokenVersion !== 'number' ||
+      decoded.tokenVersion !== user.tokenVersion
+    ) {
+      return res.status(401).json({
+        error: 'Session has been revoked. Please sign in again.',
+      });
+    }
+
+    const { tokenVersion: _tokenVersion, ...safeUser } = user;
+    req.user = safeUser;
     return next();
   } catch (err) {
     if (err.name === 'TokenExpiredError') {

@@ -21,7 +21,11 @@ const googleClient = new OAuth2Client(env.googleClientId || undefined);
 
 function signAccessToken(user) {
   return jwt.sign(
-    { userId: user.id, role: user.role },
+    {
+      userId: user.id,
+      role: user.role,
+      tokenVersion: user.tokenVersion ?? 1,
+    },
     env.jwtSecret,
     { expiresIn: env.jwtExpiresIn }
   );
@@ -127,13 +131,18 @@ router.post('/register', async (req, res, next) => {
     }
 
     const rawRole =
-      role !== undefined && role !== null ? String(role).trim().toUpperCase() : '';
-    if (!rawRole) {
-      return res.status(400).json({ error: 'Role is required' });
-    }
+      role !== undefined && role !== null && String(role).trim() !== ''
+        ? String(role).trim().toUpperCase()
+        : ROLES.STUDENT;
+
     if (!VALID_ROLES.includes(rawRole)) {
       return res.status(400).json({
         error: `Invalid role. Must be one of: ${VALID_ROLES.join(', ')}`,
+      });
+    }
+    if (rawRole !== ROLES.STUDENT) {
+      return res.status(403).json({
+        error: 'Public registration is restricted to Student accounts.',
       });
     }
 
@@ -322,6 +331,24 @@ router.post('/google', async (req, res, next) => {
 
 router.get('/me', authenticate, (req, res) => {
   return res.status(200).json({ user: req.user });
+});
+
+router.post('/rotate-session', authenticate, async (req, res, next) => {
+  try {
+    const updatedUser = await prisma.user.update({
+      where: { id: req.user.id },
+      data: { tokenVersion: { increment: 1 } },
+    });
+
+    const token = signAccessToken(updatedUser);
+    return res.status(200).json({
+      message: 'Session tokens rotated; older tokens are now revoked.',
+      token,
+      user: sanitizeUser(updatedUser),
+    });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 router.patch('/profile', authenticate, async (req, res, next) => {

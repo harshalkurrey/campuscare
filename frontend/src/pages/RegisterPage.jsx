@@ -16,19 +16,10 @@ import AuthShell from '../components/AuthShell';
 import { useAuth } from '../context/AuthContext';
 import {
   DEPARTMENTS,
-  ROLE_LABELS,
   ROLES,
   getDashboardPath,
 } from '../constants/campus';
 import { getApiErrorMessage } from '../api/client';
-
-const REGISTER_ROLES = [
-  ROLES.STUDENT,
-  ROLES.STAFF,
-  ROLES.HOD,
-  ROLES.ADMIN,
-  ROLES.DIRECTOR,
-];
 
 const RESEND_COOLDOWN_SECONDS = 30;
 const RFC_EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -96,7 +87,6 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState(ROLES.STUDENT);
   const [department, setDepartment] = useState('CSE');
 
   const [otp, setOtp] = useState('');
@@ -184,7 +174,7 @@ export default function RegisterPage() {
         name: name.trim(),
         email: emailValidation.normalized,
         password,
-        role,
+        role: ROLES.STUDENT,
         department: department || null,
         otp: cleanOtp,
       });
@@ -221,7 +211,6 @@ export default function RegisterPage() {
     name.trim().length >= 2 &&
     emailValidation.valid &&
     password.length >= 6 &&
-    Boolean(role) &&
     otpSent &&
     emailValidation.normalized === otpSentForEmail &&
     /^\d{6}$/.test(otp) &&
@@ -247,7 +236,7 @@ export default function RegisterPage() {
             Register for Campus Care
           </h1>
           <p className="text-xs text-slate-500">
-            Defaults to Student role · Choose role/dept for testing
+            Verify your institutional or personal email via 6-digit OTP
           </p>
         </div>
       </div>
@@ -457,49 +446,26 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="reg-role"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-            >
-              Role
-            </label>
-            <select
-              id="reg-role"
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
-            >
-              {REGISTER_ROLES.map((r) => (
-                <option key={r} value={r}>
-                  {ROLE_LABELS[r]} ({r})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="reg-dept"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
-            >
-              Department
-            </label>
-            <select
-              id="reg-dept"
-              value={department}
-              onChange={(e) => setDepartment(e.target.value)}
-              className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
-            >
-              <option value="">None / Central</option>
-              {DEPARTMENTS.map((dept) => (
-                <option key={dept} value={dept}>
-                  {dept}
-                </option>
-              ))}
-            </select>
-          </div>
+        <div>
+          <label
+            htmlFor="reg-dept"
+            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          >
+            Department (Student Cohort)
+          </label>
+          <select
+            id="reg-dept"
+            value={department}
+            onChange={(e) => setDepartment(e.target.value)}
+            className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
+          >
+            <option value="">None / Central</option>
+            {DEPARTMENTS.map((dept) => (
+              <option key={dept} value={dept}>
+                {dept}
+              </option>
+            ))}
+          </select>
         </div>
 
         <button

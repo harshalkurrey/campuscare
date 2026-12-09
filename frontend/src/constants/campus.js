@@ -116,36 +116,3 @@ export const STATUS_DESCRIPTIONS = {
   CLOSED: 'Final closure confirmed after resolution or decision.',
   REJECTED: 'Declined with documented reason (duplicate, invalid, or out of scope).',
 };
-
-export const DEMO_ACCOUNTS = [
-  {
-    label: 'Admin',
-    role: 'ADMIN',
-    email: 'admin@campuscare.edu',
-    department: 'All Departments',
-  },
-  {
-    label: 'HOD',
-    role: 'HOD',
-    email: 'hod.cse@campuscare.edu',
-    department: 'CSE',
-  },
-  {
-    label: 'Staff',
-    role: 'STAFF',
-    email: 'staff.cse@campuscare.edu',
-    department: 'CSE',
-  },
-  {
-    label: 'Director',
-    role: 'DIRECTOR',
-    email: 'director@campuscare.edu',
-    department: 'Executive',
-  },
-  {
-    label: 'Student',
-    role: 'STUDENT',
-    email: 'student@campuscare.edu',
-    department: 'CSE',
-  },
-];

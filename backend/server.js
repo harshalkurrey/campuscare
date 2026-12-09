@@ -7,11 +7,17 @@ async function startServer() {
   try {
     await prisma.$connect();
 
-    const seedResult = await seedDatabase({ onlyIfEmpty: true });
-    if (seedResult.seeded) {
+    const seedResult = await seedDatabase();
+    if (seedResult.revokedLegacyCount > 0) {
       console.log(
-        `Auto-seeded demo database (${seedResult.usersCount} users, ${seedResult.complaintsCount} complaints)`
+        `Revoked ${seedResult.revokedLegacyCount} legacy demo account(s)`
       );
+    }
+    const syncedCount = seedResult.accounts.filter(
+      (acc) => acc.status !== 'unchanged'
+    ).length;
+    if (syncedCount > 0) {
+      console.log(`Synced ${syncedCount} private core account(s)`);
     }
 
     const server = app.listen(env.port, () => {
