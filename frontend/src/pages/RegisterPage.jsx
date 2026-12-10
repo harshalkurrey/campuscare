@@ -10,7 +10,6 @@ import {
   Loader2,
   Mail,
   RefreshCw,
-  ShieldCheck,
 } from 'lucide-react';
 import AuthShell from '../components/AuthShell';
 import { useAuth } from '../context/AuthContext';
@@ -268,29 +267,10 @@ export default function RegisterPage() {
     !submitting;
 
   return (
-    <AuthShell
-      headline="Create Your Verified Campus Care Account."
-      description="Students register with verified email OTP or instant Google Sign-In to file grievances, upload evidence, and track every milestone."
-      highlights={[
-        '6-digit Gmail OTP verification prevents spoofed registrations',
-        'Instant 1-click Google Sign-In with no separate OTP required',
-        'Auto-generated complaint code, tracking secret, and recovery key',
-      ]}
-      pageTag="Account Registration"
-    >
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F172A] text-white lg:hidden">
-          <ShieldCheck className="h-5 w-5 text-blue-400" />
-        </div>
-        <div>
-          <h1 className="font-heading text-xl font-bold text-slate-900">
-            Register for Campus Care
-          </h1>
-          <p className="text-xs text-slate-500">
-            Verify your institutional or personal email via 6-digit OTP
-          </p>
-        </div>
-      </div>
+    <AuthShell>
+      <h1 className="font-heading text-2xl font-bold tracking-tight text-[#0A192F]">
+        Create account
+      </h1>
 
       <div className="mt-5 flex w-full justify-center overflow-hidden">
         <GoogleLogin
@@ -325,12 +305,6 @@ export default function RegisterPage() {
       ) : null}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        {!emailIsVerified ? (
-          <p className="-mb-2 text-[11px] text-slate-500">
-            Verify your email to unlock the remaining sign-up fields.
-          </p>
-        ) : null}
-
         <div>
           <label
             htmlFor="reg-name"
@@ -348,7 +322,7 @@ export default function RegisterPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Harshal Kurrey"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
           />
         </div>
 
@@ -369,7 +343,7 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => handleEmailChange(e.target.value)}
               placeholder="name@rungta.org or you@gmail.com"
-              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
             />
             <button
               type="button"
@@ -382,7 +356,7 @@ export default function RegisterPage() {
                     verifyingOtp ||
                     (otpSent && resendSeconds > 0)))
               }
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#2563EB] bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
             >
               {emailIsVerified ? (
                 'Change'
@@ -464,7 +438,7 @@ export default function RegisterPage() {
                     }
                   }}
                   placeholder="000000"
-                  className="tabular-nums mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center font-mono text-base font-bold tracking-[0.4em] text-slate-900 placeholder:text-slate-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-white disabled:text-slate-500"
+                  className="tabular-nums mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center font-mono text-base font-bold tracking-[0.4em] text-slate-900 placeholder:text-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-white disabled:text-slate-500"
                 />
               </div>
               {emailIsVerified ? (
@@ -477,7 +451,7 @@ export default function RegisterPage() {
                   type="button"
                   onClick={handleVerifyOtp}
                   disabled={!/^\d{6}$/.test(otp) || verifyingOtp || submitting}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#1D4ED8] bg-white px-3 py-2 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#2563EB] bg-white px-3 py-2 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
                 >
                   {verifyingOtp ? (
                     <>
@@ -505,7 +479,7 @@ export default function RegisterPage() {
                     type="button"
                     onClick={handleSendOtp}
                     disabled={sendingOtp || submitting || !emailValidation.valid}
-                    className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline disabled:cursor-not-allowed disabled:text-slate-400"
+                    className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline disabled:cursor-not-allowed disabled:text-slate-400"
                   >
                     <RefreshCw className="h-3 w-3" />
                     Resend OTP
@@ -534,7 +508,7 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 6 characters"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
             />
             <button
               type="button"
@@ -564,7 +538,7 @@ export default function RegisterPage() {
             value={department}
             onChange={(e) => setDepartment(e.target.value)}
             disabled={!emailIsVerified || submitting}
-            className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+            className="ui-select mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
           >
             <option value="">None / Central</option>
             {DEPARTMENTS.map((dept) => (
@@ -578,7 +552,7 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={!isSubmitReady}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A192F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting ? (
             <>
@@ -598,7 +572,7 @@ export default function RegisterPage() {
         Already registered?{' '}
         <Link
           to="/login"
-          className="font-semibold text-[#1D4ED8] hover:underline"
+          className="font-semibold text-[#2563EB] hover:underline"
         >
           Sign in here
         </Link>

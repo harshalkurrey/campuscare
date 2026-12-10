@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Building2,
@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Search,
   UserCircle,
   UserCheck,
   X,
@@ -42,62 +41,16 @@ function getRoleNavItems(role) {
 
 export default function DashboardLayout({
   title,
-  subtitle,
   actions,
-  searchValue,
-  onSearchChange,
   onOpenComplaintByCode,
   children,
 }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [localSearch, setLocalSearch] = useState('');
-  const desktopSearchRef = useRef(null);
 
   const roleNavItems = getRoleNavItems(user?.role);
   const homePath = getDashboardPath(user?.role);
-
-  const effectiveSearch =
-    searchValue !== undefined ? searchValue : localSearch;
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = e.target?.tagName;
-      if (
-        tag === 'INPUT' ||
-        tag === 'TEXTAREA' ||
-        tag === 'SELECT' ||
-        e.target?.isContentEditable
-      ) {
-        return;
-      }
-      if (desktopSearchRef.current) {
-        e.preventDefault();
-        desktopSearchRef.current.focus();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  const handleSearchInput = (e) => {
-    const val = e.target.value;
-    if (onSearchChange) {
-      onSearchChange(val);
-    } else {
-      setLocalSearch(val);
-    }
-  };
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (!onSearchChange) {
-      const q = localSearch.trim();
-      navigate(q ? `${homePath}?q=${encodeURIComponent(q)}` : homePath);
-    }
-  };
 
   const handleNotificationCodeClick = (code) => {
     if (onOpenComplaintByCode) {
@@ -255,7 +208,9 @@ export default function DashboardLayout({
             className="fixed inset-0 bg-[#0A192F]/30 backdrop-blur-[2px]"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] shrink-0 border-r border-[#E2E8F0] shadow-xl">{sidebarContent}</aside>
+          <aside className="relative z-10 w-72 max-w-[85vw] shrink-0 border-r border-[#E2E8F0] shadow-xl">
+            {sidebarContent}
+          </aside>
         </div>
       ) : null}
 
@@ -279,49 +234,24 @@ export default function DashboardLayout({
               >
                 <BrandLogo className="h-8 w-auto" />
               </Link>
-              <div className="min-w-0">
-                <h1 className="font-heading truncate text-base font-bold text-[#0A192F] sm:text-xl">
+              <div className="min-w-0 flex-1">
+                <h1 className="font-heading break-words text-base font-bold leading-tight text-[#0A192F] sm:text-lg">
                   {title}
                 </h1>
-                {subtitle ? (
-                  <p className="line-clamp-1 text-xs text-[#64748B] sm:text-[13px]">
-                    {subtitle}
-                  </p>
-                ) : null}
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-              {/* Topbar Instant Search */}
-              <form
-                onSubmit={handleSearchSubmit}
-                className="relative hidden md:block"
-              >
-                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-[#64748B]" />
-                <input
-                  ref={desktopSearchRef}
-                  type="search"
-                  value={effectiveSearch}
-                  onChange={handleSearchInput}
-                  placeholder="Search complaints..."
-                  className="h-9 w-48 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] pr-8 pl-8 text-xs text-[#0A192F] placeholder:text-[#64748B] transition-colors focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-hidden xl:w-64"
-                />
-                {!effectiveSearch ? (
-                  <kbd className="pointer-events-none absolute right-2.5 top-2 rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-400">
-                    /
-                  </kbd>
-                ) : null}
-              </form>
-
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <NotificationBell
                 onSelectComplaintCode={handleNotificationCodeClick}
               />
 
               <Link
                 to="/profile"
-                className="hidden items-center gap-2.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 transition-colors hover:bg-[#F8FAFC] sm:flex"
+                aria-label="Open profile settings"
+                className="flex items-center gap-1.5 rounded-lg transition-colors hover:bg-[#F8FAFC] sm:gap-2.5 sm:border sm:border-[#E2E8F0] sm:bg-white sm:px-2.5 sm:py-1.5"
               >
-                <div className="text-right">
+                <div className="hidden text-right lg:block">
                   <p className="text-xs font-semibold text-[#0A192F]">
                     {user?.name}
                   </p>
@@ -329,41 +259,20 @@ export default function DashboardLayout({
                     {user?.department || 'Central'}
                   </p>
                 </div>
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px] font-bold text-[#2563EB] sm:hidden">
+                  {initials}
+                </div>
                 <RoleBadge role={user?.role} />
               </Link>
 
               {actions ? <div>{actions}</div> : null}
             </div>
           </div>
-
-          {/* Mobile Identity & Global Search Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 bg-slate-50/80 px-4 py-2 md:hidden">
-            <div className="min-w-0 truncate text-xs font-semibold text-slate-800 sm:hidden">
-              {user?.name}{' '}
-              <span className="font-normal text-slate-500">
-                · {user?.department || 'Central'}
-              </span>
-            </div>
-            <div className="sm:hidden">
-              <RoleBadge role={user?.role} />
-            </div>
-            <form
-              onSubmit={handleSearchSubmit}
-              className="relative w-full sm:w-auto sm:flex-1"
-            >
-              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
-              <input
-                type="search"
-                value={effectiveSearch}
-                onChange={handleSearchInput}
-                placeholder="Search by code, title, or category..."
-                className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-hidden"
-              />
-            </form>
-          </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        <main className="dashboard-main flex-1 bg-white px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+          {children}
+        </main>
       </div>
     </div>
   );

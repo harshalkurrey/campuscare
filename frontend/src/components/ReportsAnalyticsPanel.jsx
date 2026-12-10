@@ -6,7 +6,6 @@ import {
   Clock,
   Download,
   Layers,
-  ShieldCheck,
 } from 'lucide-react';
 
 function escapeCsvCell(value) {
@@ -72,7 +71,6 @@ export function exportComplaintsToCsv(complaints, filenamePrefix = 'campus-care-
 export default function ReportsAnalyticsPanel({
   complaints = [],
   title = 'Reports & Analytics',
-  subtitle = 'Live operational metrics across the currently filtered dataset.',
   filenamePrefix = 'campus-care-report',
 }) {
   const analytics = useMemo(() => {
@@ -155,7 +153,6 @@ export default function ReportsAnalyticsPanel({
             <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
             {title}
           </h2>
-          <p className="text-xs text-slate-500">{subtitle}</p>
         </div>
 
         <button
@@ -215,7 +212,7 @@ export default function ReportsAnalyticsPanel({
             {analytics.overdueCount > 0 ? (
               <AlertOctagon className="h-4 w-4 text-rose-600" />
             ) : (
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             )}
           </div>
           <p className="font-heading tabular-nums mt-2 text-3xl font-bold text-slate-900">

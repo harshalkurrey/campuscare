@@ -16,6 +16,7 @@ import {
   RefreshCw,
   RotateCcw,
   Save,
+  Search,
 } from 'lucide-react';
 import DashboardLayout from '../components/DashboardLayout';
 import KpiCard from '../components/KpiCard';
@@ -215,10 +216,7 @@ export default function DirectorDashboard() {
 
   return (
     <DashboardLayout
-      title="Director Executive Oversight"
-      subtitle="Higher-authority review for ESCALATED cases, 14-day student appeals, SLA compliance, and analytics."
-      searchValue={searchQuery}
-      onSearchChange={setSearchQuery}
+      title="Director Oversight"
       onOpenComplaintByCode={openComplaintByCode}
       actions={
         <div className="flex items-center gap-2">
@@ -248,7 +246,7 @@ export default function DirectorDashboard() {
         </div>
       }
     >
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="dashboard-kpi-strip grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         <KpiCard
           label="Total Campus Cases"
           value={kpis.total}
@@ -307,6 +305,18 @@ export default function DirectorDashboard() {
           </button>
         </div>
 
+        <label className="relative order-3 w-full sm:order-none sm:ml-auto sm:w-64">
+          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+          <input
+            type="search"
+            aria-label="Search complaints"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search complaints"
+            className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
+          />
+        </label>
+
         <button
           type="button"
           disabled={filteredAllComplaints.length === 0}
@@ -347,7 +357,6 @@ export default function DirectorDashboard() {
           <ReportsAnalyticsPanel
             complaints={filteredAllComplaints}
             title="Executive Campus Analytics & Reports"
-            subtitle={`Platform-wide compliance, resolution speed, and breakdown across ${filteredAllComplaints.length} cases.`}
             filenamePrefix="campus-care-director-report"
           />
         </div>
@@ -371,7 +380,7 @@ export default function DirectorDashboard() {
               <EmptyStatePanel
                 icon={CheckCircle2}
                 title="No escalated or appealed cases pending"
-                description="All escalated and appealed grievances have been adjudicated."
+                description="No escalated cases or appeals are pending."
               />
             ) : (
               <div className="divide-y divide-slate-200">
@@ -414,17 +423,15 @@ export default function DirectorDashboard() {
                           <h3 className="font-heading text-base font-bold text-slate-900">
                             {c.title}
                           </h3>
-                          <p className="text-sm leading-relaxed text-slate-600">
-                            {c.description}
-                          </p>
-
                           {c.appealReason ? (
-                            <div className="rounded-lg border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-xs text-orange-900">
-                              <strong className="font-bold">
-                                Student Appeal:
-                              </strong>{' '}
-                              {c.appealReason}
-                            </div>
+                            <details className="mt-2">
+                              <summary className="cursor-pointer text-xs font-semibold text-orange-800">
+                                Appeal reason
+                              </summary>
+                              <div className="mt-2 rounded-lg border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-xs text-orange-900">
+                                {c.appealReason}
+                              </div>
+                            </details>
                           ) : null}
 
                           <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -436,7 +443,7 @@ export default function DirectorDashboard() {
                               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                             >
                               <Eye className="h-3.5 w-3.5" />
-                              Timeline &amp; Evidence
+                              Timeline
                             </button>
                             <button
                               type="button"
@@ -456,7 +463,7 @@ export default function DirectorDashboard() {
                               className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                             >
                               <Lock className="h-3.5 w-3.5" />
-                              Internal Notes
+                              Notes
                             </button>
                           </div>
                         </div>
@@ -476,7 +483,11 @@ export default function DirectorDashboard() {
                         </div>
                       </div>
 
-                      <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 md:grid-cols-12">
+                      <details className="mt-3">
+                        <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]">
+                          Record decision
+                        </summary>
+                        <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 md:grid-cols-12">
                         <div className="md:col-span-3">
                           <label
                             htmlFor={`dir-decision-${c.id}`}
@@ -542,7 +553,8 @@ export default function DirectorDashboard() {
                             Apply Decision
                           </button>
                         </div>
-                      </div>
+                        </div>
+                      </details>
 
                       {rowFeedback ? (
                         <p

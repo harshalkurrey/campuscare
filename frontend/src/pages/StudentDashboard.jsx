@@ -16,7 +16,8 @@ import {
   Plus,
   RefreshCw,
   RotateCcw,
-  ShieldAlert,
+  Search,
+  LockKeyhole,
   Upload,
   Wrench,
   X,
@@ -43,8 +44,6 @@ import {
   COMPLAINT_CATEGORIES,
   DEPARTMENTS,
   PRIORITIES,
-  STATUSES,
-  STATUS_LABELS,
 } from '../constants/campus';
 import { useAuth } from '../context/AuthContext';
 
@@ -81,7 +80,6 @@ export default function StudentDashboard() {
 
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
   const [quickFilter, setQuickFilter] = useState('ALL');
-  const [statusFilter, setStatusFilter] = useState('ALL');
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalStep, setModalStep] = useState(1);
@@ -171,7 +169,6 @@ export default function StudentDashboard() {
     const q = searchQuery.trim().toLowerCase();
     return complaints.filter((c) => {
       if (!matchesQuickFilter(c, quickFilter)) return false;
-      if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
       if (q) {
         const haystack = [
           c.complaintCode,
@@ -187,7 +184,7 @@ export default function StudentDashboard() {
       }
       return true;
     });
-  }, [complaints, quickFilter, statusFilter, searchQuery]);
+  }, [complaints, quickFilter, searchQuery]);
 
   const resetModalState = () => {
     setForm({
@@ -352,10 +349,7 @@ export default function StudentDashboard() {
 
   return (
     <DashboardLayout
-      title="Student Grievance Portal"
-      subtitle="Submit complaints with supporting evidence, monitor SLA deadlines, chat, and file appeals."
-      searchValue={searchQuery}
-      onSearchChange={setSearchQuery}
+      title="My Grievances"
       onOpenComplaintByCode={openComplaintByCode}
       actions={
         <button
@@ -369,7 +363,7 @@ export default function StudentDashboard() {
       }
     >
       {/* 4 KPI Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="dashboard-kpi-strip grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         <KpiCard
           label="Total Filed"
           value={kpis.total}
@@ -381,7 +375,6 @@ export default function StudentDashboard() {
           value={kpis.pending}
           icon={Clock}
           tone="blue"
-          subtitle="Awaiting active investigation"
         />
         <KpiCard
           label="Active / Appealed"
@@ -391,7 +384,6 @@ export default function StudentDashboard() {
           badgeText={
             kpis.overdueCount > 0 ? `${kpis.overdueCount} Overdue` : undefined
           }
-          subtitle="In progress, escalated, or appealed"
         />
         <KpiCard
           label="Resolved / Closed"
@@ -469,26 +461,20 @@ export default function StudentDashboard() {
               <h2 className="font-heading text-base font-bold text-slate-900">
                 My Complaints ({filteredComplaints.length})
               </h2>
-              <p className="text-xs text-slate-500">
-                View live SLA countdowns, tracking keys, evidence, chat, and
-                14-day appeals
-              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <select
-                aria-label="Exact status filter"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="ui-select rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
-              >
-                <option value="ALL">All Exact Statuses</option>
-                {STATUSES.map((st) => (
-                  <option key={st} value={st}>
-                    {STATUS_LABELS[st]}
-                  </option>
-                ))}
-              </select>
+              <label className="relative w-full sm:w-56">
+                <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="search"
+                  aria-label="Search complaints"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search complaints"
+                  className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
+                />
+              </label>
 
               <button
                 type="button"
@@ -530,8 +516,8 @@ export default function StudentDashboard() {
             }
             description={
               complaints.length === 0
-                ? 'File a new grievance to generate a tracking secret, SLA deadline, and direct staff communication channel.'
-                : 'Try switching quick filter pills or clearing your search text.'
+                ? 'Submit a complaint to get started.'
+                : 'Try another search or filter.'
             }
             action={
               complaints.length === 0 ? (
@@ -548,7 +534,6 @@ export default function StudentDashboard() {
                   type="button"
                   onClick={() => {
                     setQuickFilter('ALL');
-                    setStatusFilter('ALL');
                     setSearchQuery('');
                   }}
                   className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
@@ -591,9 +576,6 @@ export default function StudentDashboard() {
                     </div>
                     <p className="mt-0.5 text-xs font-medium text-[#1D4ED8]">
                       {c.category}
-                    </p>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                      {c.description}
                     </p>
                   </div>
 
@@ -707,11 +689,7 @@ export default function StudentDashboard() {
                           <p className="mt-1.5 line-clamp-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
                             <strong>Resolution:</strong> {c.resolutionNote}
                           </p>
-                        ) : (
-                          <p className="mt-1 line-clamp-2 text-xs text-slate-500">
-                            {c.description}
-                          </p>
-                        )}
+                        ) : null}
                       </td>
                       <td className="whitespace-nowrap px-5 py-4">
                         <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">
@@ -804,11 +782,6 @@ export default function StudentDashboard() {
                     {modalStep === 1 ? 'File New Grievance' : 'Review & Confirm'}
                   </h2>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {modalStep === 1
-                    ? 'Select category, attach supporting evidence (optional), and set confidentiality.'
-                    : 'Verify your complaint details and evidence before submitting.'}
-                </p>
               </div>
               <button
                 type="button"
@@ -1020,7 +993,7 @@ export default function StudentDashboard() {
                   />
                   <div>
                     <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                      <ShieldAlert className="h-4 w-4 text-amber-700" />
+                      <LockKeyhole className="h-4 w-4 text-amber-700" />
                       Mark as Sensitive
                     </span>
                     <span className="mt-0.5 block text-xs text-slate-600">

@@ -4,7 +4,6 @@ import {
   HelpCircle,
   Lock,
   RotateCcw,
-  ShieldCheck,
   Users,
 } from 'lucide-react';
 import DashboardLayout from '../components/DashboardLayout';
@@ -58,14 +57,13 @@ const SLA_POLICY_MATRIX = [
 export default function HelpPage() {
   return (
     <DashboardLayout
-      title="Help & Institutional Guidelines"
-      subtitle="Reference guide for complaint statuses, SLA targets, 14-day appeals, privacy shielding, and role responsibilities."
+      title="Help & Guidelines"
     >
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F172A] text-white">
-              <ShieldCheck className="h-4 w-4 text-blue-400" />
+              <CheckCircle2 className="h-4 w-4 text-blue-600" />
             </div>
             <h2 className="font-heading mt-3 text-sm font-bold text-slate-900">
               Verified Identity Policy

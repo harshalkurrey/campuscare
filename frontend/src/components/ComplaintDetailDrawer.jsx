@@ -16,7 +16,7 @@ import {
   Paperclip,
   RotateCcw,
   Send,
-  ShieldAlert,
+  LockKeyhole,
   Upload,
   UserCheck,
   X,
@@ -963,7 +963,7 @@ export default function ComplaintDetailDrawer({
                 <div className="flex h-full flex-col justify-between gap-4">
                   <div className="space-y-3">
                     <div className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900">
-                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                      <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                       <div>
                         <p className="font-bold">
                           Confidential Staff Investigation Channel

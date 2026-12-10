@@ -9,7 +9,6 @@ import {
   Clock,
   Download,
   Eye,
-  Filter,
   Loader2,
   Lock,
   MessageSquare,
@@ -56,7 +55,6 @@ export default function AdminDashboard() {
   const [activeView, setActiveView] = useState('queue');
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
   const [quickFilter, setQuickFilter] = useState('ALL');
-  const [statusFilter, setStatusFilter] = useState('ALL');
   const [departmentFilter, setDepartmentFilter] = useState('ALL');
   const [priorityFilter, setPriorityFilter] = useState('ALL');
 
@@ -156,7 +154,6 @@ export default function AdminDashboard() {
     const query = searchQuery.trim().toLowerCase();
     return complaints.filter((c) => {
       if (!matchesQuickFilter(c, quickFilter)) return false;
-      if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
       if (departmentFilter !== 'ALL' && c.department !== departmentFilter) {
         return false;
       }
@@ -182,7 +179,6 @@ export default function AdminDashboard() {
   }, [
     complaints,
     quickFilter,
-    statusFilter,
     departmentFilter,
     priorityFilter,
     searchQuery,
@@ -256,7 +252,6 @@ export default function AdminDashboard() {
 
   const resetFilters = () => {
     setQuickFilter('ALL');
-    setStatusFilter('ALL');
     setDepartmentFilter('ALL');
     setPriorityFilter('ALL');
     setSearchQuery('');
@@ -264,17 +259,13 @@ export default function AdminDashboard() {
 
   const hasActiveFilters =
     quickFilter !== 'ALL' ||
-    statusFilter !== 'ALL' ||
     departmentFilter !== 'ALL' ||
     priorityFilter !== 'ALL' ||
     Boolean(searchQuery);
 
   return (
     <DashboardLayout
-      title="Administrator Triage & Analytics"
-      subtitle="Platform-wide oversight across every department with SLA monitoring, analytics, and CSV export."
-      searchValue={searchQuery}
-      onSearchChange={setSearchQuery}
+      title="Admin Console"
       onOpenComplaintByCode={openComplaintByCode}
       actions={
         <div className="flex items-center gap-2">
@@ -302,7 +293,7 @@ export default function AdminDashboard() {
       }
     >
       {/* 5 Platform-Wide Analytics KPI Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
+      <div className="dashboard-kpi-strip grid grid-cols-2 gap-2.5 lg:grid-cols-5">
         <KpiCard
           label="Total"
           value={kpis.total}
@@ -405,12 +396,9 @@ export default function AdminDashboard() {
           <div>
             <h2 className="font-heading text-base font-bold text-slate-900">
               {activeView === 'reports'
-                ? `Filtered Dataset (${filteredComplaints.length})`
-                : `Institution-Wide Queue (${filteredComplaints.length})`}
+                ? `Reports (${filteredComplaints.length})`
+                : `All Complaints (${filteredComplaints.length})`}
             </h2>
-            <p className="text-xs text-slate-500">
-              Filters apply to both triage queue and CSV/analytics exports
-            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
@@ -423,23 +411,6 @@ export default function AdminDashboard() {
                 placeholder="Search code, title, student..."
                 className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:bg-white focus:outline-hidden"
               />
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <Filter className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-              <select
-                aria-label="Filter by Status"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="ui-select w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden sm:w-auto"
-              >
-                <option value="ALL">All Statuses</option>
-                {STATUSES.map((st) => (
-                  <option key={st} value={st}>
-                    {STATUS_LABELS[st]}
-                  </option>
-                ))}
-              </select>
             </div>
 
             <select
@@ -493,8 +464,7 @@ export default function AdminDashboard() {
         <div className="mt-6">
           <ReportsAnalyticsPanel
             complaints={filteredComplaints}
-            title="Institution Reports & Analytics"
-            subtitle={`Metrics computed across ${filteredComplaints.length} filtered complaints.`}
+            title="Reports & Analytics"
             filenamePrefix="campus-care-admin-report"
           />
         </div>
@@ -506,7 +476,7 @@ export default function AdminDashboard() {
             <EmptyStatePanel
               icon={ClipboardList}
               title="No complaints match current filters"
-              description="Adjust or clear your quick pills, department, priority, or search query to inspect all platform cases."
+              description="Try changing the filters or search terms."
               action={
                 hasActiveFilters ? (
                   <button
@@ -566,10 +536,6 @@ export default function AdminDashboard() {
                         <h3 className="font-heading text-base font-bold text-slate-900">
                           {c.title}
                         </h3>
-                        <p className="text-sm leading-relaxed text-slate-600">
-                          {c.description}
-                        </p>
-
                         <div className="flex flex-wrap items-center gap-2 pt-1">
                           <button
                             type="button"
@@ -579,7 +545,7 @@ export default function AdminDashboard() {
                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                           >
                             <Eye className="h-3.5 w-3.5" />
-                            Timeline &amp; Evidence
+                            Timeline
                           </button>
                           <button
                             type="button"
@@ -599,7 +565,7 @@ export default function AdminDashboard() {
                             className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                           >
                             <Lock className="h-3.5 w-3.5" />
-                            Internal Notes
+                            Notes
                           </button>
                         </div>
                       </div>
@@ -619,7 +585,11 @@ export default function AdminDashboard() {
                       </div>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-12">
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]">
+                        Update complaint
+                      </summary>
+                      <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-12">
                       <div className="lg:col-span-3">
                         <label
                           htmlFor={`admin-dept-${c.id}`}
@@ -751,7 +721,8 @@ export default function AdminDashboard() {
                           Save Changes
                         </button>
                       </div>
-                    </div>
+                      </div>
+                    </details>
 
                     {rowFeedback ? (
                       <p

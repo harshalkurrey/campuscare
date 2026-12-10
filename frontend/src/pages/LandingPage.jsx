@@ -4,7 +4,7 @@ import {
   ArrowRight,
   ChevronDown,
   Clock3,
-  ShieldCheck,
+  BadgeCheck,
   UsersRound,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
@@ -20,7 +20,7 @@ const FLOW_STEPS = [
 
 const PILLARS = [
   {
-    icon: ShieldCheck,
+    icon: BadgeCheck,
     title: 'OTP-verified access',
     description:
       'Every student account starts with a confirmed email address, so each case has a clear owner and a reliable reply path.',

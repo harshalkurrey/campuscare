@@ -8,7 +8,6 @@ import {
   Loader2,
   Lock,
   Mail,
-  ShieldCheck,
 } from 'lucide-react';
 import AuthShell from '../components/AuthShell';
 import { useAuth } from '../context/AuthContext';
@@ -59,29 +58,10 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthShell
-      headline="Structured Accountability Across Every Department."
-      description="Sign in with your institutional email or Google account to file grievances, monitor SLA deadlines, exchange replies, and track resolutions."
-      highlights={[
-        '12 tracked lifecycle statuses with step-by-step audit timelines',
-        'Private internal staff investigation notes hidden from students',
-        'Sensitive identity protection and 14-day formal appeals',
-      ]}
-      pageTag="Institutional Sign In"
-    >
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F172A] text-white lg:hidden">
-          <ShieldCheck className="h-5 w-5 text-blue-400" />
-        </div>
-        <div>
-          <h1 className="font-heading text-xl font-bold text-slate-900">
-            Sign in to Campus Care
-          </h1>
-          <p className="text-xs text-slate-500">
-            Enter your account credentials or continue with Google
-          </p>
-        </div>
-      </div>
+    <AuthShell>
+      <h1 className="font-heading text-2xl font-bold tracking-tight text-[#0A192F]">
+        Sign in
+      </h1>
 
       <div className="mt-5 flex w-full justify-center overflow-hidden">
         <GoogleLogin
@@ -133,7 +113,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@gmail.com or name@rungta.org"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
             />
           </div>
         </div>
@@ -155,7 +135,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
             />
             <button
               type="button"
@@ -175,7 +155,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A192F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>
@@ -192,7 +172,7 @@ export default function LoginPage() {
         New student?{' '}
         <Link
           to="/register"
-          className="font-semibold text-[#1D4ED8] hover:underline"
+          className="font-semibold text-[#2563EB] hover:underline"
         >
           Create a verified account
         </Link>

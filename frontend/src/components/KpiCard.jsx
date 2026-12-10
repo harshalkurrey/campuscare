@@ -3,7 +3,6 @@ export default function KpiCard({
   value,
   icon: Icon,
   tone = 'slate',
-  subtitle,
   badgeText,
 }) {
   const toneClasses = {
@@ -25,11 +24,11 @@ export default function KpiCard({
   };
 
   return (
-    <div className="group rounded-lg border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-slate-300 sm:p-5">
+    <div className="group rounded-lg border border-[#E2E8F0] bg-white p-3 transition-colors hover:border-slate-300">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">
               {label}
             </p>
             {badgeText ? (
@@ -42,22 +41,17 @@ export default function KpiCard({
               </span>
             ) : null}
           </div>
-          <p className="font-heading tabular-nums mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+          <p className="font-heading tabular-nums mt-1.5 text-2xl font-bold tracking-tight text-[#0A192F]">
             {value}
           </p>
-          {subtitle ? (
-            <p className="mt-1 text-[11px] leading-snug text-[#64748B] sm:text-xs">
-              {subtitle}
-            </p>
-          ) : null}
         </div>
         {Icon ? (
           <div
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors sm:h-10 sm:w-10 ${
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors ${
               toneClasses[tone] || toneClasses.slate
             }`}
           >
-            <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+            <Icon className="h-4 w-4" />
           </div>
         ) : null}
       </div>

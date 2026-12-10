@@ -223,3 +223,82 @@ select.ui-select {
     padding-top: 1.25rem;
   }
 }
+
+.dashboard-kpi-strip > .group {
+  min-height: 5rem;
+  border-radius: 0.625rem;
+  padding: 0.75rem;
+}
+
+.dashboard-shell details > summary {
+  cursor: pointer;
+  color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.dashboard-shell details > summary::marker {
+  color: #2563eb;
+}
+
+.auth-shell {
+  --auth-canvas: #ffffff;
+  --auth-border: #e2e8f0;
+  --auth-ink: #0a192f;
+  --auth-muted: #475569;
+  --auth-subtle: #64748b;
+  --auth-accent: #2563eb;
+  background: var(--auth-canvas);
+  color: var(--auth-ink);
+}
+
+.auth-shell [class~="text-slate-900"],
+.auth-shell [class~="text-slate-800"] {
+  color: var(--auth-ink);
+}
+
+.auth-shell [class~="text-slate-700"],
+.auth-shell [class~="text-slate-600"] {
+  color: var(--auth-muted);
+}
+
+.auth-shell [class~="text-slate-500"],
+.auth-shell [class~="text-slate-400"] {
+  color: var(--auth-subtle);
+}
+
+.auth-shell [class*="border-slate-200"],
+.auth-shell [class*="border-slate-300"] {
+  border-color: var(--auth-border);
+}
+
+.auth-shell [class*="bg-[#0F172A]"],
+.auth-shell [class*="bg-[#0A192F]"] {
+  background-color: var(--auth-ink);
+}
+
+.auth-shell [class*="bg-[#1D4ED8]"],
+.auth-shell [class*="bg-[#2563EB]"] {
+  background-color: var(--auth-accent);
+}
+
+.auth-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border-color: var(--auth-border);
+  border-radius: 0.5rem;
+  color: var(--auth-ink);
+}
+
+.auth-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+  border-color: var(--auth-accent);
+  outline: 2px solid rgb(37 99 235 / 14%);
+  outline-offset: 1px;
+}
+
+.auth-shell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--auth-accent);
+  outline-offset: 2px;
+}
+
+.auth-shell [class*="shadow-"] {
+  box-shadow: none;
+}

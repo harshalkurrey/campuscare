@@ -55,7 +55,6 @@ export default function ProfilePage() {
   return (
     <DashboardLayout
       title="Profile Settings"
-      subtitle="Manage your institutional identity, department, and contact information."
     >
       <div className="mx-auto max-w-2xl space-y-6">
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">

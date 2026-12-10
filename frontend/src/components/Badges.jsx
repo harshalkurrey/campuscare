@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertOctagon, CheckCircle2, Clock, ShieldAlert } from 'lucide-react';
+import { AlertOctagon, CheckCircle2, Clock, LockKeyhole } from 'lucide-react';
 import { ROLE_LABELS, STATUS_LABELS } from '../constants/campus';
 
 const STATUS_META = {
@@ -126,7 +126,7 @@ export function SensitiveBadge({ compact = false }) {
       title="Sensitive complaint: student identity protected at department level"
       className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800"
     >
-      <ShieldAlert className="h-3 w-3 shrink-0" />
+      <LockKeyhole className="h-3 w-3 shrink-0" />
       {compact ? 'Sensitive' : 'Protected Identity (Sensitive)'}
     </span>
   );

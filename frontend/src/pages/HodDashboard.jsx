@@ -15,6 +15,7 @@ import {
   Paperclip,
   RefreshCw,
   Save,
+  Search,
   UserPlus,
   Users,
 } from 'lucide-react';
@@ -52,7 +53,6 @@ export default function HodDashboard() {
   const [activeView, setActiveView] = useState('queue');
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
   const [quickFilter, setQuickFilter] = useState('ALL');
-  const [statusFilter, setStatusFilter] = useState('ALL');
   const [drawerState, setDrawerState] = useState({
     id: null,
     tab: 'overview',
@@ -154,7 +154,6 @@ export default function HodDashboard() {
     const q = searchQuery.trim().toLowerCase();
     return complaints.filter((c) => {
       if (!matchesQuickFilter(c, quickFilter)) return false;
-      if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
       if (q) {
         const haystack = [c.complaintCode, c.title, c.category, c.description]
           .filter(Boolean)
@@ -164,7 +163,7 @@ export default function HodDashboard() {
       }
       return true;
     });
-  }, [complaints, quickFilter, statusFilter, searchQuery]);
+  }, [complaints, quickFilter, searchQuery]);
 
   const handleAssigneeChange = (id, assignedToId) => {
     setDrafts((prev) => {
@@ -258,10 +257,7 @@ export default function HodDashboard() {
 
   return (
     <DashboardLayout
-      title={`HOD Console — ${user?.department || 'Department'}`}
-      subtitle="Oversee department complaints, monitor SLA deadlines, balance workload, and export reports."
-      searchValue={searchQuery}
-      onSearchChange={setSearchQuery}
+      title={`Department · ${user?.department || 'Central'}`}
       onOpenComplaintByCode={openComplaintByCode}
       actions={
         <div className="flex items-center gap-2">
@@ -291,7 +287,7 @@ export default function HodDashboard() {
         </div>
       }
     >
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="dashboard-kpi-strip grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         <KpiCard
           label={`${user?.department || 'Dept'} Total`}
           value={kpis.total}
@@ -389,8 +385,7 @@ export default function HodDashboard() {
         <div className="mt-6">
           <ReportsAnalyticsPanel
             complaints={filteredComplaints}
-            title={`${user?.department || 'Department'} Reports & Analytics`}
-            subtitle={`Metrics computed over ${filteredComplaints.length} filtered department complaints.`}
+            title="Department Reports"
             filenamePrefix={`campus-care-hod-${(
               user?.department || 'dept'
             ).toLowerCase()}`}
@@ -441,25 +436,19 @@ export default function HodDashboard() {
                   <h2 className="font-heading text-base font-bold text-slate-900">
                     Department Grievance Queue ({filteredComplaints.length})
                   </h2>
-                  <p className="text-xs text-slate-500">
-                    Scoped to {user?.department || 'your department'} · Sensitive
-                    student identities masked automatically
-                  </p>
                 </div>
 
-                <select
-                  aria-label="Filter by Status"
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="ui-select rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
-                >
-                  <option value="ALL">All Exact Statuses</option>
-                  {STATUSES.map((st) => (
-                    <option key={st} value={st}>
-                      {STATUS_LABELS[st]}
-                    </option>
-                  ))}
-                </select>
+                <label className="relative w-full sm:w-56">
+                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+                  <input
+                    type="search"
+                    aria-label="Search department cases"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search cases"
+                    className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
+                  />
+                </label>
               </div>
 
               <QuickFilterPills
@@ -475,14 +464,13 @@ export default function HodDashboard() {
               <EmptyStatePanel
                 icon={ClipboardList}
                 title={`No complaints match in ${user?.department || 'department'}`}
-                description="Complaints routed to your department appear here for handler assignment and escalation."
+                description="Department cases will appear here."
                 action={
                   complaints.length > 0 ? (
                     <button
                       type="button"
                       onClick={() => {
                         setQuickFilter('ALL');
-                        setStatusFilter('ALL');
                         setSearchQuery('');
                       }}
                       className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
@@ -537,10 +525,6 @@ export default function HodDashboard() {
                           <h3 className="font-heading text-base font-bold text-slate-900">
                             {c.title}
                           </h3>
-                          <p className="text-sm leading-relaxed text-slate-600">
-                            {c.description}
-                          </p>
-
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-500">
                             {isProtected ? (
                               <span className="inline-flex items-center gap-1 font-semibold text-amber-800">
@@ -570,7 +554,7 @@ export default function HodDashboard() {
                               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                             >
                               <Eye className="h-3.5 w-3.5" />
-                              Timeline &amp; Evidence
+                              Timeline
                             </button>
                             <button
                               type="button"
@@ -580,7 +564,7 @@ export default function HodDashboard() {
                               className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                             >
                               <Lock className="h-3.5 w-3.5" />
-                              Internal Notes
+                              Notes
                             </button>
                             <button
                               type="button"
@@ -595,7 +579,11 @@ export default function HodDashboard() {
                           </div>
                         </div>
 
-                        <div className="grid w-full shrink-0 grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:w-[490px] xl:grid-cols-12">
+                        <details className="w-full shrink-0 xl:w-[490px]">
+                          <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]">
+                            Assign &amp; update
+                          </summary>
+                          <div className="mt-3 grid w-full grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-12">
                           <div className="xl:col-span-5">
                             <label
                               htmlFor={`hod-staff-${c.id}`}
@@ -676,7 +664,8 @@ export default function HodDashboard() {
                               </button>
                             </div>
                           ) : null}
-                        </div>
+                          </div>
+                        </details>
                       </div>
 
                       {rowFeedback ? (
