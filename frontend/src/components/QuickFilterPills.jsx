@@ -60,7 +60,7 @@ export default function QuickFilterPills({
             onClick={() => onChange(opt.key)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all ${
               active
-                ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                ? 'border-[#0A192F] bg-[#0A192F] text-white'
                 : isOverdueAlert
                 ? 'border-red-200 bg-red-50/70 text-red-700 hover:bg-red-100/70'
                 : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'

@@ -61,11 +61,11 @@ const PRIORITY_STYLES = {
 };
 
 const ROLE_STYLES = {
-  STUDENT: 'bg-blue-50 text-blue-800 border-blue-200',
-  STAFF: 'bg-teal-50 text-teal-800 border-teal-200',
-  HOD: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-  ADMIN: 'bg-slate-900 text-white border-slate-800',
-  DIRECTOR: 'bg-amber-50 text-amber-900 border-amber-300',
+  STUDENT: 'bg-[#EFF6FF] text-[#2563EB] border-blue-100',
+  STAFF: 'bg-slate-50 text-slate-700 border-slate-200',
+  HOD: 'bg-slate-50 text-slate-700 border-slate-200',
+  ADMIN: 'bg-slate-50 text-slate-700 border-slate-200',
+  DIRECTOR: 'bg-slate-50 text-slate-700 border-slate-200',
 };
 
 function formatDuration(ms) {
@@ -89,7 +89,7 @@ export function StatusBadge({ status }) {
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-tight ${meta.pill}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-tight ${meta.pill}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />
       {STATUS_LABELS[status] || status}
@@ -124,7 +124,7 @@ export function SensitiveBadge({ compact = false }) {
   return (
     <span
       title="Sensitive complaint: student identity protected at department level"
-      className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800"
+      className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800"
     >
       <ShieldAlert className="h-3 w-3 shrink-0" />
       {compact ? 'Sensitive' : 'Protected Identity (Sensitive)'}
@@ -157,7 +157,7 @@ export function SlaBadge({
     return (
       <span
         title={`SLA Deadline: ${new Date(slaDeadline).toLocaleString()}`}
-        className="tabular-nums inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
+        className="tabular-nums inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"
       >
         <CheckCircle2 className="h-3 w-3 shrink-0" />
         {metSla ? 'SLA Met' : 'Closed'}
@@ -173,7 +173,7 @@ export function SlaBadge({
     return (
       <span
         title={`SLA Deadline passed: ${new Date(slaDeadline).toLocaleString()}`}
-        className="tabular-nums inline-flex items-center gap-1 rounded-full border border-red-300 bg-red-50 px-2.5 py-0.5 text-[11px] font-bold text-red-700"
+        className="tabular-nums inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] font-bold text-red-700"
       >
         <AlertOctagon className="h-3 w-3 shrink-0" />
         {compact ? 'Overdue' : `Overdue · ${overdueDuration}`}
@@ -185,7 +185,7 @@ export function SlaBadge({
   return (
     <span
       title={`SLA Deadline: ${new Date(slaDeadline).toLocaleString()}`}
-      className={`tabular-nums inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+      className={`tabular-nums inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
         isNearDeadline
           ? 'border-orange-300 bg-orange-50 text-orange-800'
           : 'border-slate-200 bg-slate-50 text-slate-700'

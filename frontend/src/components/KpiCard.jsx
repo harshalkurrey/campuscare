@@ -7,29 +7,29 @@ export default function KpiCard({
   badgeText,
 }) {
   const toneClasses = {
-    slate: 'bg-slate-100 text-slate-700 border-slate-200',
+    slate: 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]',
     amber: 'bg-amber-50 text-amber-700 border-amber-200',
-    blue: 'bg-blue-50 text-blue-700 border-blue-200',
+    blue: 'bg-[#EFF6FF] text-[#2563EB] border-blue-100',
     emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     rose: 'bg-rose-50 text-rose-700 border-rose-200',
-    indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    indigo: 'bg-blue-50 text-blue-700 border-blue-100',
   };
 
   const badgeToneClasses = {
-    slate: 'text-slate-600 bg-slate-100',
+    slate: 'text-[#475569] bg-[#F8FAFC]',
     amber: 'text-amber-800 bg-amber-50',
-    blue: 'text-blue-700 bg-blue-50',
+    blue: 'text-[#2563EB] bg-[#EFF6FF]',
     emerald: 'text-emerald-700 bg-emerald-50',
     rose: 'text-rose-700 bg-rose-50',
-    indigo: 'text-indigo-700 bg-indigo-50',
+    indigo: 'text-blue-700 bg-blue-50',
   };
 
   return (
-    <div className="group rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-slate-300 sm:p-5">
+    <div className="group rounded-lg border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-slate-300 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
               {label}
             </p>
             {badgeText ? (
@@ -42,18 +42,18 @@ export default function KpiCard({
               </span>
             ) : null}
           </div>
-          <p className="font-heading tabular-nums mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <p className="font-heading tabular-nums mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
             {value}
           </p>
           {subtitle ? (
-            <p className="mt-1 text-[11px] leading-snug text-slate-500 sm:text-xs">
+            <p className="mt-1 text-[11px] leading-snug text-[#64748B] sm:text-xs">
               {subtitle}
             </p>
           ) : null}
         </div>
         {Icon ? (
           <div
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors sm:h-10 sm:w-10 ${
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors sm:h-10 sm:w-10 ${
               toneClasses[tone] || toneClasses.slate
             }`}
           >

@@ -91,3 +91,135 @@ select.ui-select {
 .animate-modal-in {
   animation: modalFadeIn 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Authenticated workspace surfaces */
+.dashboard-shell {
+  --dashboard-canvas: #ffffff;
+  --dashboard-surface: #f8fafc;
+  --dashboard-border: #e2e8f0;
+  --dashboard-ink: #0a192f;
+  --dashboard-muted: #475569;
+  --dashboard-subtle: #64748b;
+  --dashboard-accent: #2563eb;
+  background: var(--dashboard-canvas);
+  color: var(--dashboard-ink);
+}
+
+.dashboard-shell .dashboard-sidebar-content {
+  background: var(--dashboard-canvas);
+}
+
+.dashboard-shell .dashboard-main {
+  background: var(--dashboard-canvas);
+}
+
+.dashboard-shell h1,
+.dashboard-shell h2,
+.dashboard-shell h3,
+.dashboard-shell h4 {
+  color: var(--dashboard-ink);
+}
+
+.dashboard-shell [class~="text-slate-900"],
+.dashboard-shell [class~="text-slate-800"] {
+  color: var(--dashboard-ink);
+}
+
+.dashboard-shell [class~="text-slate-700"],
+.dashboard-shell [class~="text-slate-600"] {
+  color: var(--dashboard-muted);
+}
+
+.dashboard-shell [class~="text-slate-500"],
+.dashboard-shell [class~="text-slate-400"] {
+  color: var(--dashboard-subtle);
+}
+
+.dashboard-shell [class*="border-slate-200"],
+.dashboard-shell [class*="border-slate-300"] {
+  border-color: var(--dashboard-border);
+}
+
+.dashboard-shell [class*="shadow-"] {
+  box-shadow: none;
+}
+
+.dashboard-shell [class*="bg-[#0F172A]"],
+.dashboard-shell [class*="bg-[#0A192F]"] {
+  background-color: var(--dashboard-ink);
+}
+
+.dashboard-shell [class*="bg-[#1D4ED8]"],
+.dashboard-shell [class*="bg-blue-600"] {
+  background-color: var(--dashboard-accent);
+}
+
+.dashboard-shell [class*="text-[#1D4ED8]"],
+.dashboard-shell [class*="text-blue-600"] {
+  color: var(--dashboard-accent);
+}
+
+.dashboard-shell [class*="focus:border-[#1D4ED8]"]:focus,
+.dashboard-shell [class*="focus:border-blue-600"]:focus {
+  border-color: var(--dashboard-accent);
+}
+
+.dashboard-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border-color: var(--dashboard-border);
+  border-radius: 0.5rem;
+  color: var(--dashboard-ink);
+}
+
+.dashboard-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+  border-color: var(--dashboard-accent);
+  outline: 2px solid rgb(37 99 235 / 14%);
+  outline-offset: 1px;
+}
+
+.dashboard-shell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--dashboard-accent);
+  outline-offset: 2px;
+}
+
+.dashboard-main section[class*="rounded-xl"][class*="border"],
+.dashboard-main section[class*="rounded-2xl"][class*="border"] {
+  border-color: var(--dashboard-border);
+  border-radius: 0.75rem;
+}
+
+.dashboard-main table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.dashboard-main thead {
+  background: var(--dashboard-surface);
+}
+
+.dashboard-main th {
+  position: sticky;
+  top: 0;
+  background: var(--dashboard-surface);
+  color: var(--dashboard-muted);
+  font-weight: 600;
+}
+
+.dashboard-main th,
+.dashboard-main td {
+  border-color: var(--dashboard-border);
+}
+
+.dashboard-main tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.dashboard-shell [role="dialog"] > div[class*="rounded"] {
+  border-radius: 0.75rem;
+  box-shadow: 0 16px 40px rgb(10 25 47 / 10%);
+}
+
+@media (max-width: 639px) {
+  .dashboard-shell .dashboard-main {
+    padding-top: 1.25rem;
+  }
+}

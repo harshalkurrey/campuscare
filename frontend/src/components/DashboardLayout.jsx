@@ -10,7 +10,6 @@ import {
   LogOut,
   Menu,
   Search,
-  ShieldCheck,
   UserCircle,
   UserCheck,
   X,
@@ -19,6 +18,7 @@ import { useAuth } from '../context/AuthContext';
 import { ROLES, getDashboardPath } from '../constants/campus';
 import { RoleBadge } from './Badges';
 import NotificationBell from './NotificationBell';
+import BrandLogo from './BrandLogo';
 
 function getRoleNavItems(role) {
   switch (role) {
@@ -129,8 +129,8 @@ export default function DashboardLayout({
         className={({ isActive }) =>
           `group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
             isActive
-              ? 'bg-white/10 text-white ring-1 ring-white/15'
-              : 'text-slate-300 hover:bg-white/5 hover:text-white'
+              ? 'bg-[#EFF6FF] text-[#2563EB]'
+              : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0A192F]'
           }`
         }
       >
@@ -139,14 +139,14 @@ export default function DashboardLayout({
             {isActive ? (
               <span
                 aria-hidden="true"
-                className="absolute top-1.5 bottom-1.5 left-0 w-1 rounded-r-full bg-[#3B82F6]"
+                className="absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-r-full bg-[#2563EB]"
               />
             ) : null}
             <Icon
               className={`h-4 w-4 shrink-0 ${
                 isActive
-                  ? 'text-blue-400'
-                  : 'text-slate-400 group-hover:text-slate-200'
+                  ? 'text-[#2563EB]'
+                  : 'text-[#64748B] group-hover:text-[#0A192F]'
               }`}
             />
             <span>{item.label}</span>
@@ -157,25 +157,15 @@ export default function DashboardLayout({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#0F172A] text-slate-100">
-      <div className="flex items-center justify-between border-b border-slate-800/80 px-5 py-4">
-        <Link to={homePath} className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1D4ED8] text-white ring-1 ring-blue-400/30">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="font-heading block text-sm font-bold tracking-tight text-white">
-              Campus Care
-            </span>
-            <span className="block text-[11px] font-medium text-slate-400">
-              Grievance Platform
-            </span>
-          </div>
+    <div className="dashboard-sidebar-content flex h-full flex-col bg-white text-[#0A192F]">
+      <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
+        <Link to={homePath} className="flex min-w-0 items-center">
+          <BrandLogo className="h-10 w-auto max-w-[174px]" />
         </Link>
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+          className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0A192F] lg:hidden"
           aria-label="Close navigation menu"
         >
           <X className="h-5 w-5" />
@@ -183,13 +173,13 @@ export default function DashboardLayout({
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-        <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
           Workspace
         </p>
         {roleNavItems.map(renderNavLink)}
 
         <div className="pt-5">
-          <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
             Account &amp; Policy
           </p>
           {renderNavLink({
@@ -205,44 +195,44 @@ export default function DashboardLayout({
           <Link
             to="/"
             onClick={() => setSidebarOpen(false)}
-            className="group flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+            className="group flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
           >
-            <Home className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-slate-200" />
+            <Home className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#0A192F]" />
             Public Home
           </Link>
         </div>
       </nav>
 
-      <div className="border-t border-slate-800/80 p-4">
-        <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/60 p-3">
+      <div className="border-t border-[#E2E8F0] p-4">
+        <div className="flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
           {user?.avatarUrl ? (
             <img
               src={user.avatarUrl}
               alt={user.name}
-              className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-white/15"
+              className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[#E2E8F0]"
             />
           ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] text-xs font-bold text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#2563EB]">
               {initials}
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-bold text-white">
+            <p className="truncate text-xs font-semibold text-[#0A192F]">
               {user?.name}
             </p>
-            <p className="truncate text-[11px] text-slate-400">{user?.email}</p>
+            <p className="truncate text-[11px] text-[#64748B]">{user?.email}</p>
           </div>
         </div>
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <RoleBadge role={user?.role} />
-          <span className="rounded-md border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">
+          <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]">
             {user?.department || 'Central'}
           </span>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-700 hover:text-white"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
         >
           <LogOut className="h-3.5 w-3.5" />
           Sign Out
@@ -252,9 +242,9 @@ export default function DashboardLayout({
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC]">
+    <div className="dashboard-shell flex min-h-screen bg-white text-[#0A192F]">
       {/* Fixed Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-800 lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-[#E2E8F0] bg-white lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -262,32 +252,39 @@ export default function DashboardLayout({
       {sidebarOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0A192F]/30 backdrop-blur-[2px]"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 w-64 shrink-0">{sidebarContent}</aside>
+          <aside className="relative z-10 w-72 max-w-[85vw] shrink-0 border-r border-[#E2E8F0] shadow-xl">{sidebarContent}</aside>
         </div>
       ) : null}
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/85 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+                className="shrink-0 rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:bg-[#F8FAFC] lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-5 w-5" />
               </button>
+              <Link
+                to={homePath}
+                className="shrink-0 lg:hidden"
+                aria-label="Campus Care dashboard home"
+              >
+                <BrandLogo className="h-8 w-auto" />
+              </Link>
               <div className="min-w-0">
-                <h1 className="font-heading truncate text-base font-bold text-slate-900 sm:text-xl">
+                <h1 className="font-heading truncate text-base font-bold text-[#0A192F] sm:text-xl">
                   {title}
                 </h1>
                 {subtitle ? (
-                  <p className="line-clamp-1 text-xs text-slate-500 sm:text-[13px]">
+                  <p className="line-clamp-1 text-xs text-[#64748B] sm:text-[13px]">
                     {subtitle}
                   </p>
                 ) : null}
@@ -300,14 +297,14 @@ export default function DashboardLayout({
                 onSubmit={handleSearchSubmit}
                 className="relative hidden md:block"
               >
-                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
+                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-[#64748B]" />
                 <input
                   ref={desktopSearchRef}
                   type="search"
                   value={effectiveSearch}
                   onChange={handleSearchInput}
                   placeholder="Search complaints..."
-                  className="h-9 w-48 rounded-lg border border-slate-200 bg-slate-50/80 pr-8 pl-8 text-xs text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden xl:w-64"
+                  className="h-9 w-48 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] pr-8 pl-8 text-xs text-[#0A192F] placeholder:text-[#64748B] transition-colors focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-hidden xl:w-64"
                 />
                 {!effectiveSearch ? (
                   <kbd className="pointer-events-none absolute right-2.5 top-2 rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-400">
@@ -322,13 +319,13 @@ export default function DashboardLayout({
 
               <Link
                 to="/profile"
-                className="hidden items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 transition-colors hover:border-slate-300 hover:bg-slate-50 sm:flex"
+                className="hidden items-center gap-2.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 transition-colors hover:bg-[#F8FAFC] sm:flex"
               >
                 <div className="text-right">
-                  <p className="text-xs font-semibold text-slate-900">
+                  <p className="text-xs font-semibold text-[#0A192F]">
                     {user?.name}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#64748B]">
                     {user?.department || 'Central'}
                   </p>
                 </div>
