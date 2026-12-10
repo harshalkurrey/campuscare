@@ -22,7 +22,6 @@ import {
   Paperclip,
   Plus,
   Search,
-  ShieldCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -110,10 +109,17 @@ const sampleCases = [
 ];
 
 const trustPillars = [
-  { icon: ShieldCheck, title: 'Student Privacy', description: 'Sensitive details stay protected by role.' },
-  { icon: History, title: 'Full Transparency', description: 'Status and recorded actions stay visible.' },
-  { icon: Users, title: 'Clear Accountability', description: 'Ownership is clear at each review step.' },
-  { icon: FileCheck2, title: 'Structured Resolution', description: 'Routing, action, and closure stay connected.' },
+  { icon: LockKeyhole, title: 'Privacy First', description: 'Student identity and complaint information remain protected.' },
+  { icon: History, title: 'Transparency', description: 'Students can track complaint progress and updates.' },
+  { icon: Users, title: 'Accountability', description: 'Complaints are handled by the appropriate authorized college authorities.' },
+  { icon: FileCheck2, title: 'Structured Resolution', description: 'A clear process guides complaints towards resolution.' },
+];
+
+const trustDividerClasses = [
+  'sm:border-r sm:border-b sm:border-slate-200 lg:border-b-0 lg:border-r-0 lg:pr-6',
+  'sm:border-b sm:border-slate-200 lg:border-b-0 lg:border-r-0 lg:pr-6',
+  'sm:border-r sm:border-slate-200 lg:border-r-0 lg:pr-6',
+  '',
 ];
 
 const processSteps = [
@@ -407,12 +413,20 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="trust" aria-label={t('Campus Care principles')} className="px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-            <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
-              <p className="px-4 pt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#64748B] sm:px-5">{t('02 · Trust')}</p>
-              <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] sm:grid-cols-2 sm:divide-x sm:divide-y-0 xl:grid-cols-4">
-            {trustPillars.map(({ icon: Icon, title, description }) => <article key={title} className="flex items-start gap-3 px-4 py-4 sm:px-5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><div><h2 className="text-xs font-semibold text-[#0A192F]">{t(title)}</h2><p className="mt-1 text-[11px] leading-4 text-[#64748B]">{t(description)}</p></div></article>)}
-              </div>
+        <section id="trust" aria-label={t('Trust principles')} className="border-y border-[#E2E8F0] bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#64748B]">{t('BUILT ON FOUR CORE PRINCIPLES')}</p>
+            <ul className="mt-4 grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
+              {trustPillars.map(({ icon: Icon, title, description }, index) => (
+                <li key={title} className={`flex min-w-0 items-start gap-3 px-2 py-5 sm:px-5 ${trustDividerClasses[index]}`}>
+                  <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" strokeWidth={1.8} />
+                  <div className="min-w-0">
+                    <h2 className="font-heading text-sm font-semibold text-[#0A192F]">{t(title)}</h2>
+                    <p className="mt-1 text-xs leading-5 text-[#475569]">{t(description)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
