@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertOctagon, CheckCircle2, Clock, LockKeyhole } from 'lucide-react';
 import { ROLE_LABELS, STATUS_LABELS } from '../constants/campus';
+import { useLanguage } from '../context/LanguageContext';
 
 const STATUS_META = {
   SUBMITTED: {
@@ -83,6 +84,7 @@ function formatDuration(ms) {
 }
 
 export function StatusBadge({ status }) {
+  const { t } = useLanguage();
   const meta = STATUS_META[status] || {
     pill: 'bg-slate-100 text-slate-700 border-slate-200',
     dot: 'bg-slate-500',
@@ -92,42 +94,45 @@ export function StatusBadge({ status }) {
       className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-tight ${meta.pill}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />
-      {STATUS_LABELS[status] || status}
+      {t(STATUS_LABELS[status] || status)}
     </span>
   );
 }
 
 export function PriorityBadge({ priority }) {
+  const { t } = useLanguage();
   const style =
     PRIORITY_STYLES[priority] || 'bg-slate-100 text-slate-700 border-slate-200';
   return (
     <span
       className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${style}`}
     >
-      {priority}
+      {t(priority)}
     </span>
   );
 }
 
 export function RoleBadge({ role }) {
+  const { t } = useLanguage();
   const style = ROLE_STYLES[role] || 'bg-slate-100 text-slate-800 border-slate-200';
   return (
     <span
       className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-wide ${style}`}
     >
-      {ROLE_LABELS[role] || role}
+      {t(ROLE_LABELS[role] || role)}
     </span>
   );
 }
 
 export function SensitiveBadge({ compact = false }) {
+  const { t } = useLanguage();
   return (
     <span
-      title="Sensitive complaint: student identity protected at department level"
+      title={t('Sensitive complaint: student identity protected at department level')}
       className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800"
     >
       <LockKeyhole className="h-3 w-3 shrink-0" />
-      {compact ? 'Sensitive' : 'Protected Identity (Sensitive)'}
+      {compact ? t('Sensitive') : t('Protected Identity (Sensitive)')}
     </span>
   );
 }
@@ -139,6 +144,7 @@ export function SlaBadge({
   resolvedAt,
   compact = false,
 }) {
+  const { t } = useLanguage();
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -156,11 +162,11 @@ export function SlaBadge({
       resolvedAt && new Date(resolvedAt).getTime() <= deadlineMs;
     return (
       <span
-        title={`SLA Deadline: ${new Date(slaDeadline).toLocaleString()}`}
+        title={t('SLA Deadline: {date}', { date: new Date(slaDeadline).toLocaleString() })}
         className="tabular-nums inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"
       >
         <CheckCircle2 className="h-3 w-3 shrink-0" />
-        {metSla ? 'SLA Met' : 'Closed'}
+        {metSla ? t('SLA Met') : t('Closed')}
       </span>
     );
   }
@@ -172,11 +178,11 @@ export function SlaBadge({
     const overdueDuration = formatDuration(Math.abs(diffMs));
     return (
       <span
-        title={`SLA Deadline passed: ${new Date(slaDeadline).toLocaleString()}`}
+        title={t('SLA Deadline passed: {date}', { date: new Date(slaDeadline).toLocaleString() })}
         className="tabular-nums inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] font-bold text-red-700"
       >
         <AlertOctagon className="h-3 w-3 shrink-0" />
-        {compact ? 'Overdue' : `Overdue · ${overdueDuration}`}
+        {compact ? t('Overdue') : t('Overdue · {duration}', { duration: overdueDuration })}
       </span>
     );
   }
@@ -184,7 +190,7 @@ export function SlaBadge({
   const isNearDeadline = diffMs <= 12 * 60 * 60 * 1000;
   return (
     <span
-      title={`SLA Deadline: ${new Date(slaDeadline).toLocaleString()}`}
+      title={t('SLA Deadline: {date}', { date: new Date(slaDeadline).toLocaleString() })}
       className={`tabular-nums inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
         isNearDeadline
           ? 'border-orange-300 bg-orange-50 text-orange-800'
@@ -194,7 +200,7 @@ export function SlaBadge({
       <Clock className="h-3 w-3 shrink-0" />
       {compact
         ? `${formatDuration(diffMs)}`
-        : `SLA: ${formatDuration(diffMs)} left`}
+        : t('SLA: {duration} left', { duration: formatDuration(diffMs) })}
     </span>
   );
 }

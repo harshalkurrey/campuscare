@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useMemo } from 'react';
 import {
   AlertOctagon,
@@ -73,6 +75,7 @@ export default function ReportsAnalyticsPanel({
   title = 'Reports & Analytics',
   filenamePrefix = 'campus-care-report',
 }) {
+  const { t } = useLanguage();
   const analytics = useMemo(() => {
     const total = complaints.length;
     const resolvedCases = complaints.filter((c) =>
@@ -91,15 +94,15 @@ export default function ReportsAnalyticsPanel({
           )
       );
 
-    let avgResolutionLabel = 'N/A';
+    let avgResolutionLabel = t('N/A');
     if (durationsMs.length > 0) {
       const avgMs =
         durationsMs.reduce((sum, val) => sum + val, 0) / durationsMs.length;
       const avgHours = avgMs / (1000 * 60 * 60);
       avgResolutionLabel =
         avgHours >= 48
-          ? `${(avgHours / 24).toFixed(1)} days`
-          : `${avgHours.toFixed(1)} hrs`;
+          ? t('{count} days', { count: (avgHours / 24).toFixed(1) })
+          : t('{count} hrs', { count: avgHours.toFixed(1) });
     }
 
     const overdueCount = complaints.filter((c) => c.isOverdue).length;
@@ -143,7 +146,7 @@ export default function ReportsAnalyticsPanel({
       byDepartment,
       byCategory,
     };
-  }, [complaints]);
+  }, [complaints, t]);
 
   return (
     <section className="space-y-6">
@@ -151,7 +154,7 @@ export default function ReportsAnalyticsPanel({
         <div>
           <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
             <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
-            {title}
+            {t(title)}
           </h2>
         </div>
 
@@ -162,24 +165,23 @@ export default function ReportsAnalyticsPanel({
           className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
-          Export CSV Report ({complaints.length})
+          {t('Export CSV Report ({count})', { count: complaints.length })}
         </button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Resolution Rate
-            </span>
+            </Tx></span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
           <p className="font-heading tabular-nums mt-2 text-3xl font-bold text-slate-900">
             {analytics.resolutionRate}%
           </p>
           <p className="tabular-nums mt-1 text-xs text-slate-500">
-            {analytics.resolvedCount} of {analytics.total} complaints resolved or
-            closed
+            {t('{resolved} of {total} complaints resolved or closed', { resolved: analytics.resolvedCount, total: analytics.total })}
           </p>
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
             <div
@@ -191,24 +193,24 @@ export default function ReportsAnalyticsPanel({
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Avg. Resolution Time
-            </span>
+            </Tx></span>
             <Clock className="h-4 w-4 text-[#1D4ED8]" />
           </div>
           <p className="font-heading tabular-nums mt-2 text-3xl font-bold text-slate-900">
             {analytics.avgResolutionLabel}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500"><Tx>
             Elapsed from submission timestamp to resolution
-          </p>
+          </Tx></p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               SLA Compliance (On-Time vs Overdue)
-            </span>
+            </Tx></span>
             {analytics.overdueCount > 0 ? (
               <AlertOctagon className="h-4 w-4 text-rose-600" />
             ) : (
@@ -220,10 +222,10 @@ export default function ReportsAnalyticsPanel({
           </p>
           <div className="tabular-nums mt-1 flex items-center justify-between text-xs">
             <span className="font-medium text-emerald-700">
-              {analytics.onTimeCount} On-Time
+              {analytics.onTimeCount} {t('On-Time')}
             </span>
             <span className="font-semibold text-rose-700">
-              {analytics.overdueCount} Overdue
+              {analytics.overdueCount} {t('Overdue')}
             </span>
           </div>
           <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-rose-200">
@@ -239,22 +241,22 @@ export default function ReportsAnalyticsPanel({
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
             <Layers className="h-4 w-4 text-[#1D4ED8]" />
-            <h3 className="font-heading text-sm font-bold text-slate-900">
+            <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>
               Department-Wise Breakdown
-            </h3>
+            </Tx></h3>
           </div>
 
           {analytics.byDepartment.length === 0 ? (
-            <p className="py-8 text-center text-xs text-slate-500">
+            <p className="py-8 text-center text-xs text-slate-500"><Tx>
               No department data for current filter.
-            </p>
+            </Tx></p>
           ) : (
             <div className="mt-4 space-y-3.5">
               {analytics.byDepartment.map((item) => (
                 <div key={item.name}>
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-slate-800">
-                      {item.name}
+                      {t(item.name)}
                     </span>
                     <span className="tabular-nums font-mono text-slate-600">
                       {item.count} ({item.percent}%)
@@ -275,22 +277,22 @@ export default function ReportsAnalyticsPanel({
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
             <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
-            <h3 className="font-heading text-sm font-bold text-slate-900">
+            <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>
               Category Distribution
-            </h3>
+            </Tx></h3>
           </div>
 
           {analytics.byCategory.length === 0 ? (
-            <p className="py-8 text-center text-xs text-slate-500">
+            <p className="py-8 text-center text-xs text-slate-500"><Tx>
               No category data for current filter.
-            </p>
+            </Tx></p>
           ) : (
             <div className="mt-4 space-y-3.5">
               {analytics.byCategory.map((item) => (
                 <div key={item.name}>
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-slate-800">
-                      {item.name}
+                      {t(item.name)}
                     </span>
                     <span className="tabular-nums font-mono text-slate-600">
                       {item.count} ({item.percent}%)

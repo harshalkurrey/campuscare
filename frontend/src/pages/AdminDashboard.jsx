@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -43,6 +45,7 @@ import {
 } from '../constants/campus';
 
 export default function AdminDashboard() {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const [complaints, setComplaints] = useState([]);
   const [staffUsers, setStaffUsers] = useState([]);
@@ -234,7 +237,7 @@ export default function AdminDashboard() {
       }));
       setFeedback((prev) => ({
         ...prev,
-        [updated.id]: { type: 'success', message: 'Changes saved & audit logged' },
+        [updated.id]: { type: 'success', message: t('Changes saved & audit logged') },
       }));
       window.dispatchEvent(new CustomEvent('campus-care:refresh-notifications'));
     } catch (err) {
@@ -277,18 +280,18 @@ export default function AdminDashboard() {
             }
             className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" /><Tx>
             Export CSV
-          </button>
+          </Tx></button>
           <button
             type="button"
             onClick={fetchData}
             disabled={loading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /><Tx>
             Refresh
-          </button>
+          </Tx></button>
         </div>
       }
     >
@@ -341,9 +344,9 @@ export default function AdminDashboard() {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <ClipboardList className="h-3.5 w-3.5" />
+            <ClipboardList className="h-3.5 w-3.5" /><Tx>
             Triage Queue
-          </button>
+          </Tx></button>
           <button
             type="button"
             onClick={() => setActiveView('reports')}
@@ -366,9 +369,9 @@ export default function AdminDashboard() {
           }
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:hidden"
         >
-          <Download className="h-3.5 w-3.5" />
+          <Download className="h-3.5 w-3.5" /><Tx>
           Export CSV
-        </button>
+        </Tx></button>
       </div>
 
       {error ? (
@@ -378,15 +381,15 @@ export default function AdminDashboard() {
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-            <span>{error}</span>
+            <span>{t(error)}</span>
           </div>
           <button
             type="button"
             onClick={fetchData}
             className="font-semibold underline"
-          >
+          ><Tx>
             Retry
-          </button>
+          </Tx></button>
         </div>
       ) : null}
 
@@ -408,35 +411,35 @@ export default function AdminDashboard() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search code, title, student..."
+                placeholder={t('Search code, title, student...')}
                 className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:bg-white focus:outline-hidden"
               />
             </div>
 
             <select
-              aria-label="Filter by Department"
+              aria-label={t('Filter by Department')}
               value={departmentFilter}
               onChange={(e) => setDepartmentFilter(e.target.value)}
               className="ui-select w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden sm:w-auto"
             >
-              <option value="ALL">All Departments</option>
+              <option value="ALL"><Tx>All Departments</Tx></option>
               {availableDepartments.map((dept) => (
                 <option key={dept} value={dept}>
-                  {dept}
+                  {t(dept)}
                 </option>
               ))}
             </select>
 
             <select
-              aria-label="Filter by Priority"
+              aria-label={t('Filter by Priority')}
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
               className="ui-select w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden sm:w-auto"
             >
-              <option value="ALL">All Priorities</option>
+              <option value="ALL"><Tx>All Priorities</Tx></option>
               {PRIORITIES.map((p) => (
                 <option key={p} value={p}>
-                  {p}
+                  {t(p)}
                 </option>
               ))}
             </select>
@@ -446,9 +449,9 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={resetFilters}
                 className="text-xs font-semibold text-[#1D4ED8] hover:underline"
-              >
+              ><Tx>
                 Clear filters
-              </button>
+              </Tx></button>
             ) : null}
           </div>
         </div>
@@ -464,7 +467,7 @@ export default function AdminDashboard() {
         <div className="mt-6">
           <ReportsAnalyticsPanel
             complaints={filteredComplaints}
-            title="Reports & Analytics"
+            title={t('Reports & Analytics')}
             filenamePrefix="campus-care-admin-report"
           />
         </div>
@@ -475,17 +478,17 @@ export default function AdminDashboard() {
           ) : filteredComplaints.length === 0 ? (
             <EmptyStatePanel
               icon={ClipboardList}
-              title="No complaints match current filters"
-              description="Try changing the filters or search terms."
+              title={t('No complaints match current filters')}
+              description={t('Try changing the filters or search terms.')}
               action={
                 hasActiveFilters ? (
                   <button
                     type="button"
                     onClick={resetFilters}
                     className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                  >
+                  ><Tx>
                     Clear All Filters
-                  </button>
+                  </Tx></button>
                 ) : null
               }
             />
@@ -544,9 +547,9 @@ export default function AdminDashboard() {
                             }
                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                           >
-                            <Eye className="h-3.5 w-3.5" />
+                            <Eye className="h-3.5 w-3.5" /><Tx>
                             Timeline
-                          </button>
+                          </Tx></button>
                           <button
                             type="button"
                             onClick={() =>
@@ -554,9 +557,9 @@ export default function AdminDashboard() {
                             }
                             className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-blue-100"
                           >
-                            <MessageSquare className="h-3.5 w-3.5" />
+                            <MessageSquare className="h-3.5 w-3.5" /><Tx>
                             Chat
-                          </button>
+                          </Tx></button>
                           <button
                             type="button"
                             onClick={() =>
@@ -564,9 +567,9 @@ export default function AdminDashboard() {
                             }
                             className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                           >
-                            <Lock className="h-3.5 w-3.5" />
+                            <Lock className="h-3.5 w-3.5" /><Tx>
                             Notes
-                          </button>
+                          </Tx></button>
                         </div>
                       </div>
 
@@ -586,17 +589,17 @@ export default function AdminDashboard() {
                     </div>
 
                     <details className="mt-3">
-                      <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]">
+                      <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]"><Tx>
                         Update complaint
-                      </summary>
+                      </Tx></summary>
                       <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-12">
                       <div className="lg:col-span-3">
                         <label
                           htmlFor={`admin-dept-${c.id}`}
                           className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                        >
+                        ><Tx>
                           Department
-                        </label>
+                        </Tx></label>
                         <select
                           id={`admin-dept-${c.id}`}
                           value={draft.department}
@@ -617,9 +620,9 @@ export default function AdminDashboard() {
                         <label
                           htmlFor={`admin-staff-${c.id}`}
                           className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                        >
+                        ><Tx>
                           Assign Staff / HOD
-                        </label>
+                        </Tx></label>
                         <select
                           id={`admin-staff-${c.id}`}
                           value={draft.assignedToId}
@@ -628,7 +631,7 @@ export default function AdminDashboard() {
                           }
                           className="ui-select mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
                         >
-                          <option value="">Unassigned</option>
+                          <option value=""><Tx>Unassigned</Tx></option>
                           {staffUsers.map((member) => (
                             <option key={member.id} value={member.id}>
                               {member.name} ({member.role}
@@ -645,9 +648,9 @@ export default function AdminDashboard() {
                         <label
                           htmlFor={`admin-priority-${c.id}`}
                           className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                        >
+                        ><Tx>
                           Priority
-                        </label>
+                        </Tx></label>
                         <select
                           id={`admin-priority-${c.id}`}
                           value={draft.priority}
@@ -668,9 +671,9 @@ export default function AdminDashboard() {
                         <label
                           htmlFor={`admin-status-${c.id}`}
                           className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                        >
+                        ><Tx>
                           Status
-                        </label>
+                        </Tx></label>
                         <select
                           id={`admin-status-${c.id}`}
                           value={draft.status}
@@ -681,7 +684,7 @@ export default function AdminDashboard() {
                         >
                           {STATUSES.map((st) => (
                             <option key={st} value={st}>
-                              {STATUS_LABELS[st]}
+                              {t(STATUS_LABELS[st])}
                             </option>
                           ))}
                         </select>
@@ -691,9 +694,9 @@ export default function AdminDashboard() {
                         <label
                           htmlFor={`admin-note-${c.id}`}
                           className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                        >
+                        ><Tx>
                           Resolution Note
-                        </label>
+                        </Tx></label>
                         <input
                           id={`admin-note-${c.id}`}
                           type="text"
@@ -701,7 +704,7 @@ export default function AdminDashboard() {
                           onChange={(e) =>
                             updateDraft(c.id, 'resolutionNote', e.target.value)
                           }
-                          placeholder="Optional resolution or triage note..."
+                          placeholder={t('Optional resolution or triage note...')}
                           className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
                         />
                       </div>
@@ -732,7 +735,7 @@ export default function AdminDashboard() {
                             : 'text-rose-700'
                         }`}
                       >
-                        {rowFeedback.message}
+                        {t(rowFeedback.message)}
                       </p>
                     ) : null}
                   </div>

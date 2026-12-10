@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -40,6 +42,7 @@ import { STATUSES, STATUS_LABELS } from '../constants/campus';
 import { useAuth } from '../context/AuthContext';
 
 export default function HodDashboard() {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [complaints, setComplaints] = useState([]);
@@ -272,18 +275,18 @@ export default function HodDashboard() {
             }
             className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" /><Tx>
             Export CSV
-          </button>
+          </Tx></button>
           <button
             type="button"
             onClick={fetchData}
             disabled={loading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /><Tx>
             Refresh
-          </button>
+          </Tx></button>
         </div>
       }
     >
@@ -329,9 +332,9 @@ export default function HodDashboard() {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <ClipboardList className="h-3.5 w-3.5" />
+            <ClipboardList className="h-3.5 w-3.5" /><Tx>
             Department Queue
-          </button>
+          </Tx></button>
           <button
             type="button"
             onClick={() => setActiveView('reports')}
@@ -357,9 +360,9 @@ export default function HodDashboard() {
           }
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:hidden"
         >
-          <Download className="h-3.5 w-3.5" />
+          <Download className="h-3.5 w-3.5" /><Tx>
           Export CSV
-        </button>
+        </Tx></button>
       </div>
 
       {error ? (
@@ -369,15 +372,15 @@ export default function HodDashboard() {
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-            <span>{error}</span>
+            <span>{t(error)}</span>
           </div>
           <button
             type="button"
             onClick={fetchData}
             className="font-semibold underline"
-          >
+          ><Tx>
             Retry
-          </button>
+          </Tx></button>
         </div>
       ) : null}
 
@@ -385,7 +388,7 @@ export default function HodDashboard() {
         <div className="mt-6">
           <ReportsAnalyticsPanel
             complaints={filteredComplaints}
-            title="Department Reports"
+      title={t('Department Reports')}
             filenamePrefix={`campus-care-hod-${(
               user?.department || 'dept'
             ).toLowerCase()}`}
@@ -397,9 +400,9 @@ export default function HodDashboard() {
             <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#1D4ED8]" />
-                <h2 className="font-heading text-sm font-bold text-slate-900">
+                <h2 className="font-heading text-sm font-bold text-slate-900"><Tx>
                   Department Handler Workload
-                </h2>
+                </Tx></h2>
               </div>
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {staffWorkload.map((member) => (
@@ -442,10 +445,10 @@ export default function HodDashboard() {
                   <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
                   <input
                     type="search"
-                    aria-label="Search department cases"
+                    aria-label={t('Search department cases')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search cases"
+                    placeholder={t('Search cases')}
                     className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
                   />
                 </label>
@@ -463,8 +466,8 @@ export default function HodDashboard() {
             ) : filteredComplaints.length === 0 ? (
               <EmptyStatePanel
                 icon={ClipboardList}
-                title={`No complaints match in ${user?.department || 'department'}`}
-                description="Department cases will appear here."
+                title={t('No complaints match in {department}', { department: t(user?.department || 'department') })}
+                description={t('Department cases will appear here.')}
                 action={
                   complaints.length > 0 ? (
                     <button
@@ -474,9 +477,9 @@ export default function HodDashboard() {
                         setSearchQuery('');
                       }}
                       className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                    >
+                    ><Tx>
                       Clear All Filters
-                    </button>
+                    </Tx></button>
                   ) : null
                 }
               />
@@ -528,9 +531,9 @@ export default function HodDashboard() {
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-500">
                             {isProtected ? (
                               <span className="inline-flex items-center gap-1 font-semibold text-amber-800">
-                                <Lock className="h-3.5 w-3.5" />
+                                <Lock className="h-3.5 w-3.5" /><Tx>
                                 Protected Identity (Sensitive)
-                              </span>
+                              </Tx></span>
                             ) : (
                               <span>
                                 Submitted by{' '}
@@ -553,9 +556,9 @@ export default function HodDashboard() {
                               }
                               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                             >
-                              <Eye className="h-3.5 w-3.5" />
+                              <Eye className="h-3.5 w-3.5" /><Tx>
                               Timeline
-                            </button>
+                            </Tx></button>
                             <button
                               type="button"
                               onClick={() =>
@@ -563,9 +566,9 @@ export default function HodDashboard() {
                               }
                               className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                             >
-                              <Lock className="h-3.5 w-3.5" />
+                              <Lock className="h-3.5 w-3.5" /><Tx>
                               Notes
-                            </button>
+                            </Tx></button>
                             <button
                               type="button"
                               onClick={() =>
@@ -573,9 +576,9 @@ export default function HodDashboard() {
                               }
                               className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-blue-100"
                             >
-                              <MessageSquare className="h-3.5 w-3.5" />
+                              <MessageSquare className="h-3.5 w-3.5" /><Tx>
                               Chat
-                            </button>
+                            </Tx></button>
                           </div>
                         </div>
 
@@ -588,9 +591,9 @@ export default function HodDashboard() {
                             <label
                               htmlFor={`hod-staff-${c.id}`}
                               className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                            >
+                            ><Tx>
                               Assign Staff
-                            </label>
+                            </Tx></label>
                             <select
                               id={`hod-staff-${c.id}`}
                               value={draft.assignedToId}
@@ -599,7 +602,7 @@ export default function HodDashboard() {
                               }
                               className="ui-select mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
                             >
-                              <option value="">Unassigned</option>
+                              <option value=""><Tx>Unassigned</Tx></option>
                               {sortedStaff.map((member) => (
                                 <option key={member.id} value={member.id}>
                                   {member.name} ({member.role}
@@ -616,9 +619,9 @@ export default function HodDashboard() {
                             <label
                               htmlFor={`hod-status-${c.id}`}
                               className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                            >
+                            ><Tx>
                               Status
-                            </label>
+                            </Tx></label>
                             <select
                               id={`hod-status-${c.id}`}
                               value={draft.status}
@@ -629,7 +632,7 @@ export default function HodDashboard() {
                             >
                               {STATUSES.map((st) => (
                                 <option key={st} value={st}>
-                                  {STATUS_LABELS[st]}
+                                  {t(STATUS_LABELS[st])}
                                 </option>
                               ))}
                             </select>
@@ -659,9 +662,9 @@ export default function HodDashboard() {
                                 disabled={isSaving}
                                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100 disabled:opacity-60"
                               >
-                                <AlertTriangle className="h-3.5 w-3.5" />
+                                <AlertTriangle className="h-3.5 w-3.5" /><Tx>
                                 Escalate to Director
-                              </button>
+                              </Tx></button>
                             </div>
                           ) : null}
                           </div>
@@ -676,7 +679,7 @@ export default function HodDashboard() {
                               : 'text-rose-700'
                           }`}
                         >
-                          {rowFeedback.message}
+                          {t(rowFeedback.message)}
                         </p>
                       ) : null}
                     </div>

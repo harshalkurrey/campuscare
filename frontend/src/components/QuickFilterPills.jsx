@@ -1,3 +1,5 @@
+import { useLanguage } from '../context/LanguageContext';
+
 export const QUICK_FILTER_OPTIONS = [
   { key: 'ALL', label: 'All' },
   { key: 'PENDING', label: 'Pending' },
@@ -32,13 +34,13 @@ export function matchesQuickFilter(complaint, quickFilter) {
       return true;
   }
 }
-
 export default function QuickFilterPills({
   complaints = [],
   value,
   onChange,
   showEscalated = true,
 }) {
+  const { t } = useLanguage();
   const options = showEscalated
     ? QUICK_FILTER_OPTIONS
     : QUICK_FILTER_OPTIONS.filter((o) => o.key !== 'ESCALATED');
@@ -66,7 +68,7 @@ export default function QuickFilterPills({
                 : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
-            <span>{opt.label}</span>
+            <span>{t(opt.label)}</span>
             <span
               className={`tabular-nums rounded px-1.5 py-0.5 text-[10px] font-bold ${
                 active

@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -38,6 +40,7 @@ import {
 } from '../constants/campus';
 
 export default function DirectorDashboard() {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const [complaints, setComplaints] = useState([]);
   const [drafts, setDrafts] = useState({});
@@ -197,7 +200,7 @@ export default function DirectorDashboard() {
         ...prev,
         [updated.id]: {
           type: 'success',
-          message: `Executive decision saved (${STATUS_LABELS[updated.status]})`,
+          message: t('Executive decision saved ({status})', { status: t(STATUS_LABELS[updated.status]) }),
         },
       }));
       window.dispatchEvent(new CustomEvent('campus-care:refresh-notifications'));
@@ -231,18 +234,18 @@ export default function DirectorDashboard() {
             }
             className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" /><Tx>
             Export CSV
-          </button>
+          </Tx></button>
           <button
             type="button"
             onClick={fetchComplaints}
             disabled={loading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /><Tx>
             Refresh
-          </button>
+          </Tx></button>
         </div>
       }
     >
@@ -288,9 +291,9 @@ export default function DirectorDashboard() {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Crown className="h-3.5 w-3.5" />
+            <Crown className="h-3.5 w-3.5" /><Tx>
             Executive Oversight
-          </button>
+          </Tx></button>
           <button
             type="button"
             onClick={() => setActiveView('reports')}
@@ -309,10 +312,10 @@ export default function DirectorDashboard() {
           <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
           <input
             type="search"
-            aria-label="Search complaints"
+            aria-label={t('Search complaints')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search complaints"
+            placeholder={t('Search complaints')}
             className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
           />
         </label>
@@ -328,9 +331,9 @@ export default function DirectorDashboard() {
           }
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:hidden"
         >
-          <Download className="h-3.5 w-3.5" />
+          <Download className="h-3.5 w-3.5" /><Tx>
           Export CSV
-        </button>
+        </Tx></button>
       </div>
 
       {error ? (
@@ -340,15 +343,15 @@ export default function DirectorDashboard() {
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-            <span>{error}</span>
+            <span>{t(error)}</span>
           </div>
           <button
             type="button"
             onClick={fetchComplaints}
             className="font-semibold underline"
-          >
+          ><Tx>
             Retry
-          </button>
+          </Tx></button>
         </div>
       ) : null}
 
@@ -356,7 +359,7 @@ export default function DirectorDashboard() {
         <div className="mt-6">
           <ReportsAnalyticsPanel
             complaints={filteredAllComplaints}
-            title="Executive Campus Analytics & Reports"
+            title={t('Executive Campus Analytics & Reports')}
             filenamePrefix="campus-care-director-report"
           />
         </div>
@@ -368,10 +371,10 @@ export default function DirectorDashboard() {
                 <AlertTriangle className="h-4 w-4 text-rose-600" />
                 Priority Executive Review ({executiveQueue.length})
               </h2>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-600"><Tx>
                 Cases marked ESCALATED or APPEAL_SUBMITTED requiring final
                 decision (REOPENED, RESOLVED, or CLOSED)
-              </p>
+              </Tx></p>
             </div>
 
             {loading ? (
@@ -379,8 +382,8 @@ export default function DirectorDashboard() {
             ) : executiveQueue.length === 0 ? (
               <EmptyStatePanel
                 icon={CheckCircle2}
-                title="No escalated or appealed cases pending"
-                description="No escalated cases or appeals are pending."
+                title={t('No escalated or appealed cases pending')}
+                description={t('No escalated cases or appeals are pending.')}
               />
             ) : (
               <div className="divide-y divide-slate-200">
@@ -425,9 +428,9 @@ export default function DirectorDashboard() {
                           </h3>
                           {c.appealReason ? (
                             <details className="mt-2">
-                              <summary className="cursor-pointer text-xs font-semibold text-orange-800">
+                              <summary className="cursor-pointer text-xs font-semibold text-orange-800"><Tx>
                                 Appeal reason
-                              </summary>
+                              </Tx></summary>
                               <div className="mt-2 rounded-lg border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-xs text-orange-900">
                                 {c.appealReason}
                               </div>
@@ -442,9 +445,9 @@ export default function DirectorDashboard() {
                               }
                               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                             >
-                              <Eye className="h-3.5 w-3.5" />
+                              <Eye className="h-3.5 w-3.5" /><Tx>
                               Timeline
-                            </button>
+                            </Tx></button>
                             <button
                               type="button"
                               onClick={() =>
@@ -452,9 +455,9 @@ export default function DirectorDashboard() {
                               }
                               className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-blue-100"
                             >
-                              <MessageSquare className="h-3.5 w-3.5" />
+                              <MessageSquare className="h-3.5 w-3.5" /><Tx>
                               Chat
-                            </button>
+                            </Tx></button>
                             <button
                               type="button"
                               onClick={() =>
@@ -462,9 +465,9 @@ export default function DirectorDashboard() {
                               }
                               className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                             >
-                              <Lock className="h-3.5 w-3.5" />
+                              <Lock className="h-3.5 w-3.5" /><Tx>
                               Notes
-                            </button>
+                            </Tx></button>
                           </div>
                         </div>
 
@@ -484,17 +487,17 @@ export default function DirectorDashboard() {
                       </div>
 
                       <details className="mt-3">
-                        <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]">
+                        <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]"><Tx>
                           Record decision
-                        </summary>
+                        </Tx></summary>
                         <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 md:grid-cols-12">
                         <div className="md:col-span-3">
                           <label
                             htmlFor={`dir-decision-${c.id}`}
                             className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                          >
+                          ><Tx>
                             Final Decision
-                          </label>
+                          </Tx></label>
                           <select
                             id={`dir-decision-${c.id}`}
                             value={draft.status}
@@ -509,7 +512,7 @@ export default function DirectorDashboard() {
                           >
                             {DIRECTOR_DECISION_STATUSES.map((st) => (
                               <option key={st} value={st}>
-                                {STATUS_LABELS[st]} ({st})
+                                {t(STATUS_LABELS[st])} ({st})
                               </option>
                             ))}
                           </select>
@@ -519,9 +522,9 @@ export default function DirectorDashboard() {
                           <label
                             htmlFor={`dir-note-${c.id}`}
                             className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                          >
+                          ><Tx>
                             Director Decision Note
-                          </label>
+                          </Tx></label>
                           <input
                             id={`dir-note-${c.id}`}
                             type="text"
@@ -533,7 +536,7 @@ export default function DirectorDashboard() {
                                 e.target.value
                               )
                             }
-                            placeholder="Record executive directive or resolution explanation..."
+                            placeholder={t('Record executive directive or resolution explanation...')}
                             className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
                           />
                         </div>
@@ -564,7 +567,7 @@ export default function DirectorDashboard() {
                               : 'text-rose-700'
                           }`}
                         >
-                          {rowFeedback.message}
+                          {t(rowFeedback.message)}
                         </p>
                       ) : null}
                     </div>
@@ -577,25 +580,25 @@ export default function DirectorDashboard() {
           <section className="mt-6 rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
             <div className="border-b border-slate-200 px-5 py-4">
               <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
-                <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
+                <BarChart3 className="h-4 w-4 text-[#1D4ED8]" /><Tx>
                 Department Performance Summary
-              </h2>
-              <p className="text-xs text-slate-500">
+              </Tx></h2>
+              <p className="text-xs text-slate-500"><Tx>
                 Resolution throughput and escalation load across campus
                 departments
-              </p>
+              </Tx></p>
             </div>
 
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
                 <thead className="bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="px-5 py-3">Department</th>
-                    <th className="px-5 py-3">Total Cases</th>
-                    <th className="px-5 py-3">Active</th>
-                    <th className="px-5 py-3">Escalated / Appealed</th>
-                    <th className="px-5 py-3">Resolved / Closed</th>
-                    <th className="px-5 py-3">Resolution Rate</th>
+                    <th className="px-5 py-3"><Tx>Department</Tx></th>
+                    <th className="px-5 py-3"><Tx>Total Cases</Tx></th>
+                    <th className="px-5 py-3"><Tx>Active</Tx></th>
+                    <th className="px-5 py-3"><Tx>Escalated / Appealed</Tx></th>
+                    <th className="px-5 py-3"><Tx>Resolved / Closed</Tx></th>
+                    <th className="px-5 py-3"><Tx>Resolution Rate</Tx></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 bg-white">
@@ -650,9 +653,9 @@ export default function DirectorDashboard() {
                   All Campus Cases ({filteredAllComplaints.length})
                 </h2>
               </div>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-500"><Tx>
                 Click any case to inspect timeline, evidence, or notes
-              </span>
+              </Tx></span>
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">

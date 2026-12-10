@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function GoogleSignInButton({ onSuccess, onError }) {
+  const { lang } = useLanguage();
   const containerRef = useRef(null);
   const [buttonWidth, setButtonWidth] = useState(320);
 
@@ -31,6 +33,7 @@ export default function GoogleSignInButton({ onSuccess, onError }) {
         onSuccess={onSuccess}
         onError={onError}
         text="continue_with"
+        locale={lang === 'hi' ? 'hi' : 'en'}
         theme="outline"
         size="large"
         shape="rectangular"

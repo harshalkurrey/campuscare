@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -36,6 +38,7 @@ import {
 } from '../constants/campus';
 
 export default function StaffDashboard() {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const [complaints, setComplaints] = useState([]);
   const [drafts, setDrafts] = useState({});
@@ -205,9 +208,9 @@ export default function StaffDashboard() {
           disabled={loading}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
         >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /><Tx>
           Refresh
-        </button>
+        </Tx></button>
       }
     >
       <div className="dashboard-kpi-strip grid grid-cols-2 gap-2.5 lg:grid-cols-4">
@@ -247,15 +250,15 @@ export default function StaffDashboard() {
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-            <span>{error}</span>
+            <span>{t(error)}</span>
           </div>
           <button
             type="button"
             onClick={fetchAssignedComplaints}
             className="font-semibold underline"
-          >
+          ><Tx>
             Retry
-          </button>
+          </Tx></button>
         </div>
       ) : null}
 
@@ -272,10 +275,10 @@ export default function StaffDashboard() {
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="search"
-                aria-label="Search assigned cases"
+                aria-label={t('Search assigned cases')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search cases"
+                placeholder={t('Search cases')}
                 className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
               />
             </label>
@@ -293,8 +296,8 @@ export default function StaffDashboard() {
         ) : filteredComplaints.length === 0 ? (
           <EmptyStatePanel
             icon={ClipboardList}
-            title="No assigned complaints match your view"
-            description="Assigned cases will appear here."
+            title={t('No assigned complaints match your view')}
+            description={t('Assigned cases will appear here.')}
             action={
               complaints.length > 0 ? (
                 <button
@@ -304,9 +307,9 @@ export default function StaffDashboard() {
                     setSearchQuery('');
                   }}
                   className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                >
+                ><Tx>
                   Clear All Filters
-                </button>
+                </Tx></button>
               ) : null
             }
           />
@@ -365,9 +368,9 @@ export default function StaffDashboard() {
                     <div className="text-left text-xs text-slate-500 sm:text-right">
                       {isProtected ? (
                         <p className="inline-flex items-center gap-1 font-semibold text-amber-800">
-                          <Lock className="h-3.5 w-3.5" />
+                          <Lock className="h-3.5 w-3.5" /><Tx>
                           Protected Identity (Sensitive)
-                        </p>
+                        </Tx></p>
                       ) : (
                         <>
                           <p className="font-semibold text-slate-800">
@@ -390,9 +393,9 @@ export default function StaffDashboard() {
                       }
                       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                     >
-                      <Eye className="h-3.5 w-3.5" />
+                      <Eye className="h-3.5 w-3.5" /><Tx>
                       Timeline
-                    </button>
+                    </Tx></button>
                     <button
                       type="button"
                       onClick={() =>
@@ -400,9 +403,9 @@ export default function StaffDashboard() {
                       }
                       className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-blue-100"
                     >
-                      <MessageSquare className="h-3.5 w-3.5" />
+                      <MessageSquare className="h-3.5 w-3.5" /><Tx>
                       Chat
-                    </button>
+                    </Tx></button>
                     <button
                       type="button"
                       onClick={() =>
@@ -410,23 +413,23 @@ export default function StaffDashboard() {
                       }
                       className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                     >
-                      <Lock className="h-3.5 w-3.5" />
+                      <Lock className="h-3.5 w-3.5" /><Tx>
                       Notes
-                    </button>
+                    </Tx></button>
                   </div>
 
                   <details className="mt-3">
-                    <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]">
+                    <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]"><Tx>
                       Update case
-                    </summary>
+                    </Tx></summary>
                     <div className="mt-3 grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 md:grid-cols-12">
                     <div className="md:col-span-4 xl:col-span-3">
                       <label
                         htmlFor={`staff-status-${c.id}`}
                         className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                      >
+                      ><Tx>
                         Quick Status
-                      </label>
+                      </Tx></label>
                       <select
                         id={`staff-status-${c.id}`}
                         value={draft.status}
@@ -437,12 +440,12 @@ export default function StaffDashboard() {
                       >
                         {currentNotInStaffOptions ? (
                           <option value={draft.status} disabled>
-                            Current: {STATUS_LABELS[draft.status] || draft.status}
+                            {t('Current: {status}', { status: t(STATUS_LABELS[draft.status] || draft.status) })}
                           </option>
                         ) : null}
                         {STAFF_ACTION_STATUSES.map((st) => (
                           <option key={st} value={st}>
-                            {STATUS_LABELS[st]}
+                            {t(STATUS_LABELS[st])}
                           </option>
                         ))}
                       </select>
@@ -452,9 +455,9 @@ export default function StaffDashboard() {
                       <label
                         htmlFor={`staff-note-${c.id}`}
                         className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
-                      >
+                      ><Tx>
                         Resolution Note
-                      </label>
+                      </Tx></label>
                       <textarea
                         id={`staff-note-${c.id}`}
                         rows={2}
@@ -466,7 +469,7 @@ export default function StaffDashboard() {
                             e.target.value
                           )
                         }
-                        placeholder="Document findings, action taken, or clarification requested..."
+                        placeholder={t('Document findings, action taken, or clarification requested...')}
                         className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
                       />
                     </div>
@@ -480,14 +483,14 @@ export default function StaffDashboard() {
                       >
                         {isSaving ? (
                           <>
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" /><Tx>
                             Saving...
-                          </>
+                          </Tx></>
                         ) : (
                           <>
-                            <Save className="h-3.5 w-3.5" />
+                            <Save className="h-3.5 w-3.5" /><Tx>
                             Save Update
-                          </>
+                          </Tx></>
                         )}
                       </button>
                     </div>
@@ -502,7 +505,7 @@ export default function StaffDashboard() {
                           : 'text-rose-700'
                       }`}
                     >
-                      {rowFeedback.message}
+                      {t(rowFeedback.message)}
                     </p>
                   ) : null}
                 </article>

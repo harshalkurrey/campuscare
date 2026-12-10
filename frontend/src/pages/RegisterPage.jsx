@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -84,6 +86,7 @@ function checkEmailValidity(rawEmail) {
 }
 
 export default function RegisterPage() {
+  const { t } = useLanguage();
   const { sendOtp, verifyOtp, register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
@@ -287,9 +290,9 @@ export default function RegisterPage() {
           <div className="w-full border-t border-[#E2E8F0]" />
         </div>
         <div className="relative flex justify-center">
-          <span className="bg-white px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+          <span className="bg-white px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
             Or continue with email
-          </span>
+          </Tx></span>
         </div>
       </div>
 
@@ -299,7 +302,7 @@ export default function RegisterPage() {
           className="mb-4 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-          <span>{error}</span>
+          <span>{t(error)}</span>
         </div>
       ) : null}
 
@@ -308,9 +311,9 @@ export default function RegisterPage() {
           <label
             htmlFor="reg-email"
             className="block text-xs font-semibold text-[#334155]"
-          >
+          ><Tx>
             Email address
-          </label>
+          </Tx></label>
           <div className="relative mt-1.5">
             <Mail
               aria-hidden="true"
@@ -324,13 +327,13 @@ export default function RegisterPage() {
               disabled={emailIsVerified || sendingOtp || verifyingOtp || submitting}
               value={email}
               onChange={(e) => handleEmailChange(e.target.value)}
-              placeholder="you@campus.edu"
+              placeholder={t('you@campus.edu')}
               className={`${INPUT_CLASS} pl-10 pr-3`}
             />
           </div>
           {email.trim() && !emailValidation.valid ? (
             <p className="mt-1.5 text-[11px] font-medium text-rose-600">
-              {emailValidation.reason}
+              {t(emailValidation.reason)}
             </p>
           ) : null}
           <div className="mt-2 flex min-h-8 items-center justify-end">
@@ -349,21 +352,21 @@ export default function RegisterPage() {
               className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0A192F] transition-colors hover:border-[#CBD5E1] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:text-[#94A3B8]"
             >
               {emailIsVerified ? (
-                'Change'
+                t('Change')
               ) : sendingOtp ? (
                 <>
-                  <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" /><Tx>
                   Sending...
-                </>
+                </Tx></>
               ) : otpSent ? (
                 <span className="tabular-nums">
-                  {resendSeconds > 0 ? `Sent (${resendSeconds}s)` : 'Code sent'}
+                  {resendSeconds > 0 ? t('Sent ({count}s)', { count: resendSeconds }) : t('Code sent')}
                 </span>
               ) : (
                 <>
-                  <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+                  <Mail aria-hidden="true" className="h-3.5 w-3.5" /><Tx>
                   Send OTP
-                </>
+                </Tx></>
               )}
             </button>
           </div>
@@ -388,11 +391,11 @@ export default function RegisterPage() {
                   role="status"
                   className="break-all font-semibold text-[#334155]"
                 >
-                  {emailIsVerified ? 'Email verified' : `Code sent to ${otpSentForEmail}`}
+                  {emailIsVerified ? t('Email verified') : t('Code sent to {email}', { email: otpSentForEmail })}
                 </p>
                 {devOtpHint ? (
-                  <p className="mt-1 font-mono text-[11px] text-amber-800">
-                    Local Dev OTP: <span className="font-bold">{devOtpHint}</span>
+                  <p className="mt-1 font-mono text-[11px] text-amber-800"><Tx>
+                    Local Dev OTP: </Tx><span className="font-bold">{devOtpHint}</span>
                   </p>
                 ) : null}
               </div>
@@ -404,12 +407,12 @@ export default function RegisterPage() {
                   <label
                     htmlFor="reg-otp"
                     className="block text-[11px] font-semibold text-[#334155]"
-                  >
+                  ><Tx>
                     Verification code
-                  </label>
-                  <span className="text-[10px] font-medium text-[#64748B]">
+                  </Tx></label>
+                  <span className="text-[10px] font-medium text-[#64748B]"><Tx>
                     Valid for 5 min
-                  </span>
+                  </Tx></span>
                 </div>
                 <input
                   id="reg-otp"
@@ -428,15 +431,15 @@ export default function RegisterPage() {
                     }
                   }}
                   placeholder="000000"
-                  aria-label="6-digit verification code"
+                  aria-label={t('6-digit verification code')}
                   className="tabular-nums mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-center font-mono text-base font-semibold tracking-[0.35em] text-[#0A192F] placeholder:text-[#CBD5E1] transition-colors hover:border-[#94A3B8] focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-white disabled:text-[#64748B]"
                 />
               </div>
               {emailIsVerified ? (
                 <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-800 sm:w-auto">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <CheckCircle2 className="h-3.5 w-3.5" /><Tx>
                   Verified
-                </span>
+                </Tx></span>
               ) : (
                 <button
                   type="button"
@@ -446,11 +449,11 @@ export default function RegisterPage() {
                 >
                   {verifyingOtp ? (
                     <>
-                      <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />
+                      <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" /><Tx>
                       Checking...
-                    </>
+                    </Tx></>
                   ) : (
-                    'Verify OTP'
+                    t('Verify OTP')
                   )}
                 </button>
               )}
@@ -459,11 +462,11 @@ export default function RegisterPage() {
             {!emailIsVerified ? (
               <div className="flex flex-col gap-1 text-[11px] sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-[#64748B]">
-                  Didn&apos;t receive the code?
+                  {t("Didn't receive the code?")}
                 </span>
                 {resendSeconds > 0 ? (
                   <span className="tabular-nums font-medium text-[#64748B] sm:text-right">
-                    Resend in {resendSeconds}s
+                    {t('Resend in {count}s', { count: resendSeconds })}
                   </span>
                 ) : (
                   <button
@@ -472,9 +475,9 @@ export default function RegisterPage() {
                     disabled={sendingOtp || submitting || !emailValidation.valid}
                     className="inline-flex w-fit items-center gap-1 font-semibold text-[#2563EB] hover:underline disabled:cursor-not-allowed disabled:text-[#94A3B8] sm:ml-auto"
                   >
-                    <RefreshCw aria-hidden="true" className="h-3 w-3" />
+                    <RefreshCw aria-hidden="true" className="h-3 w-3" /><Tx>
                     Resend OTP
-                  </button>
+                  </Tx></button>
                 )}
               </div>
             ) : null}
@@ -486,9 +489,9 @@ export default function RegisterPage() {
             <label
               htmlFor="reg-name"
               className="block text-xs font-semibold text-[#334155]"
-            >
+            ><Tx>
               Full name
-            </label>
+            </Tx></label>
             <div className="relative mt-1.5">
               <UserRound
                 aria-hidden="true"
@@ -503,7 +506,7 @@ export default function RegisterPage() {
                 disabled={!emailIsVerified || submitting}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Full name"
+                placeholder={t('Full name')}
                 className={`${INPUT_CLASS} pl-10 pr-3`}
               />
             </div>
@@ -513,9 +516,9 @@ export default function RegisterPage() {
             <label
               htmlFor="reg-dept"
               className="block text-xs font-semibold text-[#334155]"
-            >
+            ><Tx>
               Department / cohort
-            </label>
+            </Tx></label>
             <div className="relative mt-1.5">
               <Building2
                 aria-hidden="true"
@@ -528,7 +531,7 @@ export default function RegisterPage() {
                 disabled={!emailIsVerified || submitting}
                 className={`ui-select ${INPUT_CLASS} pl-10 pr-8`}
               >
-                <option value="">None / Central</option>
+                <option value=""><Tx>None / Central</Tx></option>
                 {DEPARTMENTS.map((dept) => (
                   <option key={dept} value={dept}>
                     {dept}
@@ -543,9 +546,9 @@ export default function RegisterPage() {
           <label
             htmlFor="reg-password"
             className="block text-xs font-semibold text-[#334155]"
-          >
+          ><Tx>
             Password
-          </label>
+          </Tx></label>
           <div className="relative mt-1.5">
             <Lock
               aria-hidden="true"
@@ -560,14 +563,14 @@ export default function RegisterPage() {
               disabled={!emailIsVerified || submitting}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 6 characters"
+              placeholder={t('At least 6 characters')}
               className={`${INPUT_CLASS} pl-10 pr-10`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               disabled={!emailIsVerified || submitting}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-label={t(showPassword ? 'Hide password' : 'Show password')}
               className="absolute right-2.5 top-2 rounded-md p-1 text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#94A3B8]"
             >
               {showPassword ? (
@@ -586,26 +589,26 @@ export default function RegisterPage() {
         >
           {submitting ? (
             <>
-              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /><Tx>
               Creating account...
-            </>
+            </Tx></>
           ) : (
             <>
-              <KeyRound aria-hidden="true" className="h-4 w-4" />
+              <KeyRound aria-hidden="true" className="h-4 w-4" /><Tx>
               Create account
-            </>
+            </Tx></>
           )}
         </button>
       </form>
 
       <p className="mt-5 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#475569]">
-        Already registered?{' '}
+        {t('Already registered?')}{' '}
         <Link
           to="/login"
           className="font-semibold text-[#2563EB] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-        >
+        ><Tx>
           Sign in here
-        </Link>
+        </Tx></Link>
       </p>
     </AuthShell>
   );

@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -70,6 +72,7 @@ export default function ComplaintDetailDrawer({
   onComplaintUpdated,
 }) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState(initialTab);
   const [complaint, setComplaint] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -307,7 +310,7 @@ export default function ComplaintDetailDrawer({
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/45 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Complaint Details"
+      aria-label={t('Complaint Details')}
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -337,16 +340,16 @@ export default function ComplaintDetailDrawer({
                   </h2>
                 </>
               ) : (
-                <h2 className="font-heading text-lg font-bold text-slate-900">
+                <h2 className="font-heading text-lg font-bold text-slate-900"><Tx>
                   Complaint Case File
-                </h2>
+                </Tx></h2>
               )}
             </div>
             <button
               type="button"
               onClick={onClose}
               className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
-              aria-label="Close complaint details"
+              aria-label={t('Close complaint details')}
             >
               <X className="h-5 w-5" />
             </button>
@@ -409,15 +412,15 @@ export default function ComplaintDetailDrawer({
             <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
               <div className="flex items-center gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-                <span>{error}</span>
+                <span>{t(error)}</span>
               </div>
               <button
                 type="button"
                 onClick={fetchDetails}
                 className="font-semibold underline"
-              >
+              ><Tx>
                 Retry
-              </button>
+              </Tx></button>
             </div>
           ) : complaint ? (
             <>
@@ -425,9 +428,9 @@ export default function ComplaintDetailDrawer({
               {activeTab === 'overview' ? (
                 <div className="space-y-5">
                   <div className="rounded-xl border border-slate-200 bg-white p-4">
-                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400"><Tx>
                       Grievance Description
-                    </h3>
+                    </Tx></h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-800">
                       {complaint.description}
                     </p>
@@ -436,26 +439,26 @@ export default function ComplaintDetailDrawer({
                   {/* Metadata Grid */}
                   <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2">
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Category
-                      </span>
+                      </Tx></span>
                       <p className="mt-0.5 text-sm font-semibold text-slate-900">
                         {complaint.category}
                       </p>
                     </div>
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Department
-                      </span>
+                      </Tx></span>
                       <p className="mt-0.5 text-sm font-semibold text-slate-900">
                         {complaint.department}
                       </p>
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Tracking Secret
-                      </span>
+                      </Tx></span>
                       <div className="mt-1 flex items-center gap-2">
                         <span className="tabular-nums rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-xs font-bold text-[#1D4ED8]">
                           {complaint.trackingSecret}
@@ -469,23 +472,23 @@ export default function ComplaintDetailDrawer({
                         >
                           {copiedKey === 'secret' ? (
                             <>
-                              <Check className="h-3 w-3 text-emerald-600" />
+                              <Check className="h-3 w-3 text-emerald-600" /><Tx>
                               Copied
-                            </>
+                            </Tx></>
                           ) : (
                             <>
-                              <Copy className="h-3 w-3" />
+                              <Copy className="h-3 w-3" /><Tx>
                               Copy
-                            </>
+                            </Tx></>
                           )}
                         </button>
                       </div>
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Recovery Key (8-Char)
-                      </span>
+                      </Tx></span>
                       {complaint.recoveryCode ? (
                         <div className="mt-1 flex items-center gap-2">
                           <span className="tabular-nums rounded border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-900">
@@ -500,28 +503,28 @@ export default function ComplaintDetailDrawer({
                           >
                             {copiedKey === 'recovery' ? (
                               <>
-                                <Check className="h-3 w-3 text-emerald-600" />
+                                <Check className="h-3 w-3 text-emerald-600" /><Tx>
                                 Copied
-                              </>
+                              </Tx></>
                             ) : (
                               <>
-                                <Copy className="h-3 w-3" />
+                                <Copy className="h-3 w-3" /><Tx>
                                 Copy
-                              </>
+                              </Tx></>
                             )}
                           </button>
                         </div>
                       ) : (
-                        <p className="mt-1 text-xs font-medium text-amber-700">
+                        <p className="mt-1 text-xs font-medium text-amber-700"><Tx>
                           Protected (Sensitive)
-                        </p>
+                        </Tx></p>
                       )}
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Assigned Handler
-                      </span>
+                      </Tx></span>
                       <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-slate-900">
                         {complaint.assignedTo ? (
                           <>
@@ -529,15 +532,15 @@ export default function ComplaintDetailDrawer({
                             {complaint.assignedTo.name} ({complaint.assignedTo.role})
                           </>
                         ) : (
-                          <span className="text-slate-400">Unassigned</span>
+                          <span className="text-slate-400"><Tx>Unassigned</Tx></span>
                         )}
                       </p>
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         SLA Target Deadline
-                      </span>
+                      </Tx></span>
                       <p className="tabular-nums mt-0.5 text-xs font-medium text-slate-700">
                         {complaint.slaDeadline
                           ? new Date(complaint.slaDeadline).toLocaleString()
@@ -546,9 +549,9 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Submitted By
-                      </span>
+                      </Tx></span>
                       <p className="mt-0.5 text-sm font-semibold text-slate-900">
                         {complaint.student?.name || 'Protected Identity (Sensitive)'}
                       </p>
@@ -561,9 +564,9 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Filed Timestamp
-                      </span>
+                      </Tx></span>
                       <p className="tabular-nums mt-0.5 text-xs font-medium text-slate-700">
                         {new Date(complaint.createdAt).toLocaleString()}
                       </p>
@@ -613,14 +616,14 @@ export default function ComplaintDetailDrawer({
                         className="mt-3 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs text-rose-800"
                       >
                         <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" />
-                        <span>{uploadError}</span>
+                        <span>{t(uploadError)}</span>
                       </div>
                     ) : null}
 
                     {attachments.length === 0 ? (
-                      <p className="py-5 text-center text-xs text-slate-500">
+                      <p className="py-5 text-center text-xs text-slate-500"><Tx>
                         No evidence attached yet (JPEG, PNG, WEBP, PDF up to 5MB).
-                      </p>
+                      </Tx></p>
                     ) : (
                       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {attachments.map((att) => {
@@ -642,17 +645,17 @@ export default function ComplaintDetailDrawer({
                                     alt={att.fileName}
                                     className="h-32 w-full object-cover transition-transform duration-200 group-hover:scale-105"
                                   />
-                                  <span className="absolute right-2 bottom-2 rounded bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white">
+                                  <span className="absolute right-2 bottom-2 rounded bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white"><Tx>
                                     Preview
-                                  </span>
+                                  </Tx></span>
                                 </button>
                               ) : (
                                 <div className="mb-2.5 flex h-20 items-center justify-center rounded-lg border border-slate-200 bg-white text-rose-700">
                                   <div className="flex flex-col items-center gap-1">
                                     <FileText className="h-7 w-7" />
-                                    <span className="text-[10px] font-bold uppercase tracking-wider">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider"><Tx>
                                       PDF Document
-                                    </span>
+                                    </Tx></span>
                                   </div>
                                 </div>
                               )}
@@ -679,7 +682,7 @@ export default function ComplaintDetailDrawer({
                                     href={assetUrl}
                                     target="_blank"
                                     rel="noreferrer"
-                                    title="Open in new tab"
+                                    title={t('Open in new tab')}
                                     className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-100"
                                   >
                                     <ExternalLink className="h-3.5 w-3.5" />
@@ -687,7 +690,7 @@ export default function ComplaintDetailDrawer({
                                   <a
                                     href={assetUrl}
                                     download={att.fileName}
-                                    title="Download file"
+                                    title={t('Download file')}
                                     className="rounded-md border border-slate-200 bg-white p-1.5 text-[#1D4ED8] hover:bg-blue-50"
                                   >
                                     <Download className="h-3.5 w-3.5" />
@@ -706,9 +709,9 @@ export default function ComplaintDetailDrawer({
                     <div className="rounded-xl border border-emerald-200 bg-emerald-50/75 p-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
-                          <CheckCircle2 className="h-4 w-4" />
+                          <CheckCircle2 className="h-4 w-4" /><Tx>
                           Official Resolution Note
-                        </span>
+                        </Tx></span>
                         {complaint.resolvedAt ? (
                           <span className="tabular-nums text-[11px] font-medium text-emerald-700">
                             Resolved{' '}
@@ -727,9 +730,9 @@ export default function ComplaintDetailDrawer({
                     <div className="rounded-xl border border-orange-200 bg-orange-50/80 p-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-800">
-                          <RotateCcw className="h-4 w-4" />
+                          <RotateCcw className="h-4 w-4" /><Tx>
                           Student Appeal Filed
-                        </span>
+                        </Tx></span>
                         {complaint.appealedAt ? (
                           <span className="tabular-nums text-[11px] text-orange-700">
                             {new Date(complaint.appealedAt).toLocaleString()}
@@ -747,9 +750,9 @@ export default function ComplaintDetailDrawer({
                     <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h4 className="text-sm font-bold text-slate-900">
+                          <h4 className="text-sm font-bold text-slate-900"><Tx>
                             Not satisfied with this resolution?
-                          </h4>
+                          </Tx></h4>
                           <p className="tabular-nums text-xs text-slate-600">
                             {appealDaysRemaining} day
                             {appealDaysRemaining === 1 ? '' : 's'} remaining in
@@ -762,9 +765,9 @@ export default function ComplaintDetailDrawer({
                             onClick={() => setAppealOpen(true)}
                             className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                           >
-                            <RotateCcw className="h-3.5 w-3.5" />
+                            <RotateCcw className="h-3.5 w-3.5" /><Tx>
                             Appeal Resolution (14-Day Window)
-                          </button>
+                          </Tx></button>
                         ) : null}
                       </div>
 
@@ -775,7 +778,7 @@ export default function ComplaintDetailDrawer({
                         >
                           {appealError ? (
                             <p className="text-xs font-semibold text-rose-700">
-                              {appealError}
+                              {t(appealError)}
                             </p>
                           ) : null}
                           <textarea
@@ -783,7 +786,7 @@ export default function ComplaintDetailDrawer({
                             required
                             value={appealReason}
                             onChange={(e) => setAppealReason(e.target.value)}
-                            placeholder="Explain clearly why the resolution requires executive review..."
+                            placeholder={t('Explain clearly why the resolution requires executive review...')}
                             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
                           />
                           <div className="flex items-center justify-end gap-2">
@@ -791,9 +794,9 @@ export default function ComplaintDetailDrawer({
                               type="button"
                               onClick={() => setAppealOpen(false)}
                               className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                            >
+                            ><Tx>
                               Cancel
-                            </button>
+                            </Tx></button>
                             <button
                               type="submit"
                               disabled={submittingAppeal}
@@ -872,13 +875,13 @@ export default function ComplaintDetailDrawer({
                     {publicMessages.length === 0 ? (
                       <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
                         <MessageSquare className="mx-auto h-8 w-8 text-slate-300" />
-                        <p className="mt-2 text-sm font-semibold text-slate-800">
+                        <p className="mt-2 text-sm font-semibold text-slate-800"><Tx>
                           No messages yet
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        </Tx></p>
+                        <p className="mt-1 text-xs text-slate-500"><Tx>
                           Direct conversation between the student and assigned
                           handlers.
-                        </p>
+                        </Tx></p>
                       </div>
                     ) : (
                       publicMessages.map((msg) => {
@@ -929,7 +932,7 @@ export default function ComplaintDetailDrawer({
                   >
                     {msgError ? (
                       <p className="mb-2 text-xs font-semibold text-rose-700">
-                        {msgError}
+                        {t(msgError)}
                       </p>
                     ) : null}
                     <textarea
@@ -937,7 +940,7 @@ export default function ComplaintDetailDrawer({
                       required
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
-                      placeholder="Write a reply visible to both student and assigned handlers..."
+                      placeholder={t('Write a reply visible to both student and assigned handlers...')}
                       className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-hidden"
                     />
                     <div className="mt-2 flex justify-end">
@@ -965,27 +968,27 @@ export default function ComplaintDetailDrawer({
                     <div className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900">
                       <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                       <div>
-                        <p className="font-bold">
+                        <p className="font-bold"><Tx>
                           Confidential Staff Investigation Channel
-                        </p>
-                        <p className="mt-0.5 text-amber-800">
+                        </Tx></p>
+                        <p className="mt-0.5 text-amber-800"><Tx>
                           Notes posted here are strictly restricted to Staff, HOD,
                           Admin, and Director accounts and are never visible to
                           students.
-                        </p>
+                        </Tx></p>
                       </div>
                     </div>
 
                     {internalNotes.length === 0 ? (
                       <div className="rounded-xl border border-dashed border-amber-200 bg-amber-50/40 px-6 py-10 text-center">
                         <Lock className="mx-auto h-7 w-7 text-amber-600" />
-                        <p className="mt-2 text-sm font-semibold text-slate-800">
+                        <p className="mt-2 text-sm font-semibold text-slate-800"><Tx>
                           No internal notes recorded
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        </Tx></p>
+                        <p className="mt-1 text-xs text-slate-500"><Tx>
                           Add internal findings, evidence checks, or escalation
                           context below.
-                        </p>
+                        </Tx></p>
                       </div>
                     ) : (
                       internalNotes.map((note) => (
@@ -1018,7 +1021,7 @@ export default function ComplaintDetailDrawer({
                   >
                     {msgError ? (
                       <p className="mb-2 text-xs font-semibold text-rose-700">
-                        {msgError}
+                        {t(msgError)}
                       </p>
                     ) : null}
                     <textarea
@@ -1026,7 +1029,7 @@ export default function ComplaintDetailDrawer({
                       required
                       value={noteText}
                       onChange={(e) => setNoteText(e.target.value)}
-                      placeholder="Add a private investigation note (hidden from student)..."
+                      placeholder={t('Add a private investigation note (hidden from student)...')}
                       className="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-amber-600 focus:outline-hidden"
                     />
                     <div className="mt-2 flex justify-end">
@@ -1061,7 +1064,7 @@ export default function ComplaintDetailDrawer({
             type="button"
             onClick={() => setPreviewImageUrl(null)}
             className="absolute top-4 right-4 rounded-lg bg-white/10 p-2 text-white hover:bg-white/20"
-            aria-label="Close image preview"
+            aria-label={t('Close image preview')}
           >
             <X className="h-6 w-6" />
           </button>

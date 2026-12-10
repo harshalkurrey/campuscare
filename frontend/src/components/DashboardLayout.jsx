@@ -1,3 +1,4 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
@@ -14,10 +15,12 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { ROLES, getDashboardPath } from '../constants/campus';
+import { ROLE_LABELS, ROLES, getDashboardPath } from '../constants/campus';
 import { RoleBadge } from './Badges';
 import NotificationBell from './NotificationBell';
 import BrandLogo from './BrandLogo';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useLanguage } from '../context/LanguageContext';
 
 function getRoleNavItems(role) {
   switch (role) {
@@ -46,11 +49,16 @@ export default function DashboardLayout({
   children,
 }) {
   const { user, logout } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const roleNavItems = getRoleNavItems(user?.role);
   const homePath = getDashboardPath(user?.role);
+  const departmentTitlePrefix = `Department ${String.fromCharCode(0x00b7)} `;
+  const pageTitle = typeof title === 'string' && title.startsWith(departmentTitlePrefix)
+    ? `${t('Department')} ${String.fromCharCode(0x00b7)} ${t(title.slice(departmentTitlePrefix.length))}`
+    : t(title || '');
 
   const handleNotificationCodeClick = (code) => {
     if (onOpenComplaintByCode) {
@@ -102,7 +110,7 @@ export default function DashboardLayout({
                   : 'text-[#64748B] group-hover:text-[#0A192F]'
               }`}
             />
-            <span>{item.label}</span>
+            <span>{t(item.label)}</span>
           </>
         )}
       </NavLink>
@@ -119,21 +127,21 @@ export default function DashboardLayout({
           type="button"
           onClick={() => setSidebarOpen(false)}
           className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0A192F] lg:hidden"
-          aria-label="Close navigation menu"
+          aria-label={t('Close navigation menu')}
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-        <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+        <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]"><Tx>
           Workspace
-        </p>
+        </Tx></p>
         {roleNavItems.map(renderNavLink)}
 
         <div className="pt-5">
           <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-            Account &amp; Policy
+          {t('Account & Policy')}
           </p>
           {renderNavLink({
             to: '/profile',
@@ -150,9 +158,9 @@ export default function DashboardLayout({
             onClick={() => setSidebarOpen(false)}
             className="group flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
           >
-            <Home className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#0A192F]" />
+            <Home className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#0A192F]" /><Tx>
             Public Home
-          </Link>
+          </Tx></Link>
         </div>
       </nav>
 
@@ -179,7 +187,7 @@ export default function DashboardLayout({
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <RoleBadge role={user?.role} />
           <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]">
-            {user?.department || 'Central'}
+            {t(user?.department || 'Central')}
           </span>
         </div>
         <button
@@ -187,8 +195,7 @@ export default function DashboardLayout({
           onClick={handleLogout}
           className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
         >
-          <LogOut className="h-3.5 w-3.5" />
-          Sign Out
+          <LogOut className="h-3.5 w-3.5" />{t('Sign Out')}
         </button>
       </div>
     </div>
@@ -223,32 +230,33 @@ export default function DashboardLayout({
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 className="shrink-0 rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:bg-[#F8FAFC] lg:hidden"
-                aria-label="Open navigation menu"
+                aria-label={t('Open navigation menu')}
               >
                 <Menu className="h-5 w-5" />
               </button>
               <Link
                 to={homePath}
                 className="shrink-0 lg:hidden"
-                aria-label="Campus Care dashboard home"
+                aria-label={t('Campus Care dashboard home')}
               >
                 <BrandLogo className="h-8 w-auto" />
               </Link>
-              <div className="min-w-0 flex-1">
+              <div className="hidden min-w-0 flex-1 sm:block">
                 <h1 className="font-heading break-words text-base font-bold leading-tight text-[#0A192F] sm:text-lg">
-                  {title}
+                  {pageTitle}
                 </h1>
               </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <LanguageSwitcher />
               <NotificationBell
                 onSelectComplaintCode={handleNotificationCodeClick}
               />
 
               <Link
                 to="/profile"
-                aria-label="Open profile settings"
+                aria-label={t('Open profile settings for {role}', { role: t(ROLE_LABELS[user?.role] || '') })}
                 className="flex items-center gap-1.5 rounded-lg transition-colors hover:bg-[#F8FAFC] sm:gap-2.5 sm:border sm:border-[#E2E8F0] sm:bg-white sm:px-2.5 sm:py-1.5"
               >
                 <div className="hidden text-right lg:block">
@@ -256,17 +264,23 @@ export default function DashboardLayout({
                     {user?.name}
                   </p>
                   <p className="text-[11px] text-[#64748B]">
-                    {user?.department || 'Central'}
+                    {t(user?.department || 'Central')}
                   </p>
                 </div>
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px] font-bold text-[#2563EB] sm:hidden">
                   {initials}
                 </div>
-                <RoleBadge role={user?.role} />
+                <span className="hidden sm:inline-flex"><RoleBadge role={user?.role} /></span>
               </Link>
-
-              {actions ? <div>{actions}</div> : null}
             </div>
+
+            <div className="order-2 w-full min-w-0 sm:hidden">
+              <h1 className="font-heading break-words text-base font-bold leading-tight text-[#0A192F]">
+                {pageTitle}
+              </h1>
+            </div>
+
+            {actions ? <div className="order-3 flex w-full justify-end sm:order-none sm:w-auto">{actions}</div> : null}
           </div>
         </header>
 

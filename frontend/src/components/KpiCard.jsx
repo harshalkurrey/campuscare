@@ -1,3 +1,5 @@
+import { useLanguage } from '../context/LanguageContext';
+
 export default function KpiCard({
   label,
   value,
@@ -5,6 +7,8 @@ export default function KpiCard({
   tone = 'slate',
   badgeText,
 }) {
+  const { t } = useLanguage();
+  const overdueBadge = typeof badgeText === 'string' && badgeText.match(/^(\d+) Overdue$/);
   const toneClasses = {
     slate: 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]',
     amber: 'bg-amber-50 text-amber-700 border-amber-200',
@@ -29,7 +33,7 @@ export default function KpiCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">
-              {label}
+              {t(label)}
             </p>
             {badgeText ? (
               <span
@@ -37,7 +41,9 @@ export default function KpiCard({
                   badgeToneClasses[tone] || badgeToneClasses.slate
                 }`}
               >
-                {badgeText}
+                {overdueBadge
+                  ? t('{count} Overdue', { count: overdueBadge[1] })
+                  : t(badgeText)}
               </span>
             ) : null}
           </div>

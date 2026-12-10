@@ -1,8 +1,11 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Bell, BellOff, CheckCheck, Loader2 } from 'lucide-react';
 import apiClient from '../api/client';
 
 export default function NotificationBell({ onSelectComplaintCode }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -100,7 +103,7 @@ export default function NotificationBell({ onSelectComplaintCode }) {
       <button
         type="button"
         onClick={handleToggle}
-        aria-label="Open notifications"
+        aria-label={t('Open notifications')}
         aria-expanded={open}
         className={`relative flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
           open
@@ -120,13 +123,13 @@ export default function NotificationBell({ onSelectComplaintCode }) {
         <div className="animate-modal-in fixed right-3 left-3 top-16 z-50 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg sm:absolute sm:top-11 sm:right-0 sm:left-auto sm:w-96">
           <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/70 px-4 py-3">
             <div>
-              <h3 className="font-heading text-sm font-bold text-slate-900">
+              <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>
                 Notification Center
-              </h3>
+              </Tx></h3>
               <p className="text-[11px] text-slate-500">
                 {unreadCount > 0
-                  ? `${unreadCount} unread update${unreadCount > 1 ? 's' : ''}`
-                  : 'All notifications read'}
+                  ? t('{count} unread updates', { count: unreadCount })
+                  : t('All notifications read')}
               </p>
             </div>
             {unreadCount > 0 ? (
@@ -141,7 +144,7 @@ export default function NotificationBell({ onSelectComplaintCode }) {
                 ) : (
                   <CheckCheck className="h-3 w-3" />
                 )}
-                Mark all read
+                <Tx>Mark all read</Tx>
               </button>
             ) : null}
           </div>
@@ -149,18 +152,18 @@ export default function NotificationBell({ onSelectComplaintCode }) {
           <div className="max-h-96 divide-y divide-slate-100 overflow-y-auto">
             {loading && notifications.length === 0 ? (
               <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
-                <Loader2 className="h-4 w-4 animate-spin text-slate-700" />
+                <Loader2 className="h-4 w-4 animate-spin text-slate-700" /><Tx>
                 Loading notifications...
-              </div>
+              </Tx></div>
             ) : notifications.length === 0 ? (
               <div className="px-6 py-12 text-center">
                 <BellOff className="mx-auto h-7 w-7 text-slate-300" />
-                <p className="mt-2 text-xs font-semibold text-slate-700">
+                <p className="mt-2 text-xs font-semibold text-slate-700"><Tx>
                   No notifications yet
-                </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                </Tx></p>
+                <p className="mt-0.5 text-[11px] text-slate-500"><Tx>
                   Updates on assignments, replies, and SLA alerts appear here.
-                </p>
+                </Tx></p>
               </div>
             ) : (
               notifications.map((item) => (

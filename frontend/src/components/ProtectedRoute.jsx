@@ -1,3 +1,4 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
 import { Navigate, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -7,9 +8,9 @@ function FullPageLoader() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 text-slate-700">
       <Loader2 className="h-8 w-8 animate-spin text-slate-800" />
-      <p className="mt-3 text-sm font-medium text-slate-600">
+      <p className="mt-3 text-sm font-medium text-slate-600"><Tx>
         Verifying institutional session...
-      </p>
+      </Tx></p>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { TranslationText as Tx } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -18,6 +20,7 @@ const INPUT_CLASS =
   'w-full rounded-lg border border-[#CBD5E1] bg-white py-2.5 text-sm text-[#0A192F] placeholder:text-[#94A3B8] transition-colors hover:border-[#94A3B8] focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden';
 
 export default function LoginPage() {
+  const { t } = useLanguage();
   const { login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
@@ -76,9 +79,9 @@ export default function LoginPage() {
           <div className="w-full border-t border-[#E2E8F0]" />
         </div>
         <div className="relative flex justify-center">
-          <span className="bg-white px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+          <span className="bg-white px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
             Or continue with email
-          </span>
+          </Tx></span>
         </div>
       </div>
 
@@ -88,7 +91,7 @@ export default function LoginPage() {
           className="mb-4 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-          <span>{error}</span>
+          <span>{t(error)}</span>
         </div>
       ) : null}
 
@@ -97,9 +100,9 @@ export default function LoginPage() {
           <label
             htmlFor="login-email"
             className="block text-xs font-semibold text-[#334155]"
-          >
+          ><Tx>
             Email address
-          </label>
+          </Tx></label>
           <div className="relative mt-1.5">
             <Mail
               aria-hidden="true"
@@ -112,7 +115,7 @@ export default function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@campus.edu"
+              placeholder={t('you@campus.edu')}
               className={`${INPUT_CLASS} pl-10 pr-3`}
             />
           </div>
@@ -122,9 +125,9 @@ export default function LoginPage() {
           <label
             htmlFor="login-password"
             className="block text-xs font-semibold text-[#334155]"
-          >
+          ><Tx>
             Password
-          </label>
+          </Tx></label>
           <div className="relative mt-1.5">
             <Lock
               aria-hidden="true"
@@ -137,13 +140,13 @@ export default function LoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
+              placeholder={t('Enter your password')}
               className={`${INPUT_CLASS} pl-10 pr-10`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-label={t(showPassword ? 'Hide password' : 'Show password')}
               className="absolute right-2.5 top-2 rounded-md p-1 text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB]"
             >
               {showPassword ? (
@@ -162,23 +165,23 @@ export default function LoginPage() {
         >
           {submitting ? (
             <>
-              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /><Tx>
               Signing in...
-            </>
+            </Tx></>
           ) : (
-            'Sign in'
+            t('Sign in')
           )}
         </button>
       </form>
 
       <p className="mt-6 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#475569]">
-        New student?{' '}
+        {t('New student?')}{' '}
         <Link
           to="/register"
           className="font-semibold text-[#2563EB] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-        >
+        ><Tx>
           Create a verified account
-        </Link>
+        </Tx></Link>
       </p>
     </AuthShell>
   );
