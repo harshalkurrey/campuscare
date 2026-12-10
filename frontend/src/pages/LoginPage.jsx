@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
 import {
   AlertCircle,
   Eye,
@@ -10,9 +9,13 @@ import {
   Mail,
 } from 'lucide-react';
 import AuthShell from '../components/AuthShell';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 import { useAuth } from '../context/AuthContext';
 import { getDashboardPath } from '../constants/campus';
 import { getApiErrorMessage } from '../api/client';
+
+const INPUT_CLASS =
+  'w-full rounded-lg border border-[#CBD5E1] bg-white py-2.5 text-sm text-[#0A192F] placeholder:text-[#94A3B8] transition-colors hover:border-[#94A3B8] focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden';
 
 export default function LoginPage() {
   const { login, loginWithGoogle } = useAuth();
@@ -58,29 +61,23 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthShell>
-      <h1 className="font-heading text-2xl font-bold tracking-tight text-[#0A192F]">
-        Sign in
-      </h1>
-
-      <div className="mt-5 flex w-full justify-center overflow-hidden">
-        <GoogleLogin
-          onSuccess={handleGoogleSuccess}
-          onError={() => setError('Google Sign-In failed')}
-          text="continue_with"
-          theme="outline"
-          size="large"
-          shape="rectangular"
-        />
-      </div>
+    <AuthShell
+      badge="Institutional Portal"
+      title="Welcome back"
+      subtitle="Sign in to your campus account."
+    >
+      <GoogleSignInButton
+        onSuccess={handleGoogleSuccess}
+        onError={() => setError('Google Sign-In failed')}
+      />
 
       <div className="relative my-5">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-slate-200" />
+          <div className="w-full border-t border-[#E2E8F0]" />
         </div>
         <div className="relative flex justify-center">
-          <span className="bg-white px-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Or sign in with email
+          <span className="bg-white px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+            Or continue with email
           </span>
         </div>
       </div>
@@ -88,23 +85,26 @@ export default function LoginPage() {
       {error ? (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800"
+          className="mb-4 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label
             htmlFor="login-email"
-            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            className="block text-xs font-semibold text-[#334155]"
           >
-            Email Address
+            Email address
           </label>
           <div className="relative mt-1.5">
-            <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Mail
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#94A3B8]"
+            />
             <input
               id="login-email"
               type="email"
@@ -112,8 +112,8 @@ export default function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@gmail.com or name@rungta.org"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+              placeholder="you@campus.edu"
+              className={`${INPUT_CLASS} pl-10 pr-3`}
             />
           </div>
         </div>
@@ -121,12 +121,15 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="login-password"
-            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            className="block text-xs font-semibold text-[#334155]"
           >
             Password
           </label>
           <div className="relative mt-1.5">
-            <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Lock
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#94A3B8]"
+            />
             <input
               id="login-password"
               type={showPassword ? 'text' : 'password'}
@@ -135,18 +138,18 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden"
+              className={`${INPUT_CLASS} pl-10 pr-10`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-2.5 top-2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="absolute right-2.5 top-2 rounded-md p-1 text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB]"
             >
               {showPassword ? (
-                <EyeOff className="h-4 w-4" />
+                <EyeOff aria-hidden="true" className="h-4 w-4" />
               ) : (
-                <Eye className="h-4 w-4" />
+                <Eye aria-hidden="true" className="h-4 w-4" />
               )}
             </button>
           </div>
@@ -155,24 +158,24 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A192F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A192F] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-px hover:bg-[#112240] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
               Signing in...
             </>
           ) : (
-            'Sign In'
+            'Sign in'
           )}
         </button>
       </form>
 
-      <p className="mt-6 border-t border-slate-200 pt-4 text-center text-xs text-slate-600">
+      <p className="mt-6 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#475569]">
         New student?{' '}
         <Link
           to="/register"
-          className="font-semibold text-[#2563EB] hover:underline"
+          className="font-semibold text-[#2563EB] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
         >
           Create a verified account
         </Link>
