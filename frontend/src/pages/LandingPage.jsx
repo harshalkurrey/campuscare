@@ -6,6 +6,7 @@ import {
   Bell,
   BriefcaseBusiness,
   Building2,
+  ClipboardCheck,
   Check,
   CheckCircle2,
   Clock3,
@@ -22,6 +23,7 @@ import {
   Paperclip,
   Plus,
   Search,
+  Send,
   Users,
   X,
 } from 'lucide-react';
@@ -125,30 +127,21 @@ const trustDividerClasses = [
 const processSteps = [
   {
     number: '01',
-    title: 'Submit',
-    description: 'Describe the issue, choose a department, and attach supporting details.',
-    icon: FileText,
-    diagramTitle: 'Describe the issue',
-    diagramLineOne: 'Add a clear summary',
-    diagramLineTwo: 'Attach supporting evidence',
+    title: 'Submit a Complaint',
+    description: 'Share your concern securely through the Campus Care portal.',
+    icon: Send,
   },
   {
     number: '02',
     title: 'Review & Assignment',
-    description: 'The complaint moves to the responsible team with a visible review path.',
-    icon: Building2,
-    diagramTitle: 'Department routing',
-    diagramLineOne: 'Assigned to campus staff',
-    diagramLineTwo: 'HOD oversight available',
+    description: 'Your concern is reviewed and assigned to the appropriate authority.',
+    icon: ClipboardCheck,
   },
   {
     number: '03',
-    title: 'Resolution',
-    description: 'Actions are recorded, and the student can review the outcome or appeal.',
+    title: 'Resolution & Tracking',
+    description: 'Track progress, receive updates and view the outcome.',
     icon: CheckCircle2,
-    diagramTitle: 'Resolution recorded',
-    diagramLineOne: 'Review the official update',
-    diagramLineTwo: 'Confirm or request review',
   },
 ];
 
@@ -430,15 +423,30 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="how-it-works" className="scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section id="how-it-works" className="scroll-mt-24 bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('03 · How it works')}</p><h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] text-[#0A192F] sm:text-3xl">{t('A clear path from report to resolution')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('Three steps keep each campus grievance moving and visible.')}</p></div>
-              <Link to={portalPath} className="inline-flex w-fit items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A192F]">{t('Submit a Grievance')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-            </div>
+            <header className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('HOW IT WORKS')}</p>
+              <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] text-[#0A192F] sm:text-3xl">{t('Resolve grievances in three clear steps')}</h2>
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[#475569]">{t('A clear process from your first report to the final outcome.')}</p>
+            </header>
 
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {processSteps.map(({ number, title, description, icon: Icon, diagramTitle, diagramLineOne, diagramLineTwo }) => <article key={number} className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5"><div className="flex items-center justify-between"><span className="text-[10px] font-bold tracking-[0.14em] text-[#64748B]">{t('STEP')} {number}: {t(title)}</span><span className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span></div><p className="mt-3 min-h-12 text-xs leading-5 text-[#475569]">{t(description)}</p><div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"><p className="text-[10px] font-semibold text-[#0A192F]">{t(diagramTitle)}</p><div className="mt-2 space-y-2"><div className="flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-white px-2.5 py-2 text-[10px] text-[#475569]"><Check aria-hidden="true" className="h-3 w-3 text-[#2563EB]" />{t(diagramLineOne)}</div><div className="flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-white px-2.5 py-2 text-[10px] text-[#475569]"><span className="h-3 w-3 rounded-full border border-[#CBD5E1]" />{t(diagramLineTwo)}</div></div></div></article>)}
+            <div className="relative mt-10 md:mt-12">
+              <div aria-hidden="true" className="pointer-events-none absolute left-[16.6667%] right-[16.6667%] top-[22px] hidden h-px bg-[#E2E8F0] md:block" />
+              <ol className="relative grid list-none grid-cols-1 md:grid-cols-3">
+                {processSteps.map(({ number, title, description, icon: Icon }, index) => (
+                  <li key={number} className={`relative flex gap-4 pb-8 last:pb-0 md:flex-col md:items-center md:px-5 md:pb-0 md:text-center ${index < processSteps.length - 1 ? 'after:absolute after:left-[21px] after:top-11 after:bottom-0 after:w-px after:bg-[#E2E8F0] after:content-[""] md:after:hidden' : ''}`}>
+                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB]">
+                      <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
+                    </span>
+                    <div className="min-w-0 pt-0.5 md:pt-4">
+                      <p className="text-xs font-bold tracking-[0.12em] text-[#2563EB]">{number}</p>
+                      <h3 className="mt-1 font-heading text-base font-semibold text-[#0A192F]">{t(title)}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-[#475569]">{t(description)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
