@@ -25,7 +25,6 @@ import {
   X,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
-import LanguageSwitcher from '../components/LanguageSwitcher';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { getDashboardPath } from '../constants/campus';
@@ -40,30 +39,19 @@ const navigation = [
 
 const heroCases = [
   {
-    id: 'CC-2026-104',
+    id: 'CC-2026-108',
     title: 'Lab equipment not working',
-    category: 'Lab & Infrastructure',
+    category: 'Academic & Lab Infrastructure',
     status: 'In Progress',
     tone: 'blue',
-    authority: 'HOD – Computer Science',
-    updatedAt: '10 Dec 2026 · 11:40 AM',
+    authority: 'HOD - Computer Science',
+    updatedAt: '10 Dec 2026 at 11:40 AM',
     remark: 'The lab has been inspected. Replacement parts are being arranged.',
     currentStep: 2,
   },
-  {
-    id: 'CC-2026-105',
-    title: 'Hostel water supply issue',
-    category: 'Hostel Maintenance',
-    status: 'Under Review',
-    tone: 'amber',
-    authority: 'Hostel Warden',
-    updatedAt: '10 Dec 2026 · 10:15 AM',
-    remark: 'The maintenance team is reviewing the water supply concern.',
-    currentStep: 1,
-  },
 ];
 
-const complaintTimeline = ['Submitted', 'Reviewed', 'Case step: Assigned', 'Resolution'];
+const complaintTimeline = ['Case submitted', 'Case reviewed', 'Case assigned', 'Case resolved'];
 
 const trustPillars = [
   { icon: LockKeyhole, title: 'Privacy First', description: 'Student identity and complaint information remain protected.' },
@@ -170,84 +158,70 @@ const faqs = [
 function StatusBadge({ status, tone }) {
   const { t } = useLanguage();
   const toneClasses = {
-    slate: 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]',
-    blue: 'border-blue-200 bg-[#EFF6FF] text-[#1D4ED8]',
-    amber: 'border-amber-200 bg-amber-50 text-amber-800',
-    green: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    slate: 'border-white/10 bg-white/[0.04] text-zinc-300',
+    blue: 'border-blue-400/25 bg-blue-500/10 text-blue-200 shadow-[0_0_18px_rgba(37,99,235,0.14)]',
+    amber: 'border-amber-400/20 bg-amber-500/10 text-amber-200',
+    green: 'border-emerald-400/20 bg-emerald-500/10 text-emerald-200',
   };
-  return <span className={`inline-flex rounded-md border px-2 py-1 text-[10px] font-semibold ${toneClasses[tone]}`}>{t(status)}</span>;
+  return <span className={'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ' + toneClasses[tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />{t(status)}</span>;
 }
 
-function PreviewWindow({ activeCaseId, onSelectCase, portalPath }) {
+function PreviewWindow({ portalPath }) {
   const { t } = useLanguage();
-  const selectedCase = heroCases.find((item) => item.id === activeCaseId) || heroCases[0];
+  const selectedCase = heroCases[0];
 
   return (
-    <div className="mx-auto max-w-5xl rounded-[14px] border border-[#E2E8F0] bg-[#F8FAFC] p-1.5 shadow-[0_24px_60px_-42px_rgba(10,25,47,0.24)] sm:p-2.5">
-      <div className="overflow-hidden rounded-[10px] border border-[#E2E8F0] bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-3 py-3 sm:px-5 sm:py-4">
+    <div className="relative isolate mx-auto w-full max-w-2xl">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-4/5 w-4/5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(37,99,235,0.30)_0%,rgba(124,58,237,0.18)_45%,transparent_75%)] blur-3xl" />
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B0C10]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_32px_90px_-36px_rgba(37,99,235,0.35)] backdrop-blur-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#2563EB]"><Building2 aria-hidden="true" className="h-4 w-4" /></span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-blue-300"><Building2 aria-hidden="true" className="h-4 w-4" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">{t('Campus Care Portal')}</p>
-              <h3 className="mt-0.5 truncate text-sm font-semibold text-[#0A192F] sm:text-base">{t('Grievance workspace')}</h3>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{t('Campus Care Portal')}</p>
+              <h3 className="mt-0.5 truncate text-sm font-semibold text-white sm:text-base">{t('Grievance workspace')}</h3>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-[10px] font-medium text-[#475569]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />{t('Sample case')}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-[10px] font-medium text-zinc-300"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-blue-400" />{t('Sample complaint')}</span>
         </div>
 
-        <div className="p-3 sm:p-5 lg:p-6">
-          <div role="group" aria-label={t('Select sample case')} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {heroCases.map((item) => (
-              <button key={item.id} type="button" aria-pressed={activeCaseId === item.id} onClick={() => onSelectCase(item.id)} className={`min-w-0 rounded-lg border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${activeCaseId === item.id ? 'border-[#2563EB] bg-[#EFF6FF]/50' : 'border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]'}`}>
-                <span className="flex min-w-0 items-center justify-between gap-2">
-                  <span className="truncate font-mono text-[10px] font-medium text-[#64748B]">{item.id}</span>
-                  <StatusBadge status={item.status} tone={item.tone} />
-                </span>
-                <span className="mt-1.5 block line-clamp-1 text-xs font-semibold text-[#0A192F]">{t(item.title)}</span>
-                <span className="mt-1 block truncate text-[10px] text-[#64748B]">{t(item.category)}</span>
-              </button>
-            ))}
-          </div>
-
-          <article role="region" aria-live="polite" aria-label={t('Complaint details')} className="mt-4 border-t border-[#E2E8F0] pt-4 sm:mt-5 sm:pt-5">
+        <div className="p-4 sm:p-5 lg:p-6">
+          <article role="region" aria-live="polite" aria-label={t('Complaint details')} className="mt-1 border-t border-white/[0.08] pt-4 sm:pt-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[10px] font-medium text-[#64748B]">{t('Complaint ID')}</p>
-                <p className="mt-0.5 font-mono text-xs font-semibold text-[#0A192F]">{selectedCase.id}</p>
-                <h4 className="mt-2 text-base font-bold leading-6 text-[#0A192F] sm:text-lg">{t(selectedCase.title)}</h4>
+                <p className="text-[10px] font-medium text-zinc-500">{t('Complaint ID')}</p>
+                <p className="mt-0.5 font-mono text-xs font-semibold text-zinc-300">{selectedCase.id}</p>
+                <h4 className="mt-2 break-words text-base font-bold leading-6 text-white sm:text-lg">{t(selectedCase.title)}</h4>
               </div>
               <StatusBadge status={selectedCase.status} tone={selectedCase.tone} />
             </div>
 
             <dl className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="min-w-0 rounded-lg border border-[#E2E8F0] px-3 py-2.5">
-                <dt className="text-[10px] font-medium text-[#64748B]">{t('Complaint Category')}</dt>
-                <dd className="mt-1 break-words text-xs font-semibold text-[#0A192F]">{t(selectedCase.category)}</dd>
+              <div className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3">
+                <dt className="text-[10px] font-medium text-zinc-500">{t('Complaint Category')}</dt>
+                <dd className="mt-1 break-words text-xs font-semibold leading-5 text-zinc-100">{t(selectedCase.category)}</dd>
               </div>
-              <div className="min-w-0 rounded-lg border border-[#E2E8F0] px-3 py-2.5">
-                <dt className="text-[10px] font-medium text-[#64748B]">{t('Current Complaint Status')}</dt>
-                <dd className="mt-1 text-xs font-semibold text-[#0A192F]">{t(selectedCase.status)}</dd>
+              <div className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3">
+                <dt className="text-[10px] font-medium text-zinc-500">{t('Current Complaint Status')}</dt>
+                <dd className="mt-1"><StatusBadge status={selectedCase.status} tone={selectedCase.tone} /></dd>
               </div>
-              <div className="min-w-0 rounded-lg border border-[#E2E8F0] px-3 py-2.5">
-                <dt className="text-[10px] font-medium text-[#64748B]">{t('Assigned Authority')}</dt>
-                <dd className="mt-1 break-words text-xs font-semibold text-[#0A192F]">{t(selectedCase.authority)}</dd>
+              <div className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3">
+                <dt className="text-[10px] font-medium text-zinc-500">{t('Assigned Authority')}</dt>
+                <dd className="mt-1 break-words text-xs font-semibold leading-5 text-zinc-100">{t(selectedCase.authority)}</dd>
               </div>
             </dl>
 
-            <section aria-label={t('Complaint Progress Timeline')} className="mt-4 rounded-lg border border-[#E2E8F0] p-3 sm:mt-5 sm:p-4">
-              <h5 className="flex items-center gap-2 text-xs font-semibold text-[#0A192F]"><History aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />{t('Complaint Progress Timeline')}</h5>
+            <section aria-label={t('Complaint Progress Timeline')} className="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3 sm:mt-5 sm:p-4">
+              <h5 className="flex items-center gap-2 text-xs font-semibold text-zinc-100"><History aria-hidden="true" className="h-4 w-4 text-blue-300" />{t('Complaint Progress Timeline')}</h5>
               <div className="relative mt-4">
-                <span aria-hidden="true" className="absolute inset-x-[12.5%] top-[11px] hidden h-px bg-[#E2E8F0] sm:block">
-                  <span className="block h-px bg-[#2563EB]" style={{ width: `${(selectedCase.currentStep / (complaintTimeline.length - 1)) * 100}%` }} />
-                </span>
-                <ol className="relative grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-2">
+                <span aria-hidden="true" className="absolute inset-x-[12.5%] top-[11px] h-px bg-white/10"><span className="block h-px w-2/3 bg-gradient-to-r from-blue-500 to-violet-400" /></span>
+                <ol className="relative grid grid-cols-4 gap-1.5 sm:gap-2">
                   {complaintTimeline.map((step, index) => {
                     const isComplete = index <= selectedCase.currentStep;
                     return (
                       <li key={step} aria-current={index === selectedCase.currentStep ? 'step' : undefined} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-                        <span className={`flex h-6 w-6 items-center justify-center rounded-full border ${isComplete ? 'border-blue-200 bg-[#EFF6FF] text-[#2563EB]' : 'border-[#E2E8F0] bg-white text-[#94A3B8]'}`}>{isComplete ? <Check aria-hidden="true" className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}</span>
-                        <span className={`text-[10px] leading-4 ${isComplete ? 'font-semibold text-[#0A192F]' : 'font-medium text-[#64748B]'}`}>{t(step)}</span>
+                        <span className={'relative z-10 flex h-6 w-6 items-center justify-center rounded-full border ' + (isComplete ? 'border-blue-400/30 bg-[#101B31] text-blue-200' : 'border-white/10 bg-[#0B0C10] text-zinc-600')}>{isComplete ? <Check aria-hidden="true" className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}</span>
+                        <span className={'break-words text-[9px] leading-4 sm:text-[10px] ' + (isComplete ? 'font-semibold text-zinc-200' : 'font-medium text-zinc-500')}>{t(step)}</span>
                       </li>
                     );
                   })}
@@ -255,17 +229,17 @@ function PreviewWindow({ activeCaseId, onSelectCase, portalPath }) {
               </div>
             </section>
 
-            <section aria-label={t('Recent status update')} className="mt-4 rounded-lg bg-[#F8FAFC] px-3 py-3 sm:mt-5 sm:px-4">
+            <section aria-label={t('Recent status update')} className="mt-4 rounded-xl border border-blue-400/10 bg-blue-500/[0.045] px-3 py-3 sm:mt-5 sm:px-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h5 className="flex items-center gap-2 text-xs font-semibold text-[#0A192F]"><MessageSquare aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />{t('Recent status update')}</h5>
-                <time className="text-[10px] font-medium text-[#64748B]">{t(selectedCase.updatedAt)}</time>
+                <h5 className="flex items-center gap-2 text-xs font-semibold text-zinc-100"><MessageSquare aria-hidden="true" className="h-4 w-4 text-blue-300" />{t('Recent status update')}</h5>
+                <time className="text-[10px] font-medium text-zinc-500">{t(selectedCase.updatedAt)}</time>
               </div>
-              <p className="mt-2 text-xs leading-5 text-[#475569]">{t(selectedCase.remark)}</p>
-              <p className="mt-2 text-[10px] font-semibold text-[#64748B]">{t('Assigned Authority')}: {t(selectedCase.authority)}</p>
+              <p className="mt-2 break-words text-xs leading-5 text-zinc-300">{t(selectedCase.remark)}</p>
+              <p className="mt-2 text-[10px] font-semibold text-zinc-500">{t('Assigned Authority')}: {t(selectedCase.authority)}</p>
             </section>
 
-            <div className="mt-4 flex justify-end border-t border-[#E2E8F0] pt-3">
-              <Link to={portalPath} className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('View in portal')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
+            <div className="mt-4 flex justify-end border-t border-white/[0.08] pt-3">
+              <Link to={portalPath} className="inline-flex items-center gap-1 text-xs font-semibold text-blue-300 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">{t('View in portal')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
             </div>
           </article>
         </div>
@@ -290,8 +264,7 @@ function FeatureDiagram({ kind }) {
 
 export default function LandingPage() {
   const { user, isAuthenticated } = useAuth();
-  const { lang, t } = useLanguage();
-  const [activeCaseId, setActiveCaseId] = useState(heroCases[0].id);
+  const { t, lang, setLang } = useLanguage();
   const [openFaq, setOpenFaq] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dashboardPath = getDashboardPath(user?.role);
@@ -302,50 +275,52 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-[#0A192F]">
-      <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-center text-[10px] font-medium leading-4 text-[#475569] sm:text-xs">
-        {t('Structured campus grievance resolution with OTP verification & SLA tracking')}
-      </div>
-
-      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link to="/" aria-label={t('Campus Care home')} className="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
-            <BrandLogo className="h-9 w-auto" />
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050608] text-white backdrop-blur-xl">
+        <div className="relative mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <Link to="/" aria-label={t('Campus Care home')} className="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
+            <BrandLogo className="h-9 w-auto grayscale invert mix-blend-screen" />
           </Link>
 
-          <nav aria-label={t('Main navigation')} className="hidden items-center gap-5 lg:flex xl:gap-7">
-            {navigation.map(({ href, label }) => <a key={href} href={href} className="text-xs font-medium text-[#64748B] transition-colors hover:text-[#0A192F] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] xl:text-sm">{t(label)}</a>)}
+          <nav aria-label={t('Main navigation')} className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-5 lg:flex xl:gap-7">
+            {navigation.map(({ href, label }) => <a key={href} href={href} className="whitespace-nowrap text-xs font-medium text-zinc-400 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 xl:text-sm">{t(label)}</a>)}
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <LanguageSwitcher />
-            {isAuthenticated ? (
-              <Link to={dashboardPath} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A192F] px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#112240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-4 sm:text-sm">{t('Open Portal')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
-            ) : <>
-              <Link to="/login" className="rounded-lg px-2 py-2 text-[11px] font-semibold text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-3 sm:text-sm">{t('Sign In')}</Link>
-              <Link to="/register" className="whitespace-nowrap rounded-lg bg-[#0A192F] px-2.5 py-2 text-[10px] font-semibold text-white transition-colors hover:bg-[#112240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] min-[400px]:px-3 min-[400px]:text-xs sm:px-4 sm:text-sm"><span className="min-[400px]:hidden">{t('Register')}</span><span className="hidden min-[400px]:inline">{t('Student Register')}</span></Link>
-            </>}
-            <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')} aria-expanded={mobileMenuOpen} className="ml-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden">
+            <div role="group" aria-label={t('Language')} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 px-1.5 py-1 text-[11px] font-semibold">
+              <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${lang === 'en' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'}`}>EN</button>
+              <span aria-hidden="true" className="text-zinc-600">|</span>
+              <button type="button" aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${lang === 'hi' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'}`}>&#2361;&#2367;&#2306;</button>
+            </div>
+            {!isAuthenticated && <Link to="/login" className="hidden rounded-full px-3 py-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 lg:inline-flex">{t('Sign In')}</Link>}
+            <Link to={getStartedPath} className="inline-flex min-h-9 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white px-3 py-2 text-[11px] font-semibold text-[#09090B] transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4 sm:text-xs">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
+            <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')} aria-expanded={mobileMenuOpen} className="ml-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 lg:hidden">
               {mobileMenuOpen ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
             </button>
           </div>
         </div>
-        {mobileMenuOpen && <nav aria-label={t('Main navigation')} className="border-t border-[#E2E8F0] bg-white px-4 py-2 lg:hidden"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-1">{navigation.map(({ href, label }) => <a key={href} href={href} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0A192F]">{t(label)}</a>)}</div></nav>}
+        {mobileMenuOpen && <nav aria-label={t('Main navigation')} className="absolute inset-x-0 top-full border-b border-white/10 bg-[#08090C] px-4 py-3 shadow-2xl lg:hidden"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 sm:grid-cols-2">{navigation.map(({ href, label }) => <a key={href} href={href} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white">{t(label)}</a>)}<div className="mt-2 flex items-center gap-2 border-t border-white/[0.08] pt-3 sm:col-span-2">{!isAuthenticated && <Link to="/login" onClick={closeMobileMenu} className="rounded-full px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:text-white">{t('Sign In')}</Link>}<Link to={getStartedPath} onClick={closeMobileMenu} className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link></div></div></nav>}
       </header>
 
       <main>
-        <section id="hero" className="scroll-mt-20 px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-24 lg:px-8 lg:pb-24 lg:pt-28">
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563EB] sm:text-xs">{t('A BETTER CAMPUS EXPERIENCE')}</p>
-            <h1 className={`mx-auto mt-5 max-w-5xl font-heading text-[2.15rem] font-bold text-[#0A192F] min-[380px]:text-[2.5rem] sm:mt-6 sm:text-5xl lg:text-6xl ${lang === 'hi' ? 'leading-[1.3] tracking-[-0.02em]' : 'leading-[1.06] tracking-[-0.055em]'}`}>{t('Your voice matters. Your concerns deserve resolution.')}</h1>
-            <p className="mx-auto mt-5 max-w-3xl text-sm leading-6 text-[#475569] sm:mt-6 sm:text-base sm:leading-7">{t('One platform to report campus concerns, track every update and connect with the right college authorities.')}</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-8">
-              <Link to={getStartedPath} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#0A192F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#112240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-              <a href="#how-it-works" onClick={(event) => { const target = document.getElementById('how-it-works'); if (target) { event.preventDefault(); target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0A192F] transition-colors hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Explore How It Works')}</a>
+        <section id="hero" className="relative isolate scroll-mt-20 overflow-hidden bg-[#050608] px-4 text-white sm:px-6 lg:px-8">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_8%,rgba(37,99,235,0.16),transparent_36%),radial-gradient(ellipse_at_92%_58%,rgba(124,58,237,0.13),transparent_34%)]" />
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 py-14 sm:gap-14 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24 xl:py-28">
+            <div className="min-w-0 lg:col-span-6">
+              <p className="inline-flex max-w-full items-center gap-1 rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.11em] text-zinc-200 sm:text-[10px] sm:tracking-[0.14em]">{t('CAMPUS GRIEVANCE MANAGEMENT PLATFORM')} <span aria-hidden="true">&#8250;</span></p>
+              <h1 className="mt-7 max-w-[620px] font-heading text-[clamp(2.2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.055em] text-white sm:mt-8 sm:leading-[1.04]">
+                <span className="block">{t('Your Voice Matters.')}</span>
+                <span className="mt-1 block">{t('Your Campus Should Listen.')}</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-sm leading-6 text-zinc-400 sm:mt-6 sm:text-base sm:leading-7">{t('A smarter way to raise campus concerns, track every update, and connect with the right college authorities \u2014 all in one secure platform.')}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+                <Link to={getStartedPath} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#09090B] transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">{t('Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+                <a href="#how-it-works" onClick={(event) => { const target = document.getElementById('how-it-works'); if (target) { event.preventDefault(); target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">{t('Explore How It Works')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+              </div>
             </div>
-          </div>
 
-          <div className="mx-auto mt-12 max-w-5xl sm:mt-16 lg:mt-20">
-            <PreviewWindow activeCaseId={activeCaseId} onSelectCase={setActiveCaseId} portalPath={portalPath} />
+            <div className="min-w-0 lg:col-span-6">
+              <PreviewWindow portalPath={portalPath} />
+            </div>
           </div>
         </section>
 
