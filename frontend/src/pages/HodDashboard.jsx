@@ -543,7 +543,7 @@ export default function HodDashboard() {
                                 ({c.student.email})
                               </span>
                             )}
-                            <span className="tabular-nums">
+                            <span className="font-mono tabular-nums">
                               Filed {new Date(c.createdAt).toLocaleDateString()}
                             </span>
                           </div>

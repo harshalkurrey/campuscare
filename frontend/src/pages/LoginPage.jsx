@@ -76,7 +76,7 @@ export default function LoginPage() {
 
       <div className="my-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-slate-200/80" />
-        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
+        <span className="font-mono shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
           Or continue with email
         </Tx></span>
         <div className="h-px flex-1 bg-slate-200/80" />

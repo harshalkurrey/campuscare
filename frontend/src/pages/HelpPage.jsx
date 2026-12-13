@@ -117,7 +117,7 @@ export default function HelpPage() {
                 key={row.priority}
                 className={`rounded-xl border p-3.5 ${row.tone}`}
               >
-                <span className="text-[11px] font-bold uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
                   {t(row.priority)}
                 </span>
                 <p className="font-heading tabular-nums mt-1 text-lg font-bold">

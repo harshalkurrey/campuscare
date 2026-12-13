@@ -194,7 +194,7 @@ export default function NotificationBell({ onSelectComplaintCode }) {
                     <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
                       {item.message}
                     </p>
-                    <p className="tabular-nums mt-1 text-[10px] text-slate-400">
+                    <p className="font-mono tabular-nums mt-1 text-[10px] text-slate-400">
                       {new Date(item.createdAt).toLocaleString()}
                     </p>
                   </div>

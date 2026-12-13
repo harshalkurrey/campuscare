@@ -134,13 +134,13 @@ export default function DashboardLayout({
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-        <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]"><Tx>
+        <p className="font-mono px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]"><Tx>
           Workspace
         </Tx></p>
         {roleNavItems.map(renderNavLink)}
 
         <div className="pt-5">
-          <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+          <p className="font-mono px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
           {t('Account & Policy')}
           </p>
           {renderNavLink({
@@ -186,7 +186,7 @@ export default function DashboardLayout({
         </div>
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <RoleBadge role={user?.role} />
-          <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]">
+          <span className="font-mono rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]">
             {t(user?.department || 'Central')}
           </span>
         </div>

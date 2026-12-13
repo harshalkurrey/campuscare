@@ -169,7 +169,7 @@ function StatusBadge({ status, tone }) {
     amber: 'border-amber-200 bg-amber-50 text-amber-800',
     green: 'border-emerald-200 bg-emerald-50 text-emerald-800',
   };
-  return <span className={'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ' + toneClasses[tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />{t(status)}</span>;
+  return <span className={'font-mono tabular-nums inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ' + toneClasses[tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />{t(status)}</span>;
 }
 
 function PreviewWindow({ portalPath }) {
@@ -184,35 +184,35 @@ function PreviewWindow({ portalPath }) {
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]"><Building2 aria-hidden="true" className="h-4 w-4" /></span>
             <div className="min-w-0">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">{t('Campus Care Portal')}</p>
-              <h3 className="mt-0.5 truncate text-base font-semibold text-[#0A192F] sm:text-lg">{t('Grievance workspace')}</h3>
+              <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#64748B]">{t('Campus Care Portal')}</p>
+              <h3 className="font-sans mt-0.5 truncate text-base font-semibold text-[#0A192F] sm:text-lg">{t('Grievance workspace')}</h3>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-[#F8FAFC]/90 px-3 py-1 text-xs font-medium text-[#475569]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />{t('Sample complaint')}</span>
+          <span className="font-mono inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-[#F8FAFC]/90 px-3 py-1 text-xs font-medium text-[#475569]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />{t('Sample complaint')}</span>
         </div>
 
         <div className="p-6 sm:p-7">
           <article role="region" aria-live="polite" aria-label={t('Complaint details')}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[#64748B]">{t('Complaint ID')}</p>
+                <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Complaint ID')}</p>
                 <p className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#334155]">{selectedCase.id}</p>
-                <h4 className="mt-1.5 break-words text-base font-bold leading-snug text-[#0A192F] sm:text-lg">{t(selectedCase.title)}</h4>
+                <h4 className="font-sans mt-1.5 break-words text-base font-bold leading-snug text-[#0A192F] sm:text-lg">{t(selectedCase.title)}</h4>
               </div>
               <StatusBadge status={selectedCase.status} tone={selectedCase.tone} />
             </div>
 
             <dl className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <div className="min-w-0 rounded-xl border border-slate-200/90 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                <dt className="text-xs font-medium text-[#64748B]">{t('Complaint Category')}</dt>
+                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Complaint Category')}</dt>
                 <dd className="mt-1 break-words text-sm font-semibold leading-5 text-[#0A192F]">{t(selectedCase.category)}</dd>
               </div>
               <div className="min-w-0 rounded-xl border border-slate-200/90 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                <dt className="text-xs font-medium text-[#64748B]">{t('Current Complaint Status')}</dt>
+                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Current Complaint Status')}</dt>
                 <dd className="mt-1"><StatusBadge status={selectedCase.status} tone={selectedCase.tone} /></dd>
               </div>
               <div className="min-w-0 rounded-xl border border-slate-200/90 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                <dt className="text-xs font-medium text-[#64748B]">{t('Assigned Authority')}</dt>
+                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Assigned Authority')}</dt>
                 <dd className="mt-1 break-words text-sm font-semibold leading-5 text-[#0A192F]">{t(selectedCase.authority)}</dd>
               </div>
             </dl>
@@ -238,10 +238,10 @@ function PreviewWindow({ portalPath }) {
             <section aria-label={t('Recent status update')} className="mt-4 rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/75 px-3.5 py-3 sm:px-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h5 className="flex items-center gap-2 text-xs font-medium text-[#0A192F]"><MessageSquare aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />{t('Recent status update')}</h5>
-                <time className="text-xs font-medium text-[#64748B]">{t(selectedCase.updatedAt)}</time>
+                <time className="font-mono tabular-nums text-xs font-medium text-[#64748B]">{t(selectedCase.updatedAt)}</time>
               </div>
               <p className="mt-1.5 break-words text-sm leading-relaxed text-[#334155]">{t(selectedCase.remark)}</p>
-              <p className="mt-1.5 text-xs font-medium text-[#64748B]">{t('Assigned Authority')}: {t(selectedCase.authority)}</p>
+              <p className="mt-1.5 text-xs font-medium text-[#64748B]"><span className="font-mono text-[11px] uppercase tracking-wider">{t('Assigned Authority')}:</span> {t(selectedCase.authority)}</p>
             </section>
 
             <div className="mt-4 flex justify-end border-t border-slate-200/90 pt-3">
@@ -257,7 +257,7 @@ function PreviewWindow({ portalPath }) {
 function FeatureDiagram({ kind }) {
   const { t } = useLanguage();
   if (kind === 'tracking') {
-    return <div className="space-y-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"><div className="flex items-center justify-between gap-2"><span className="text-[10px] font-semibold text-[#0A192F]">CC-1042</span><span className="rounded border border-blue-200 bg-[#EFF6FF] px-1.5 py-0.5 text-[9px] font-medium text-[#1D4ED8]">{t('In Progress')}</span></div><div className="h-px bg-[#E2E8F0]" /><div className="flex items-center gap-2 text-[10px] text-[#64748B]"><History aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />{t('Assigned to Facilities')}</div></div>;
+    return <div className="space-y-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono tabular-nums text-[10px] font-semibold text-[#0A192F]">CC-1042</span><span className="font-mono rounded border border-blue-200 bg-[#EFF6FF] px-1.5 py-0.5 text-[9px] font-medium text-[#1D4ED8]">{t('In Progress')}</span></div><div className="h-px bg-[#E2E8F0]" /><div className="flex items-center gap-2 text-[10px] text-[#64748B]"><History aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />{t('Assigned to Facilities')}</div></div>;
   }
   if (kind === 'sla') {
     return <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"><div className="flex items-center justify-between gap-2 text-[10px]"><span className="font-semibold text-[#0A192F]">{t('Response window')}</span><span className="text-[#64748B]">{t('On track')}</span></div><div className="mt-3 h-1.5 rounded-full bg-[#E2E8F0]"><div className="h-1.5 w-2/3 rounded-full bg-[#2563EB]" /></div><div className="mt-2 flex items-center gap-1.5 text-[9px] text-[#64748B]"><Clock3 aria-hidden="true" className="h-3 w-3" />{t('Escalation path visible')}</div></div>;
@@ -311,12 +311,12 @@ export default function LandingPage() {
         <section id="hero" className="relative isolate flex min-h-[calc(100vh-4.5rem)] scroll-mt-20 items-center overflow-hidden bg-transparent py-8 text-[#0A192F] lg:py-12">
           <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
             <div className="min-w-0 lg:col-span-6">
-              <p className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#2563EB] backdrop-blur-sm sm:text-[13px]">{t('CAMPUS GRIEVANCE MANAGEMENT PLATFORM')} <span aria-hidden="true">&#8250;</span></p>
-              <h1 className="mt-5 font-heading text-4xl font-bold leading-[1.08] tracking-[-0.025em] text-[#0A192F] sm:mt-6 sm:text-5xl lg:text-[3.5rem]">
+              <p className="font-mono inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF]/90 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-[#2563EB] backdrop-blur-sm sm:text-[13px]">{t('CAMPUS GRIEVANCE MANAGEMENT PLATFORM')} <span aria-hidden="true">&#8250;</span></p>
+              <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#0A192F] sm:mt-6 sm:text-5xl lg:text-[3.5rem]">
                 <span className="block">{t('Your Voice Matters.')}</span>
                 <span className="mt-1 block">{t('Your Campus Should Listen.')}</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#475569] sm:text-lg lg:text-[1.125rem]">{t('A smarter way to raise campus concerns, track every update, and connect with the right college authorities \u2014 all in one secure platform.')}</p>
+              <p className="font-sans mt-5 max-w-xl text-base leading-relaxed text-[#475569] sm:text-lg lg:text-[1.125rem]">{t('A smarter way to raise campus concerns, track every update, and connect with the right college authorities \u2014 all in one secure platform.')}</p>
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link to={getStartedPath} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A192F] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base">{t('Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
                 <a href="#how-it-works" onClick={(event) => { const target = document.getElementById('how-it-works'); if (target) { event.preventDefault(); target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }} className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base">{t('Explore How It Works')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
@@ -341,7 +341,7 @@ export default function LandingPage() {
 
         <section id="trust" aria-label={t('Trust principles')} className="border-y border-slate-200/90 bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="mx-auto max-w-7xl">
-            <p className="mb-8 text-center text-xs font-semibold uppercase tracking-wider text-[#64748B] lg:mb-10">{t('BUILT ON FOUR CORE PRINCIPLES')}</p>
+            <p className="font-mono mb-8 text-center text-xs font-semibold uppercase tracking-wider text-[#64748B] lg:mb-10">{t('BUILT ON FOUR CORE PRINCIPLES')}</p>
             <ul className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
               {trustPillars.map(({ icon: Icon, title, description }, index) => (
                 <li key={title} className={`flex min-w-0 items-start gap-3 px-2 py-4 sm:px-5 ${trustDividerClasses[index]}`}>
@@ -359,7 +359,7 @@ export default function LandingPage() {
         <section id="how-it-works" className="scroll-mt-24 bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="mx-auto max-w-7xl">
             <header className="mx-auto mb-8 max-w-3xl text-center lg:mb-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('HOW IT WORKS')}</p>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('HOW IT WORKS')}</p>
               <h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Resolve grievances in three clear steps')}</h2>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[#475569]">{t('A clear process from your first report to the final outcome.')}</p>
             </header>
@@ -373,7 +373,7 @@ export default function LandingPage() {
                       <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
                     </span>
                     <div className="min-w-0 pt-0.5 md:pt-4">
-                      <p className="text-xs font-bold tracking-[0.12em] text-[#2563EB]">{number}</p>
+                      <p className="font-mono tabular-nums text-xs font-semibold tracking-[0.12em] text-[#2563EB]">{number}</p>
                       <h3 className="mt-1 font-heading text-base font-semibold text-[#0A192F]">{t(title)}</h3>
                       <p className="mt-1.5 text-sm leading-6 text-[#475569]">{t(description)}</p>
                     </div>
@@ -386,7 +386,7 @@ export default function LandingPage() {
 
         <section id="features" className="scroll-mt-24 border-y border-slate-200/90 bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-8 max-w-2xl lg:mb-10"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('04 · Features')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Everything stays connected to the case')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A shared record for the report, the work, and the outcome.')}</p></div>
+            <div className="mb-8 max-w-2xl lg:mb-10"><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('04 · Features')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Everything stays connected to the case')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A shared record for the report, the work, and the outcome.')}</p></div>
             <div className="grid gap-4 sm:grid-cols-2">
               {featureCards.map(({ icon: Icon, title, description, kind }) => <article key={kind} className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md transition-shadow hover:shadow-[0_12px_30px_-24px_rgba(10,25,47,0.35)]"><div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></div><h3 className="mt-3.5 text-base font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 max-w-xl text-xs leading-5 text-[#475569]">{t(description)}</p><div className="mt-4"><FeatureDiagram kind={kind} /></div></article>)}
             </div>
@@ -395,7 +395,7 @@ export default function LandingPage() {
 
         <section id="roles" className="scroll-mt-24 bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-8 max-w-2xl lg:mb-10"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('05 · Roles')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Built for the entire campus')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('One shared process, with clear workspaces for each role.')}</p></div>
+            <div className="mb-8 max-w-2xl lg:mb-10"><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('05 · Roles')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Built for the entire campus')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('One shared process, with clear workspaces for each role.')}</p></div>
             <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {roleCards.map(({ icon: Icon, title, description }) => <article key={title} className="flex min-h-[180px] flex-col rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md"><span className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><h3 className="mt-3.5 text-sm font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 flex-1 text-xs leading-5 text-[#475569]">{t(description)}</p><Link to={portalPath} className="mt-4 inline-flex w-fit items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Continue')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link></article>)}
             </div>
@@ -405,7 +405,7 @@ export default function LandingPage() {
         <section id="privacy" className="scroll-mt-24 border-y border-slate-200/90 bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 grid gap-6 lg:mb-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('06 · Privacy')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Privacy and security, built into the process')}</h2><p className="mt-2 max-w-lg text-sm leading-6 text-[#475569]">{t('Access follows role. Sensitive reports are handled with care at every step.')}</p></div>
+              <div><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('06 · Privacy')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Privacy and security, built into the process')}</h2><p className="mt-2 max-w-lg text-sm leading-6 text-[#475569]">{t('Access follows role. Sensitive reports are handled with care at every step.')}</p></div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {privacyBadges.map(({ icon: Icon, title, description }) => <div key={title} className="rounded-xl border border-slate-200/90 bg-white/90 p-3.5 backdrop-blur-md"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><p className="mt-3 text-xs font-semibold text-[#0A192F]">{t(title)}</p><p className="mt-1 text-[11px] leading-4 text-[#64748B]">{t(description)}</p></div>)}
               </div>
@@ -418,7 +418,7 @@ export default function LandingPage() {
 
         <section id="faq" className="scroll-mt-24 bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-8 max-w-2xl lg:mb-10"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('07 · FAQ')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Questions, answered')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A few details about submitting, tracking, and resolving a grievance.')}</p></div>
+            <div className="mb-8 max-w-2xl lg:mb-10"><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('07 · FAQ')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Questions, answered')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A few details about submitting, tracking, and resolving a grievance.')}</p></div>
             <div className="grid gap-x-8 md:grid-cols-2">
               {faqs.map(({ question, answer }, index) => {
                 const expanded = openFaq === index;
@@ -431,7 +431,7 @@ export default function LandingPage() {
 
         <section id="get-started" className="bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200/90 bg-white/90 px-5 py-10 text-center backdrop-blur-md sm:px-10 sm:py-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('08 · Start here')}</p>
+            <p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('08 · Start here')}</p>
             <h2 className="mx-auto mt-2.5 max-w-3xl font-heading text-2xl font-bold leading-tight tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Make campus issue resolution easier to follow.')}</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#475569]">{t('Start with a clear report. Keep every next step on record.')}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3"><Link to={portalPath} className="inline-flex items-center gap-2 rounded-lg bg-[#0A192F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#112240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Open Portal')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>{!isAuthenticated && <Link to="/register" className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0A192F] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Student Register')}</Link>}</div>
@@ -443,7 +443,7 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-[1fr_auto] md:items-center lg:px-8">
           <div><Link to="/" aria-label={t('Campus Care home')} className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><BrandLogo className="h-10 w-auto brightness-0 invert" /></Link><p className="mt-2 text-xs text-slate-300">{t('Campus grievances, resolved on record.')}</p></div>
           <nav aria-label={t('Footer navigation')} className="grid grid-cols-2 gap-x-6 gap-y-3 text-xs font-medium text-slate-200 sm:grid-cols-3 md:justify-items-end">{navigation.map(({ href, label }) => <a key={href} href={href} className="transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t(label)}</a>)}</nav>
-          <p className="border-t border-white/15 pt-4 text-[11px] text-slate-300 md:col-span-2">&copy; {new Date().getFullYear()} Campus Care. {t('All rights reserved.')}</p>
+          <p className="tabular-nums border-t border-white/15 pt-4 text-[11px] text-slate-300 md:col-span-2">&copy; {new Date().getFullYear()} Campus Care. {t('All rights reserved.')}</p>
         </div>
       </footer>
     </div>

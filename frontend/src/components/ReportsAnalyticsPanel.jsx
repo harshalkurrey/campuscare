@@ -172,7 +172,7 @@ export default function ReportsAnalyticsPanel({
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Resolution Rate
             </Tx></span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -193,7 +193,7 @@ export default function ReportsAnalyticsPanel({
 
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Avg. Resolution Time
             </Tx></span>
             <Clock className="h-4 w-4 text-[#1D4ED8]" />
@@ -208,7 +208,7 @@ export default function ReportsAnalyticsPanel({
 
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               SLA Compliance (On-Time vs Overdue)
             </Tx></span>
             {analytics.overdueCount > 0 ? (

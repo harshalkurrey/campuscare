@@ -32,12 +32,12 @@ export default function KpiCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">
               {t(label)}
             </p>
             {badgeText ? (
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                className={`font-mono tabular-nums rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                   badgeToneClasses[tone] || badgeToneClasses.slate
                 }`}
               >

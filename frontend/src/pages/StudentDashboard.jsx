@@ -652,7 +652,7 @@ export default function StudentDashboard() {
                         <span className="tabular-nums mt-1 inline-block rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">
                           Secret: {c.trackingSecret}
                         </span>
-                        <span className="tabular-nums mt-1.5 block text-[11px] text-slate-400">
+                        <span className="font-mono tabular-nums mt-1.5 block text-[11px] text-slate-400">
                           {new Date(c.createdAt).toLocaleDateString()}
                         </span>
                       </td>
@@ -767,7 +767,7 @@ export default function StudentDashboard() {
             <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="tabular-nums rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                  <span className="font-mono tabular-nums rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
                     Step {modalStep} of 2
                   </span>
                   <h2

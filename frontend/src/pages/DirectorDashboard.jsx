@@ -480,7 +480,7 @@ export default function DirectorDashboard() {
                               <p>{c.student.email}</p>
                             </>
                           ) : null}
-                          <p className="tabular-nums mt-1 text-[11px] text-slate-400">
+                          <p className="font-mono tabular-nums mt-1 text-[11px] text-slate-400">
                             Filed {new Date(c.createdAt).toLocaleDateString()}
                           </p>
                         </div>

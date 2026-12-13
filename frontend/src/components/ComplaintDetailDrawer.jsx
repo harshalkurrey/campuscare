@@ -541,7 +541,7 @@ export default function ComplaintDetailDrawer({
                       <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         SLA Target Deadline
                       </Tx></span>
-                      <p className="tabular-nums mt-0.5 text-xs font-medium text-slate-700">
+                      <p className="font-mono tabular-nums mt-0.5 text-xs font-medium text-slate-700">
                         {complaint.slaDeadline
                           ? new Date(complaint.slaDeadline).toLocaleString()
                           : 'N/A'}
@@ -567,7 +567,7 @@ export default function ComplaintDetailDrawer({
                       <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Filed Timestamp
                       </Tx></span>
-                      <p className="tabular-nums mt-0.5 text-xs font-medium text-slate-700">
+                      <p className="font-mono tabular-nums mt-0.5 text-xs font-medium text-slate-700">
                         {new Date(complaint.createdAt).toLocaleString()}
                       </p>
                     </div>
@@ -672,7 +672,7 @@ export default function ComplaintDetailDrawer({
                                       {att.fileName}
                                     </span>
                                   </p>
-                                  <p className="tabular-nums mt-0.5 text-[11px] text-slate-500">
+                                  <p className="font-mono tabular-nums mt-0.5 text-[11px] text-slate-500">
                                     {formatBytes(att.fileSize)} ·{' '}
                                     {new Date(att.uploadedAt).toLocaleDateString()}
                                   </p>
@@ -713,7 +713,7 @@ export default function ComplaintDetailDrawer({
                           Official Resolution Note
                         </Tx></span>
                         {complaint.resolvedAt ? (
-                          <span className="tabular-nums text-[11px] font-medium text-emerald-700">
+                          <span className="font-mono tabular-nums text-[11px] font-medium text-emerald-700">
                             Resolved{' '}
                             {new Date(complaint.resolvedAt).toLocaleDateString()}
                           </span>
@@ -734,7 +734,7 @@ export default function ComplaintDetailDrawer({
                           Student Appeal Filed
                         </Tx></span>
                         {complaint.appealedAt ? (
-                          <span className="tabular-nums text-[11px] text-orange-700">
+                          <span className="font-mono tabular-nums text-[11px] text-orange-700">
                             {new Date(complaint.appealedAt).toLocaleString()}
                           </span>
                         ) : null}
@@ -846,7 +846,7 @@ export default function ComplaintDetailDrawer({
                                 <p className="text-xs font-bold text-slate-900">
                                   {log.action}
                                 </p>
-                                <span className="tabular-nums text-[11px] text-slate-400">
+                                <span className="font-mono tabular-nums text-[11px] text-slate-400">
                                   {new Date(log.createdAt).toLocaleString()}
                                 </span>
                               </div>
@@ -913,7 +913,7 @@ export default function ComplaintDetailDrawer({
                                 {msg.content}
                               </p>
                               <p
-                                className={`tabular-nums mt-1.5 text-[10px] ${
+                                className={`font-mono tabular-nums mt-1.5 text-[10px] ${
                                   isMine ? 'text-slate-300' : 'text-slate-400'
                                 }`}
                               >
@@ -1003,7 +1003,7 @@ export default function ComplaintDetailDrawer({
                               </span>
                               <RoleBadge role={note.senderRole} />
                             </div>
-                            <span className="tabular-nums text-[11px] text-amber-800">
+                            <span className="font-mono tabular-nums text-[11px] text-amber-800">
                               {new Date(note.createdAt).toLocaleString()}
                             </span>
                           </div>

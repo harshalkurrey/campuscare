@@ -287,7 +287,7 @@ export default function RegisterPage() {
 
       <div className="my-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-slate-200/80" />
-        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
+        <span className="font-mono shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
           Or continue with email
         </Tx></span>
         <div className="h-px flex-1 bg-slate-200/80" />
@@ -356,7 +356,7 @@ export default function RegisterPage() {
                   Sending...
                 </Tx></>
               ) : otpSent ? (
-                <span className="tabular-nums">
+                <span className="font-mono tabular-nums">
                   {resendSeconds > 0 ? t('Sent ({count}s)', { count: resendSeconds }) : t('Code sent')}
                 </span>
               ) : (
@@ -407,7 +407,7 @@ export default function RegisterPage() {
                   ><Tx>
                     Verification code
                   </Tx></label>
-                  <span className="text-[10px] font-medium text-[#64748B]"><Tx>
+                  <span className="font-mono tabular-nums text-[10px] font-medium text-[#64748B]"><Tx>
                     Valid for 5 min
                   </Tx></span>
                 </div>
@@ -433,7 +433,7 @@ export default function RegisterPage() {
                 />
               </div>
               {emailIsVerified ? (
-                <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-800 sm:w-auto">
+                <span className="font-mono inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-800 sm:w-auto">
                   <CheckCircle2 className="h-3.5 w-3.5" /><Tx>
                   Verified
                 </Tx></span>
