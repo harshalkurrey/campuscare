@@ -158,10 +158,10 @@ const faqs = [
 function StatusBadge({ status, tone }) {
   const { t } = useLanguage();
   const toneClasses = {
-    slate: 'border-white/10 bg-white/[0.04] text-zinc-300',
-    blue: 'border-blue-400/25 bg-blue-500/10 text-blue-200 shadow-[0_0_18px_rgba(37,99,235,0.14)]',
-    amber: 'border-amber-400/20 bg-amber-500/10 text-amber-200',
-    green: 'border-emerald-400/20 bg-emerald-500/10 text-emerald-200',
+    slate: 'border-slate-200 bg-slate-100 text-slate-700',
+    blue: 'border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]',
+    amber: 'border-amber-200 bg-amber-50 text-amber-800',
+    green: 'border-emerald-200 bg-emerald-50 text-emerald-800',
   };
   return <span className={'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ' + toneClasses[tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />{t(status)}</span>;
 }
@@ -172,56 +172,56 @@ function PreviewWindow({ portalPath }) {
 
   return (
     <div className="relative isolate mx-auto w-full max-w-2xl">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-4/5 w-4/5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(37,99,235,0.30)_0%,rgba(124,58,237,0.18)_45%,transparent_75%)] blur-3xl" />
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B0C10]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_32px_90px_-36px_rgba(37,99,235,0.35)] backdrop-blur-xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:px-5">
+      <div aria-hidden="true" className="animate-hero-glow pointer-events-none absolute left-1/2 top-1/2 -z-10 h-5/6 w-5/6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(37,99,235,0.12)_0%,rgba(59,130,246,0.06)_48%,transparent_75%)] blur-2xl" />
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/95 shadow-[0_20px_50px_-24px_rgba(10,25,47,0.14)] backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 px-4 py-3.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-blue-300"><Building2 aria-hidden="true" className="h-4 w-4" /></span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]"><Building2 aria-hidden="true" className="h-4 w-4" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{t('Campus Care Portal')}</p>
-              <h3 className="mt-0.5 truncate text-sm font-semibold text-white sm:text-base">{t('Grievance workspace')}</h3>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{t('Campus Care Portal')}</p>
+              <h3 className="mt-0.5 truncate text-sm font-semibold text-[#0A192F] sm:text-base">{t('Grievance workspace')}</h3>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-[10px] font-medium text-zinc-300"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-blue-400" />{t('Sample complaint')}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-[10px] font-medium text-[#475569]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />{t('Sample complaint')}</span>
         </div>
 
-        <div className="p-4 sm:p-5 lg:p-6">
-          <article role="region" aria-live="polite" aria-label={t('Complaint details')} className="mt-1 border-t border-white/[0.08] pt-4 sm:pt-5">
+        <div className="p-4 sm:p-5">
+          <article role="region" aria-live="polite" aria-label={t('Complaint details')}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[10px] font-medium text-zinc-500">{t('Complaint ID')}</p>
-                <p className="mt-0.5 font-mono text-xs font-semibold text-zinc-300">{selectedCase.id}</p>
-                <h4 className="mt-2 break-words text-base font-bold leading-6 text-white sm:text-lg">{t(selectedCase.title)}</h4>
+                <p className="text-[10px] font-medium text-[#64748B]">{t('Complaint ID')}</p>
+                <p className="mt-0.5 font-mono text-xs font-semibold text-[#334155]">{selectedCase.id}</p>
+                <h4 className="mt-1.5 break-words text-base font-bold leading-6 text-[#0A192F] sm:text-lg">{t(selectedCase.title)}</h4>
               </div>
               <StatusBadge status={selectedCase.status} tone={selectedCase.tone} />
             </div>
 
-            <dl className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3">
-                <dt className="text-[10px] font-medium text-zinc-500">{t('Complaint Category')}</dt>
-                <dd className="mt-1 break-words text-xs font-semibold leading-5 text-zinc-100">{t(selectedCase.category)}</dd>
+            <dl className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div className="min-w-0 rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3 py-2.5">
+                <dt className="text-[10px] font-medium text-[#64748B]">{t('Complaint Category')}</dt>
+                <dd className="mt-1 break-words text-xs font-semibold leading-5 text-[#0A192F]">{t(selectedCase.category)}</dd>
               </div>
-              <div className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3">
-                <dt className="text-[10px] font-medium text-zinc-500">{t('Current Complaint Status')}</dt>
+              <div className="min-w-0 rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3 py-2.5">
+                <dt className="text-[10px] font-medium text-[#64748B]">{t('Current Complaint Status')}</dt>
                 <dd className="mt-1"><StatusBadge status={selectedCase.status} tone={selectedCase.tone} /></dd>
               </div>
-              <div className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3">
-                <dt className="text-[10px] font-medium text-zinc-500">{t('Assigned Authority')}</dt>
-                <dd className="mt-1 break-words text-xs font-semibold leading-5 text-zinc-100">{t(selectedCase.authority)}</dd>
+              <div className="min-w-0 rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3 py-2.5">
+                <dt className="text-[10px] font-medium text-[#64748B]">{t('Assigned Authority')}</dt>
+                <dd className="mt-1 break-words text-xs font-semibold leading-5 text-[#0A192F]">{t(selectedCase.authority)}</dd>
               </div>
             </dl>
 
-            <section aria-label={t('Complaint Progress Timeline')} className="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3 sm:mt-5 sm:p-4">
-              <h5 className="flex items-center gap-2 text-xs font-semibold text-zinc-100"><History aria-hidden="true" className="h-4 w-4 text-blue-300" />{t('Complaint Progress Timeline')}</h5>
-              <div className="relative mt-4">
-                <span aria-hidden="true" className="absolute inset-x-[12.5%] top-[11px] h-px bg-white/10"><span className="block h-px w-2/3 bg-gradient-to-r from-blue-500 to-violet-400" /></span>
+            <section aria-label={t('Complaint Progress Timeline')} className="mt-3.5 rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3 sm:p-3.5">
+              <h5 className="flex items-center gap-2 text-xs font-semibold text-[#0A192F]"><History aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />{t('Complaint Progress Timeline')}</h5>
+              <div className="relative mt-3.5">
+                <span aria-hidden="true" className="absolute inset-x-[12.5%] top-[11px] h-px bg-slate-200"><span className="block h-px w-2/3 bg-[#2563EB]" /></span>
                 <ol className="relative grid grid-cols-4 gap-1.5 sm:gap-2">
                   {complaintTimeline.map((step, index) => {
                     const isComplete = index <= selectedCase.currentStep;
                     return (
                       <li key={step} aria-current={index === selectedCase.currentStep ? 'step' : undefined} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-                        <span className={'relative z-10 flex h-6 w-6 items-center justify-center rounded-full border ' + (isComplete ? 'border-blue-400/30 bg-[#101B31] text-blue-200' : 'border-white/10 bg-[#0B0C10] text-zinc-600')}>{isComplete ? <Check aria-hidden="true" className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}</span>
-                        <span className={'break-words text-[9px] leading-4 sm:text-[10px] ' + (isComplete ? 'font-semibold text-zinc-200' : 'font-medium text-zinc-500')}>{t(step)}</span>
+                        <span className={'relative z-10 flex h-6 w-6 items-center justify-center rounded-full border ' + (isComplete ? 'border-[#2563EB] bg-[#2563EB] text-white' : 'border-slate-200 bg-white text-slate-400')}>{isComplete ? <Check aria-hidden="true" className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}</span>
+                        <span className={'break-words text-[9px] leading-4 sm:text-[10px] ' + (isComplete ? 'font-semibold text-[#0A192F]' : 'font-medium text-[#64748B]')}>{t(step)}</span>
                       </li>
                     );
                   })}
@@ -229,17 +229,17 @@ function PreviewWindow({ portalPath }) {
               </div>
             </section>
 
-            <section aria-label={t('Recent status update')} className="mt-4 rounded-xl border border-blue-400/10 bg-blue-500/[0.045] px-3 py-3 sm:mt-5 sm:px-4">
+            <section aria-label={t('Recent status update')} className="mt-3.5 rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/65 px-3 py-2.5 sm:px-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h5 className="flex items-center gap-2 text-xs font-semibold text-zinc-100"><MessageSquare aria-hidden="true" className="h-4 w-4 text-blue-300" />{t('Recent status update')}</h5>
-                <time className="text-[10px] font-medium text-zinc-500">{t(selectedCase.updatedAt)}</time>
+                <h5 className="flex items-center gap-2 text-xs font-semibold text-[#0A192F]"><MessageSquare aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />{t('Recent status update')}</h5>
+                <time className="text-[10px] font-medium text-[#64748B]">{t(selectedCase.updatedAt)}</time>
               </div>
-              <p className="mt-2 break-words text-xs leading-5 text-zinc-300">{t(selectedCase.remark)}</p>
-              <p className="mt-2 text-[10px] font-semibold text-zinc-500">{t('Assigned Authority')}: {t(selectedCase.authority)}</p>
+              <p className="mt-1.5 break-words text-xs leading-5 text-[#334155]">{t(selectedCase.remark)}</p>
+              <p className="mt-1.5 text-[10px] font-semibold text-[#64748B]">{t('Assigned Authority')}: {t(selectedCase.authority)}</p>
             </section>
 
-            <div className="mt-4 flex justify-end border-t border-white/[0.08] pt-3">
-              <Link to={portalPath} className="inline-flex items-center gap-1 text-xs font-semibold text-blue-300 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">{t('View in portal')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
+            <div className="mt-3.5 flex justify-end border-t border-slate-200/80 pt-2.5">
+              <Link to={portalPath} className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('View in portal')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
             </div>
           </article>
         </div>
@@ -275,69 +275,45 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-transparent text-[#0A192F]">
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050608] text-white backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 text-[#0A192F] backdrop-blur-md">
         <div className="relative mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link to="/" aria-label={t('Campus Care home')} className="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
-            <BrandLogo className="h-9 w-auto grayscale invert mix-blend-screen" />
+          <Link to="/" aria-label={t('Campus Care home')} className="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
+            <BrandLogo className="h-9 w-auto" />
           </Link>
 
           <nav aria-label={t('Main navigation')} className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-5 lg:flex xl:gap-7">
-            {navigation.map(({ href, label }) => <a key={href} href={href} className="whitespace-nowrap text-xs font-medium text-zinc-400 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 xl:text-sm">{t(label)}</a>)}
+            {navigation.map(({ href, label }) => <a key={href} href={href} className="whitespace-nowrap text-xs font-medium text-[#475569] transition-colors hover:text-[#0A192F] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] xl:text-sm">{t(label)}</a>)}
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <div role="group" aria-label={t('Language')} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 px-1.5 py-1 text-[11px] font-semibold">
-              <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${lang === 'en' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'}`}>EN</button>
-              <span aria-hidden="true" className="text-zinc-600">|</span>
-              <button type="button" aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${lang === 'hi' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'}`}>&#2361;&#2367;&#2306;</button>
+            <div role="group" aria-label={t('Language')} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-1.5 py-1 text-[11px] font-semibold">
+              <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${lang === 'en' ? 'bg-[#EFF6FF] text-[#2563EB]' : 'text-[#64748B] hover:text-[#0A192F]'}`}>EN</button>
+              <span aria-hidden="true" className="text-slate-300">|</span>
+              <button type="button" aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${lang === 'hi' ? 'bg-[#EFF6FF] text-[#2563EB]' : 'text-[#64748B] hover:text-[#0A192F]'}`}>&#2361;&#2367;&#2306;</button>
             </div>
-            {!isAuthenticated && <Link to="/login" className="hidden rounded-full px-3 py-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 lg:inline-flex">{t('Sign In')}</Link>}
-            <Link to={getStartedPath} className="inline-flex min-h-9 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white px-3 py-2 text-[11px] font-semibold text-[#09090B] transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4 sm:text-xs">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
-            <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')} aria-expanded={mobileMenuOpen} className="ml-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 lg:hidden">
+            {!isAuthenticated && <Link to="/login" className="hidden rounded-full px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:inline-flex">{t('Sign In')}</Link>}
+            <Link to={getStartedPath} className="inline-flex min-h-9 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#0A192F] px-3 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-4 sm:text-xs">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
+            <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')} aria-expanded={mobileMenuOpen} className="ml-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden">
               {mobileMenuOpen ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
             </button>
           </div>
         </div>
-        {mobileMenuOpen && <nav aria-label={t('Main navigation')} className="absolute inset-x-0 top-full border-b border-white/10 bg-[#08090C] px-4 py-3 shadow-2xl lg:hidden"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 sm:grid-cols-2">{navigation.map(({ href, label }) => <a key={href} href={href} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white">{t(label)}</a>)}<div className="mt-2 flex items-center gap-2 border-t border-white/[0.08] pt-3 sm:col-span-2">{!isAuthenticated && <Link to="/login" onClick={closeMobileMenu} className="rounded-full px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:text-white">{t('Sign In')}</Link>}<Link to={getStartedPath} onClick={closeMobileMenu} className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link></div></div></nav>}
+        {mobileMenuOpen && <nav aria-label={t('Main navigation')} className="absolute inset-x-0 top-full border-b border-slate-200/80 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md lg:hidden"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 sm:grid-cols-2">{navigation.map(({ href, label }) => <a key={href} href={href} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0A192F]">{t(label)}</a>)}<div className="mt-2 flex items-center gap-2 border-t border-slate-200/80 pt-3 sm:col-span-2">{!isAuthenticated && <Link to="/login" onClick={closeMobileMenu} className="rounded-full px-4 py-2.5 text-sm font-semibold text-[#475569] hover:text-[#0A192F]">{t('Sign In')}</Link>}<Link to={getStartedPath} onClick={closeMobileMenu} className="inline-flex items-center gap-1 rounded-full bg-[#0A192F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E293B]">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link></div></div></nav>}
       </header>
 
       <main>
-        <section id="hero" className="relative isolate scroll-mt-20 overflow-hidden bg-[#050608] px-4 text-white sm:px-6 lg:px-8">
-          <div
-            aria-hidden="true"
-            className="animate-arch-grid pointer-events-none absolute -inset-8 -z-10"
-            style={{
-              backgroundImage: [
-                'radial-gradient(circle at 0.5px 0.5px, rgba(148, 163, 184, 0.14) 1px, transparent 1px)',
-                'linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px)',
-                'linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px)',
-              ].join(', '),
-              backgroundSize: '32px 32px',
-              maskImage:
-                'radial-gradient(ellipse 85% 80% at 50% 40%, black 45%, transparent 100%)',
-              WebkitMaskImage:
-                'radial-gradient(ellipse 85% 80% at 50% 40%, black 45%, transparent 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="animate-hero-glow pointer-events-none absolute -inset-8 -z-10"
-            style={{
-              background:
-                'radial-gradient(ellipse at 80% 14%, rgba(37, 99, 235, 0.22), transparent 40%), radial-gradient(ellipse at 90% 60%, rgba(124, 58, 237, 0.16), transparent 38%), radial-gradient(ellipse at 16% 24%, rgba(59, 130, 246, 0.10), transparent 42%)',
-            }}
-          />
-          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 py-14 sm:gap-14 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24 xl:py-28">
+        <section id="hero" className="relative isolate scroll-mt-20 overflow-hidden bg-transparent px-4 text-[#0A192F] sm:px-6 lg:px-8">
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 pt-6 pb-12 sm:pt-8 sm:pb-14 lg:grid-cols-12 lg:gap-8 lg:pt-10 lg:pb-16">
             <div className="min-w-0 lg:col-span-6">
-              <p className="inline-flex max-w-full items-center gap-1 rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.11em] text-zinc-200 sm:text-[10px] sm:tracking-[0.14em]">{t('CAMPUS GRIEVANCE MANAGEMENT PLATFORM')} <span aria-hidden="true">&#8250;</span></p>
-              <h1 className="mt-7 max-w-[620px] font-heading text-[clamp(2.2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.055em] text-white sm:mt-8 sm:leading-[1.04]">
+              <p className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.11em] text-[#2563EB] sm:text-[10px] sm:tracking-[0.14em]">{t('CAMPUS GRIEVANCE MANAGEMENT PLATFORM')} <span aria-hidden="true">&#8250;</span></p>
+              <h1 className="mt-5 max-w-[620px] font-heading text-[clamp(2.1rem,3.8vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.045em] text-[#0A192F] sm:mt-6 sm:leading-[1.05]">
                 <span className="block">{t('Your Voice Matters.')}</span>
                 <span className="mt-1 block">{t('Your Campus Should Listen.')}</span>
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-6 text-zinc-400 sm:mt-6 sm:text-base sm:leading-7">{t('A smarter way to raise campus concerns, track every update, and connect with the right college authorities \u2014 all in one secure platform.')}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-                <Link to={getStartedPath} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#09090B] transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">{t('Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-                <a href="#how-it-works" onClick={(event) => { const target = document.getElementById('how-it-works'); if (target) { event.preventDefault(); target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">{t('Explore How It Works')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+              <p className="mt-4 max-w-xl text-sm leading-6 text-[#475569] sm:mt-5 sm:text-base sm:leading-7">{t('A smarter way to raise campus concerns, track every update, and connect with the right college authorities \u2014 all in one secure platform.')}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
+                <Link to={getStartedPath} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0A192F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+                <a href="#how-it-works" onClick={(event) => { const target = document.getElementById('how-it-works'); if (target) { event.preventDefault(); target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Explore How It Works')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
               </div>
             </div>
 
