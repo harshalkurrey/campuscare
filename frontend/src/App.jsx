@@ -30,9 +30,10 @@ function RouteFallback() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <AnimatedBackground />
-        <Suspense fallback={<RouteFallback />}>
+      <AnimatedBackground />
+      <div className="relative z-10 min-h-screen">
+        <BrowserRouter>
+          <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
 
@@ -121,6 +122,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </BrowserRouter>
+      </div>
     </AuthProvider>
   );
 }

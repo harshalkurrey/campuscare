@@ -150,7 +150,7 @@ export default function ReportsAnalyticsPanel({
 
   return (
     <section className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white/90 px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white/90 px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
         <div>
           <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
             <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
@@ -170,7 +170,7 @@ export default function ReportsAnalyticsPanel({
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+        <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Resolution Rate
@@ -191,7 +191,7 @@ export default function ReportsAnalyticsPanel({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+        <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Avg. Resolution Time
@@ -206,7 +206,7 @@ export default function ReportsAnalyticsPanel({
           </Tx></p>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+        <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
               SLA Compliance (On-Time vs Overdue)
@@ -238,7 +238,7 @@ export default function ReportsAnalyticsPanel({
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+        <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
             <Layers className="h-4 w-4 text-[#1D4ED8]" />
             <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>
@@ -274,7 +274,7 @@ export default function ReportsAnalyticsPanel({
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+        <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
             <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
             <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>

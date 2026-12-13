@@ -322,7 +322,7 @@ export default function HodDashboard() {
 
       {/* Segmented View Switcher */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200/80 bg-slate-100/90 p-1 backdrop-blur-sm">
+        <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200/90 bg-slate-100/90 p-1 backdrop-blur-sm">
           <button
             type="button"
             onClick={() => setActiveView('queue')}
@@ -397,7 +397,7 @@ export default function HodDashboard() {
       ) : (
         <>
           {staffWorkload.length > 0 ? (
-            <section className="mt-6 rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+            <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#1D4ED8]" />
                 <h2 className="font-heading text-sm font-bold text-slate-900"><Tx>
@@ -432,7 +432,7 @@ export default function HodDashboard() {
             </section>
           ) : null}
 
-          <section className="mt-6 rounded-xl border border-slate-200/80 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+          <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="space-y-3 border-b border-slate-200 px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>

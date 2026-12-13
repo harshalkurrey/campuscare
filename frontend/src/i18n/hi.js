@@ -601,7 +601,10 @@ const hi = {
   "10 Dec 2026 · 10:15 AM": "10 दिसंबर 2026 · सुबह 10:15 बजे",
   "The maintenance team is reviewing the water supply concern.": "मेंटेनेंस टीम पानी की आपूर्ति से जुड़ी समस्या की जाँच कर रही है।",
   "Assigned to authority": "अधिकारी को सौंपा गया",
-  "Case step: Assigned": "अधिकारी को सौंपा गया"
+  "Case step: Assigned": "अधिकारी को सौंपा गया",
+  "Encrypted Identity": "एन्क्रिप्टेड पहचान",
+  "Direct Authority Routing": "सीधा अधिकारी आवंटन",
+  "Live Status Timeline": "लाइव स्थिति टाइमलाइन"
 };
 
 export default hi;

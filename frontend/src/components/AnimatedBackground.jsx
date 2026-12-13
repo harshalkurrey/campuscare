@@ -2,7 +2,7 @@ export default function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 -z-10 pointer-events-none overflow-hidden select-none bg-gradient-to-b from-[#FFFFFF] via-[#FCFDFF] to-[#F8FAFC]"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-gradient-to-b from-[#FFFFFF] via-[#FCFDFF] to-[#F8FAFC]"
     >
       {/* Architectural 32x32 hairline grid & dot matrix with seamless GPU diagonal drift */}
       <div

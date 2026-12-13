@@ -21,7 +21,7 @@ export default function AuthShell({ badge, title, subtitle, children }) {
           <Link to="/" aria-label={t('Campus Care home')} className="mx-auto mb-5 flex w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
             <BrandLogo className="h-11 w-auto" />
           </Link>
-          <section aria-labelledby="auth-title" className="rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_20px_45px_-15px_rgba(10,25,47,0.07)] backdrop-blur-md sm:p-8">
+          <section aria-labelledby="auth-title" className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_20px_45px_-15px_rgba(10,25,47,0.07)] backdrop-blur-md sm:p-8">
             <div className="mb-6 text-center">
               <span className="inline-flex items-center rounded-full border border-blue-100 bg-[#EFF6FF] px-3 py-1 text-[11px] font-semibold text-[#2563EB]">{t(badge)}</span>
               <h1 id="auth-title" className="mt-4 font-heading text-[1.65rem] font-bold leading-tight tracking-[-0.045em] text-[#0A192F]">{t(title)}</h1>

@@ -625,7 +625,10 @@ const en = {
   "10 Dec 2026 · 10:15 AM": "10 Dec 2026 · 10:15 AM",
   "The maintenance team is reviewing the water supply concern.": "The maintenance team is reviewing the water supply concern.",
   "Assigned to authority": "Assigned to authority",
-  "Case step: Assigned": "Assigned"
+  "Case step: Assigned": "Assigned",
+  "Encrypted Identity": "Encrypted Identity",
+  "Direct Authority Routing": "Direct Authority Routing",
+  "Live Status Timeline": "Live Status Timeline"
 };
 
 export default en;

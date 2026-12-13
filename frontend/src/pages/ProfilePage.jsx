@@ -60,7 +60,7 @@ export default function ProfilePage() {
       title="Profile Settings"
     >
       <div className="mx-auto max-w-2xl space-y-6">
-        <div className="rounded-xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+        <div className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex flex-wrap items-center gap-4 border-b border-slate-200 pb-5">
             {user?.avatarUrl ? (
               <img

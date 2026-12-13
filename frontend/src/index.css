@@ -211,7 +211,7 @@ select.ui-select {
 .dashboard-shell {
   --dashboard-canvas: #ffffff;
   --dashboard-surface: #f8fafc;
-  --dashboard-border: rgb(226 232 240 / 0.8);
+  --dashboard-border: rgb(226 232 240 / 0.9);
   --dashboard-ink: #0a192f;
   --dashboard-muted: #475569;
   --dashboard-subtle: #64748b;

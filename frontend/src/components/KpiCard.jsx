@@ -28,7 +28,7 @@ export default function KpiCard({
   };
 
   return (
-    <div className="group rounded-lg border border-slate-200/80 bg-white/90 p-3 backdrop-blur-md transition-colors hover:border-slate-300">
+    <div className="group rounded-lg border border-slate-200/90 bg-white/90 p-3 backdrop-blur-md transition-colors hover:border-slate-300">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
