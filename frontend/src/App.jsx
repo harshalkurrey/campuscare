@@ -4,6 +4,7 @@ import { useLanguage } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
 import { ROLES } from './constants/campus';
 import { GuestOnlyRoute, ProtectedRoute } from './components/ProtectedRoute';
+import AnimatedBackground from './components/AnimatedBackground';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -20,7 +21,7 @@ function RouteFallback() {
   const { t } = useLanguage();
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white px-4 text-sm font-medium text-[#64748B]">
+    <main className="flex min-h-screen items-center justify-center bg-transparent px-4 text-sm font-medium text-[#64748B]">
       <span className="animate-pulse">{t('Loading...')}</span>
     </main>
   );
@@ -30,6 +31,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <AnimatedBackground />
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />

@@ -322,29 +322,29 @@ export default function HodDashboard() {
 
       {/* Segmented View Switcher */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200/80 bg-slate-100/90 p-1 backdrop-blur-sm">
           <button
             type="button"
             onClick={() => setActiveView('queue')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-3.5 ${
               activeView === 'queue'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <ClipboardList className="h-3.5 w-3.5" /><Tx>
+            <ClipboardList className="h-3.5 w-3.5 shrink-0" /><Tx>
             Department Queue
           </Tx></button>
           <button
             type="button"
             onClick={() => setActiveView('reports')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-3.5 ${
               activeView === 'reports'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <BarChart3 className="h-3.5 w-3.5" />
+            <BarChart3 className="h-3.5 w-3.5 shrink-0" />
             Reports &amp; Analytics
           </button>
         </div>
@@ -397,7 +397,7 @@ export default function HodDashboard() {
       ) : (
         <>
           {staffWorkload.length > 0 ? (
-            <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <section className="mt-6 rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#1D4ED8]" />
                 <h2 className="font-heading text-sm font-bold text-slate-900"><Tx>
@@ -432,7 +432,7 @@ export default function HodDashboard() {
             </section>
           ) : null}
 
-          <section className="mt-6 rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <section className="mt-6 rounded-xl border border-slate-200/80 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="space-y-3 border-b border-slate-200 px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>

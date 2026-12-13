@@ -274,7 +274,7 @@ export default function LandingPage() {
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-white text-[#0A192F]">
+    <div className="min-h-screen overflow-x-clip bg-transparent text-[#0A192F]">
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050608] text-white backdrop-blur-xl">
         <div className="relative mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link to="/" aria-label={t('Campus Care home')} className="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
@@ -303,7 +303,30 @@ export default function LandingPage() {
 
       <main>
         <section id="hero" className="relative isolate scroll-mt-20 overflow-hidden bg-[#050608] px-4 text-white sm:px-6 lg:px-8">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_8%,rgba(37,99,235,0.16),transparent_36%),radial-gradient(ellipse_at_92%_58%,rgba(124,58,237,0.13),transparent_34%)]" />
+          <div
+            aria-hidden="true"
+            className="animate-arch-grid pointer-events-none absolute -inset-8 -z-10"
+            style={{
+              backgroundImage: [
+                'radial-gradient(circle at 0.5px 0.5px, rgba(148, 163, 184, 0.14) 1px, transparent 1px)',
+                'linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px)',
+                'linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px)',
+              ].join(', '),
+              backgroundSize: '32px 32px',
+              maskImage:
+                'radial-gradient(ellipse 85% 80% at 50% 40%, black 45%, transparent 100%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 85% 80% at 50% 40%, black 45%, transparent 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="animate-hero-glow pointer-events-none absolute -inset-8 -z-10"
+            style={{
+              background:
+                'radial-gradient(ellipse at 80% 14%, rgba(37, 99, 235, 0.22), transparent 40%), radial-gradient(ellipse at 90% 60%, rgba(124, 58, 237, 0.16), transparent 38%), radial-gradient(ellipse at 16% 24%, rgba(59, 130, 246, 0.10), transparent 42%)',
+            }}
+          />
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 py-14 sm:gap-14 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24 xl:py-28">
             <div className="min-w-0 lg:col-span-6">
               <p className="inline-flex max-w-full items-center gap-1 rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.11em] text-zinc-200 sm:text-[10px] sm:tracking-[0.14em]">{t('CAMPUS GRIEVANCE MANAGEMENT PLATFORM')} <span aria-hidden="true">&#8250;</span></p>
@@ -324,7 +347,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="trust" aria-label={t('Trust principles')} className="border-y border-[#E2E8F0] bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <section id="trust" aria-label={t('Trust principles')} className="border-y border-slate-200/80 bg-white/75 px-4 py-8 backdrop-blur-sm sm:px-6 sm:py-10 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#64748B]">{t('BUILT ON FOUR CORE PRINCIPLES')}</p>
             <ul className="mt-4 grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
@@ -341,7 +364,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="how-it-works" className="scroll-mt-24 bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section id="how-it-works" className="scroll-mt-24 bg-white/75 px-4 py-14 backdrop-blur-sm sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <header className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('HOW IT WORKS')}</p>
@@ -369,53 +392,53 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="features" className="scroll-mt-24 border-y border-[#E2E8F0] bg-[#F8FAFC] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section id="features" className="scroll-mt-24 border-y border-slate-200/80 bg-[#F8FAFC]/65 px-4 py-14 backdrop-blur-sm sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('04 · Features')}</p><h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] text-[#0A192F] sm:text-3xl">{t('Everything stays connected to the case')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A shared record for the report, the work, and the outcome.')}</p></div>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {featureCards.map(({ icon: Icon, title, description, kind }) => <article key={kind} className="rounded-2xl border border-[#E2E8F0] bg-white p-4 transition-shadow hover:shadow-[0_12px_30px_-24px_rgba(10,25,47,0.35)] sm:p-5"><div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></div><h3 className="mt-4 text-sm font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 max-w-xl text-xs leading-5 text-[#475569]">{t(description)}</p><div className="mt-5"><FeatureDiagram kind={kind} /></div></article>)}
+              {featureCards.map(({ icon: Icon, title, description, kind }) => <article key={kind} className="rounded-2xl border border-slate-200/80 bg-white/90 p-4 backdrop-blur-sm transition-shadow hover:shadow-[0_12px_30px_-24px_rgba(10,25,47,0.35)] sm:p-5"><div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></div><h3 className="mt-4 text-sm font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 max-w-xl text-xs leading-5 text-[#475569]">{t(description)}</p><div className="mt-5"><FeatureDiagram kind={kind} /></div></article>)}
             </div>
           </div>
         </section>
 
-        <section id="roles" className="scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section id="roles" className="scroll-mt-24 bg-white/75 px-4 py-14 backdrop-blur-sm sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('05 · Roles')}</p><h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] text-[#0A192F] sm:text-3xl">{t('Built for the entire campus')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('One shared process, with clear workspaces for each role.')}</p></div>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {roleCards.map(({ icon: Icon, title, description }) => <article key={title} className="flex min-h-[190px] flex-col rounded-2xl border border-[#E2E8F0] bg-white p-4"><span className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><h3 className="mt-4 text-sm font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 flex-1 text-xs leading-5 text-[#475569]">{t(description)}</p><Link to={portalPath} className="mt-4 inline-flex w-fit items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Continue')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link></article>)}
+              {roleCards.map(({ icon: Icon, title, description }) => <article key={title} className="flex min-h-[190px] flex-col rounded-2xl border border-slate-200/80 bg-white/90 p-4 backdrop-blur-sm"><span className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><h3 className="mt-4 text-sm font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 flex-1 text-xs leading-5 text-[#475569]">{t(description)}</p><Link to={portalPath} className="mt-4 inline-flex w-fit items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Continue')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link></article>)}
             </div>
           </div>
         </section>
 
-        <section id="privacy" className="scroll-mt-24 border-y border-[#E2E8F0] bg-[#F8FAFC] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section id="privacy" className="scroll-mt-24 border-y border-slate-200/80 bg-[#F8FAFC]/65 px-4 py-14 backdrop-blur-sm sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
               <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('06 · Privacy')}</p><h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] text-[#0A192F] sm:text-3xl">{t('Privacy and security, built into the process')}</h2><p className="mt-2 max-w-lg text-sm leading-6 text-[#475569]">{t('Access follows role. Sensitive reports are handled with care at every step.')}</p></div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {privacyBadges.map(({ icon: Icon, title, description }) => <div key={title} className="rounded-xl border border-[#E2E8F0] bg-white p-3"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><p className="mt-3 text-[11px] font-semibold text-[#0A192F]">{t(title)}</p><p className="mt-1 text-[10px] leading-4 text-[#64748B]">{t(description)}</p></div>)}
+                {privacyBadges.map(({ icon: Icon, title, description }) => <div key={title} className="rounded-xl border border-slate-200/80 bg-white/90 p-3 backdrop-blur-sm"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><p className="mt-3 text-[11px] font-semibold text-[#0A192F]">{t(title)}</p><p className="mt-1 text-[10px] leading-4 text-[#64748B]">{t(description)}</p></div>)}
               </div>
             </div>
-            <div className="mt-8 grid gap-3 border-t border-[#E2E8F0] pt-6 md:grid-cols-3">
+            <div className="mt-8 grid gap-3 border-t border-slate-200/80 pt-6 md:grid-cols-3">
               {privacyPillars.map(({ title, description }) => <article key={title} className="flex gap-3"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-[#EFF6FF] text-[#2563EB]"><Check aria-hidden="true" className="h-3.5 w-3.5" /></span><div><h3 className="text-xs font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1 text-[11px] leading-5 text-[#64748B]">{t(description)}</p></div></article>)}
             </div>
           </div>
         </section>
 
-        <section id="faq" className="scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section id="faq" className="scroll-mt-24 bg-white/75 px-4 py-14 backdrop-blur-sm sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('07 · FAQ')}</p><h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] text-[#0A192F] sm:text-3xl">{t('Questions, answered')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A few details about submitting, tracking, and resolving a grievance.')}</p></div>
             <div className="mt-8 grid gap-x-8 md:grid-cols-2">
               {faqs.map(({ question, answer }, index) => {
                 const expanded = openFaq === index;
                 const answerId = `faq-answer-${index}`;
-                return <article key={question} className="border-t border-[#E2E8F0] py-1"><h3><button type="button" aria-expanded={expanded} aria-controls={answerId} onClick={() => setOpenFaq(expanded ? null : index)} className="flex w-full items-start justify-between gap-4 py-4 text-left text-sm font-semibold leading-5 text-[#0A192F] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"><span>{t(question)}</span><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] text-[#2563EB]">{expanded ? <Minus aria-hidden="true" className="h-3 w-3" /> : <Plus aria-hidden="true" className="h-3 w-3" />}</span></button></h3><div id={answerId} hidden={!expanded}><p className="pb-4 pr-9 text-xs leading-5 text-[#475569]">{t(answer)}</p></div></article>;
+                return <article key={question} className="border-t border-slate-200/80 py-1"><h3><button type="button" aria-expanded={expanded} aria-controls={answerId} onClick={() => setOpenFaq(expanded ? null : index)} className="flex w-full items-start justify-between gap-4 py-4 text-left text-sm font-semibold leading-5 text-[#0A192F] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"><span>{t(question)}</span><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-slate-200/80 bg-white/90 text-[#2563EB]">{expanded ? <Minus aria-hidden="true" className="h-3 w-3" /> : <Plus aria-hidden="true" className="h-3 w-3" />}</span></button></h3><div id={answerId} hidden={!expanded}><p className="pb-4 pr-9 text-xs leading-5 text-[#475569]">{t(answer)}</p></div></article>;
               })}
             </div>
           </div>
         </section>
 
-        <section id="get-started" className="px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8">
-          <div className="mx-auto max-w-5xl rounded-2xl border border-[#E2E8F0] bg-white px-5 py-10 text-center sm:px-10 sm:py-14">
+        <section id="get-started" className="bg-white/65 px-4 pt-6 pb-14 backdrop-blur-sm sm:px-6 sm:pb-20 lg:px-8">
+          <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-10 text-center backdrop-blur-md sm:px-10 sm:py-14">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('08 · Start here')}</p>
             <h2 className="mx-auto mt-3 max-w-3xl font-heading text-2xl font-bold leading-tight tracking-[-0.04em] text-[#0A192F] sm:text-4xl">{t('Make campus issue resolution easier to follow.')}</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#475569]">{t('Start with a clear report. Keep every next step on record.')}</p>

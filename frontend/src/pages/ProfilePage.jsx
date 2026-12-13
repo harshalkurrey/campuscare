@@ -60,7 +60,7 @@ export default function ProfilePage() {
       title="Profile Settings"
     >
       <div className="mx-auto max-w-2xl space-y-6">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div className="rounded-xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex flex-wrap items-center gap-4 border-b border-slate-200 pb-5">
             {user?.avatarUrl ? (
               <img
@@ -76,7 +76,7 @@ export default function ProfilePage() {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-heading text-lg font-bold text-slate-900">
+                <h2 className="font-heading break-words text-lg font-bold text-slate-900">
                   {user?.name}
                 </h2>
                 {user?.isVerified ? (
@@ -86,7 +86,7 @@ export default function ProfilePage() {
                   </Tx></span>
                 ) : null}
               </div>
-              <p className="text-sm text-slate-600">{user?.email}</p>
+              <p className="break-all text-sm text-slate-600">{user?.email}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <RoleBadge role={user?.role} />
                 <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700">

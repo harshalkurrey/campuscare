@@ -285,15 +285,12 @@ export default function RegisterPage() {
         onError={() => setError('Google Sign-In failed')}
       />
 
-      <div className="relative my-5">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#E2E8F0]" />
-        </div>
-        <div className="relative flex justify-center">
-          <span className="bg-white px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
-            Or continue with email
-          </Tx></span>
-        </div>
+      <div className="my-5 flex items-center gap-3">
+        <div className="h-px flex-1 bg-slate-200/80" />
+        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
+          Or continue with email
+        </Tx></span>
+        <div className="h-px flex-1 bg-slate-200/80" />
       </div>
 
       {error ? (

@@ -281,29 +281,29 @@ export default function DirectorDashboard() {
 
       {/* Segmented View Switcher */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200/80 bg-slate-100/90 p-1 backdrop-blur-sm">
           <button
             type="button"
             onClick={() => setActiveView('oversight')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-3.5 ${
               activeView === 'oversight'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Crown className="h-3.5 w-3.5" /><Tx>
+            <Crown className="h-3.5 w-3.5 shrink-0" /><Tx>
             Executive Oversight
           </Tx></button>
           <button
             type="button"
             onClick={() => setActiveView('reports')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-3.5 ${
               activeView === 'reports'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <BarChart3 className="h-3.5 w-3.5" />
+            <BarChart3 className="h-3.5 w-3.5 shrink-0" />
             Reports &amp; Analytics
           </button>
         </div>
@@ -365,7 +365,7 @@ export default function DirectorDashboard() {
         </div>
       ) : (
         <>
-          <section className="mt-6 rounded-xl border border-rose-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <section className="mt-6 rounded-xl border border-rose-200/80 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="border-b border-rose-100 bg-rose-50/50 px-5 py-4">
               <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
                 <AlertTriangle className="h-4 w-4 text-rose-600" />
@@ -577,7 +577,7 @@ export default function DirectorDashboard() {
             )}
           </section>
 
-          <section className="mt-6 rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <section className="mt-6 rounded-xl border border-slate-200/80 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="border-b border-slate-200 px-5 py-4">
               <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
                 <BarChart3 className="h-4 w-4 text-[#1D4ED8]" /><Tx>
@@ -601,7 +601,7 @@ export default function DirectorDashboard() {
                     <th className="px-5 py-3"><Tx>Resolution Rate</Tx></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 bg-white">
+                <tbody className="divide-y divide-slate-200 bg-white/60">
                   {departmentSummary.map((row) => {
                     const rate =
                       row.total > 0
@@ -645,7 +645,7 @@ export default function DirectorDashboard() {
             </div>
           </section>
 
-          <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <section className="mt-6 rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ClipboardList className="h-4 w-4 text-slate-700" />

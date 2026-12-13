@@ -64,7 +64,7 @@ export default function HelpPage() {
     >
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F172A] text-white">
               <CheckCircle2 className="h-4 w-4 text-blue-600" />
             </div>
@@ -78,7 +78,7 @@ export default function HelpPage() {
             </Tx></p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700">
               <Lock className="h-4 w-4" />
             </div>
@@ -90,7 +90,7 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="rounded-xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-700">
               <RotateCcw className="h-4 w-4" />
             </div>
@@ -104,7 +104,7 @@ export default function HelpPage() {
         </div>
 
         {/* SLA Priority Targets */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <section className="rounded-xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-[#1D4ED8]" />
             <h2 className="font-heading text-base font-bold text-slate-900"><Tx>
@@ -129,7 +129,7 @@ export default function HelpPage() {
         </section>
 
         {/* All 12 Statuses Guide */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <section className="rounded-xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <HelpCircle className="h-4 w-4 text-[#1D4ED8]" />
             <h2 className="font-heading text-base font-bold text-slate-900">
@@ -152,7 +152,7 @@ export default function HelpPage() {
         </section>
 
         {/* Role Matrix */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <section className="rounded-xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-[#1D4ED8]" />
             <h2 className="font-heading text-base font-bold text-slate-900"><Tx>
@@ -163,7 +163,7 @@ export default function HelpPage() {
             {ROLE_SUMMARIES.map((item) => (
               <div
                 key={item.role}
-                className="rounded-lg border border-slate-200 bg-white p-4"
+                className="rounded-lg border border-slate-200/80 bg-white/90 p-4"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold text-slate-900">
@@ -182,7 +182,7 @@ export default function HelpPage() {
         </section>
 
         {/* Supported Categories */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <section className="rounded-xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             <h2 className="font-heading text-base font-bold text-slate-900">
