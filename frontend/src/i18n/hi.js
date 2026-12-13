@@ -604,7 +604,24 @@ const hi = {
   "Case step: Assigned": "अधिकारी को सौंपा गया",
   "Encrypted Identity": "एन्क्रिप्टेड पहचान",
   "Direct Authority Routing": "सीधा अधिकारी आवंटन",
-  "Live Status Timeline": "लाइव स्थिति टाइमलाइन"
+  "Live Status Timeline": "लाइव स्थिति टाइमलाइन",
+  "CAMPUS CARE PORTAL": "कैंपस केयर पोर्टल",
+  "Your Voice Deserves Transparent Action.": "आपकी बात पर पारदर्शी कार्रवाई होनी चाहिए।",
+  "One secure platform to report concerns, track updates, and connect with authorities.": "समस्याएँ दर्ज करने, अपडेट देखने और सही अधिकारियों से जुड़ने का एक सुरक्षित मंच।",
+  "Lab Equipment Issue": "लैब उपकरण समस्या",
+  "Physics Lab 3 · workbench power supply failure": "फिजिक्स लैब 3 · कार्य-बेंच बिजली आपूर्ति बाधित",
+  "Reviewed": "समीक्षित",
+  "Last update: 10 Dec 2026 · 11:40 AM": "ताज़ा अपडेट: 10 दिसं 2026 · 11:40 AM",
+  "Direct HOD & Warden Routing": "सीधा HOD और वार्डन आवंटन",
+  "Concerns routed instantly to departmental heads and hostel wardens.": "समस्याएँ तुरंत विभागाध्यक्ष और हॉस्टल वार्डन तक पहुँचती हैं।",
+  "Encrypted Student Identity": "गोपनीय छात्र पहचान",
+  "Submit issues securely with privacy-first confidentiality.": "गोपनीयता के साथ सुरक्षित रूप से शिकायत दर्ज करें।",
+  "Official University Grievance Platform": "आधिकारिक विश्वविद्यालय शिकायत पोर्टल",
+  "Sign in to your account": "अपने खाते में साइन इन करें",
+  "Enter your credentials to access your Campus Care portal": "कैंपस केयर पोर्टल खोलने के लिए अपने ईमेल और पासवर्ड दर्ज करें",
+  "OR CONTINUE WITH EMAIL": "या ईमेल से आगे बढ़ें",
+  "New to Campus Care?": "कैंपस केयर पर नए हैं?",
+  "Create an account": "नया खाता बनाएँ"
 };
 
 export default hi;

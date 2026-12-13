@@ -628,7 +628,24 @@ const en = {
   "Case step: Assigned": "Assigned",
   "Encrypted Identity": "Encrypted Identity",
   "Direct Authority Routing": "Direct Authority Routing",
-  "Live Status Timeline": "Live Status Timeline"
+  "Live Status Timeline": "Live Status Timeline",
+  "CAMPUS CARE PORTAL": "CAMPUS CARE PORTAL",
+  "Your Voice Deserves Transparent Action.": "Your Voice Deserves Transparent Action.",
+  "One secure platform to report concerns, track updates, and connect with authorities.": "One secure platform to report concerns, track updates, and connect with authorities.",
+  "Lab Equipment Issue": "Lab Equipment Issue",
+  "Physics Lab 3 · workbench power supply failure": "Physics Lab 3 · workbench power supply failure",
+  "Reviewed": "Reviewed",
+  "Last update: 10 Dec 2026 · 11:40 AM": "Last update: 10 Dec 2026 · 11:40 AM",
+  "Direct HOD & Warden Routing": "Direct HOD & Warden Routing",
+  "Concerns routed instantly to departmental heads and hostel wardens.": "Concerns routed instantly to departmental heads and hostel wardens.",
+  "Encrypted Student Identity": "Encrypted Student Identity",
+  "Submit issues securely with privacy-first confidentiality.": "Submit issues securely with privacy-first confidentiality.",
+  "Official University Grievance Platform": "Official University Grievance Platform",
+  "Sign in to your account": "Sign in to your account",
+  "Enter your credentials to access your Campus Care portal": "Enter your credentials to access your Campus Care portal",
+  "OR CONTINUE WITH EMAIL": "OR CONTINUE WITH EMAIL",
+  "New to Campus Care?": "New to Campus Care?",
+  "Create an account": "Create an account"
 };
 
 export default en;

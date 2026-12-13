@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-grotesk: "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-serif: "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
   --font-mono: "JetBrains Mono", "Noto Sans Devanagari", monospace;
 }
@@ -365,6 +366,25 @@ html[lang="hi"] .font-serif {
 
 .dashboard-shell details > summary::marker {
   color: #2563eb;
+}
+
+.login-split-shell {
+  --font-sans: var(--font-grotesk);
+  --font-display: var(--font-grotesk);
+  font-family: var(--font-grotesk);
+}
+
+.login-split-shell :is(h1, h2, h3, h4, .font-heading, .font-sans) {
+  font-family: var(--font-grotesk);
+}
+
+html[lang="hi"] .login-split-shell,
+html[lang="hi"] .login-split-shell :is(h1, h2, h3, h4, .font-heading, .font-sans) {
+  font-family: "Noto Sans Devanagari", "Space Grotesk", system-ui, sans-serif;
+}
+
+.login-split-shell .font-mono {
+  font-family: var(--font-mono);
 }
 
 .auth-shell {
