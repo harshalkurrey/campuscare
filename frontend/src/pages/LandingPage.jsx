@@ -2,26 +2,25 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  BadgeCheck,
-  BriefcaseBusiness,
   Building2,
-  ClipboardCheck,
   Check,
-  CheckCircle2,
   Clock3,
   FileCheck2,
-  FileText,
   GraduationCap,
   History,
   Landmark,
-  LockKeyhole,
+  Languages,
   Menu,
   MessageSquare,
   Minus,
   Paperclip,
   Plus,
   Send,
+  Server,
+  ShieldCheck,
+  UserCheck,
   Users,
+  Wrench,
   X,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
@@ -29,421 +28,1209 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { getDashboardPath } from '../constants/campus';
 
-const navigation = [
-  { href: '#how-it-works', label: 'How it works' },
-  { href: '#features', label: 'Features' },
-  { href: '#roles', label: 'Roles' },
-  { href: '#privacy', label: 'Privacy' },
+const PRIMARY_NAV = [
+  { href: '#portals', label: 'Portals' },
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#workflows', label: 'Workflows' },
+  { href: '#access-matrix', label: 'Access Matrix' },
   { href: '#faq', label: 'FAQ' },
 ];
 
-const heroCases = [
+const QUICK_JUMP_PILLS = [
+  { href: '#portals', label: 'Portals' },
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#workflows', label: 'Workflows' },
+  { href: '#capabilities', label: 'Capabilities' },
+  { href: '#access-matrix', label: 'Access Matrix' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+const HERO_ARCHITECTURAL_METRICS = [
+  { key: '5 Portals', sub: 'Student to Director' },
+  { key: '3-Step Flow', sub: 'Submit · Route · Verify' },
+  { key: 'EN · हिं', sub: 'Full Bilingual UI', literal: true },
+];
+
+const WORKBENCH_SCENARIOS = [
   {
+    key: 'lab',
+    tabLabel: 'Lab Equipment',
     id: 'CC-2026-108',
-    title: 'Lab equipment not working',
-    category: 'Academic & Lab Infrastructure',
     status: 'In Progress',
     tone: 'blue',
-    authority: 'HOD - Computer Science',
-    updatedAt: '10 Dec 2026 at 11:40 AM',
-    remark: 'The lab has been inspected. Replacement parts are being arranged.',
+    authority: 'HOD – Computer Science',
+    title: 'Lab equipment power fault',
+    category: 'Academic & Lab Infrastructure',
     currentStep: 2,
+    updatedAt: '10 Dec 2026 · 11:40 AM',
+    remark: 'The lab has been inspected. Replacement parts are being arranged.',
+  },
+  {
+    key: 'hostel',
+    tabLabel: 'Hostel Wi-Fi',
+    id: 'CC-2026-114',
+    status: 'Assigned to Warden',
+    tone: 'amber',
+    authority: 'Chief Hostel Warden',
+    title: 'Block B wireless router outage',
+    category: 'Hostel & Mess Maintenance',
+    currentStep: 2,
+    updatedAt: '11 Dec 2026 · 04:15 PM',
+    remark: 'Network engineering scheduled floor access point replacement today.',
+  },
+  {
+    key: 'exam',
+    tabLabel: 'Exam Records',
+    id: 'CC-2026-121',
+    status: 'Under Review',
+    tone: 'indigo',
+    authority: 'Exam Controller',
+    title: 'Semester grade card discrepancy',
+    category: 'Examination & Academic Records',
+    currentStep: 1,
+    updatedAt: '12 Dec 2026 · 09:30 AM',
+    remark: 'Examination cell verified internal marks sheet for correction.',
   },
 ];
 
-const heroHighlights = [
-  { icon: LockKeyhole, label: 'Encrypted Identity' },
-  { icon: Building2, label: 'Direct Authority Routing' },
-  { icon: History, label: 'Live Status Timeline' },
-];
+const TIMELINE_STEPS = ['Submitted', 'Reviewed', 'Assigned', 'Resolved'];
 
-const complaintTimeline = ['Case submitted', 'Case reviewed', 'Case assigned', 'Case resolved'];
-
-const trustPillars = [
-  { icon: LockKeyhole, title: 'Privacy First', description: 'Student identity and complaint information remain protected.' },
-  { icon: History, title: 'Transparency', description: 'Students can track complaint progress and updates.' },
-  { icon: Users, title: 'Accountability', description: 'Complaints are handled by the appropriate authorized college authorities.' },
-  { icon: FileCheck2, title: 'Structured Resolution', description: 'A clear process guides complaints towards resolution.' },
-];
-
-const trustDividerClasses = [
-  'sm:border-r sm:border-b sm:border-slate-200 lg:border-b-0 lg:border-r-0 lg:pr-6',
-  'sm:border-b sm:border-slate-200 lg:border-b-0 lg:border-r-0 lg:pr-6',
-  'sm:border-r sm:border-slate-200 lg:border-r-0 lg:pr-6',
-  '',
-];
-
-const processSteps = [
+const PORTAL_CARDS = [
   {
-    number: '01',
-    title: 'Submit a Complaint',
-    description: 'Share your concern securely through the Campus Care portal.',
+    id: 'student-staff',
+    icon: GraduationCap,
+    tag: 'STUDENT & STAFF',
+    title: 'Student & Staff Desk',
+    description:
+      'Raise categorized grievances with attachments and live status alerts.',
+    chips: ['15 Categories', 'Evidence PDF/IMG', '14-Day Appeal'],
+  },
+  {
+    id: 'hod-dept',
+    icon: UserCheck,
+    tag: 'HOD & WARDEN',
+    title: 'HOD & Department Routing',
+    description:
+      'Automatic departmental triage, remark logging, and escalation control.',
+    chips: ['Department Queue', 'Staff Assign', 'SLA Timers'],
+  },
+  {
+    id: 'admin-director',
+    icon: Landmark,
+    tag: 'ADMIN & DIRECTOR',
+    title: 'Admin & Director Oversight',
+    description:
+      'Campus-wide SLA monitoring, resolution audit logs, and institutional visibility.',
+    chips: ['Campus Analytics', 'CSV Exports', 'Final Closure'],
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    badge: 'STEP 01',
     icon: Send,
+    title: 'Submit Your Concern',
+    description:
+      'Sign in, pick a campus category, attach supporting files, and optionally mask your identity as sensitive.',
   },
   {
-    number: '02',
-    title: 'Review & Assignment',
-    description: 'Your concern is reviewed and assigned to the appropriate authority.',
-    icon: ClipboardCheck,
+    badge: 'STEP 02',
+    icon: Users,
+    title: 'Direct Authority Routing',
+    description:
+      'Each ticket is assigned to the responsible department head, hostel warden, or central committee with clear SLA windows.',
   },
   {
-    number: '03',
-    title: 'Resolution & Tracking',
-    description: 'Track progress, receive updates and view the outcome.',
-    icon: CheckCircle2,
+    badge: 'STEP 03',
+    icon: FileCheck2,
+    title: 'Track & Verify Closure',
+    description:
+      'Follow every chronological remark on the live timeline, verify the resolution note, or file a formal appeal within 14 days.',
   },
 ];
 
-const featureCards = [
+const WORKFLOW_SHOWCASE = [
+  {
+    code: 'CC-LAB · Dept HOD',
+    icon: Wrench,
+    title: 'Academic & Lab Infrastructure',
+    description:
+      'Track workstation faults, projector downtime, and laboratory equipment maintenance from inspection to repair.',
+    sampleId: 'CC-2026-108',
+    sampleState: 'In Progress',
+  },
+  {
+    code: 'CC-HST · Warden Desk',
+    icon: Building2,
+    title: 'Hostel & Mess Maintenance',
+    description:
+      'Report water supply, room electrical repairs, hygiene, and dining quality concerns directly to hostel wardens.',
+    sampleId: 'CC-2026-114',
+    sampleState: 'Assigned to Warden',
+  },
+  {
+    code: 'CC-EXM · Registrar Cell',
+    icon: FileCheck2,
+    title: 'Examination & Academic Records',
+    description:
+      'Resolve marksheet discrepancies, revaluation updates, and attendance record corrections under registrar oversight.',
+    sampleId: 'CC-2026-121',
+    sampleState: 'Under Review',
+  },
+  {
+    code: 'CC-UTL · IT & Estate',
+    icon: Server,
+    title: 'Campus Network & Safety Utilities',
+    description:
+      'Coordinate Wi-Fi access outages, classroom power backup, CCTV safety coverage, and urgent facility escalations.',
+    sampleId: 'CC-2026-129',
+    sampleState: 'SLA On Track',
+  },
+];
+
+const CAPABILITY_STRIP = [
+  {
+    icon: Users,
+    title: 'Role-Based Portals',
+    description:
+      'Dedicated workspaces scoped cleanly for Student, Staff, HOD, Admin, and Director responsibilities.',
+  },
   {
     icon: History,
-    title: 'End-to-End Complaint Tracking',
-    description: 'See the current status, responsible team, and case history in one place.',
-    kind: 'tracking',
+    title: 'Real-Time Timeline',
+    description:
+      'Every assignment, priority shift, official remark, and closure timestamp stays on one immutable audit log.',
   },
   {
-    icon: Clock3,
-    title: 'SLA & Escalation Control',
-    description: 'Keep response windows and escalation paths visible to responsible roles.',
-    kind: 'sla',
+    icon: ShieldCheck,
+    title: 'Privacy-First Identity',
+    description:
+      'Sensitive grievances mask student names and emails at staff and department levels while preserving admin oversight.',
   },
   {
-    icon: Paperclip,
-    title: 'Evidence & Formal Appeals',
-    description: 'Attach evidence to a complaint and request a review of its resolution.',
-    kind: 'evidence',
-  },
-  {
-    icon: MessageSquare,
-    title: 'Secure Staff–Student Communication',
-    description: 'Keep official remarks connected to the case and visible to the right people.',
-    kind: 'communication',
+    icon: Languages,
+    title: 'Bilingual EN / हिं Support',
+    description:
+      'Switch cleanly between English and everyday Hindi across landing workflows, forms, status labels, and dashboards.',
   },
 ];
 
-const roleCards = [
-  { icon: GraduationCap, title: 'Student', description: 'Submit, track, and appeal a grievance.' },
-  { icon: BriefcaseBusiness, title: 'Staff', description: 'Review assigned cases and record action.' },
-  { icon: Users, title: 'HOD', description: 'Monitor department cases and escalate when needed.' },
-  { icon: Building2, title: 'Admin', description: 'Manage campus queues, access, and reports.' },
-  { icon: Landmark, title: 'Higher Authority', description: 'Review escalations and support accountability.' },
-];
-
-const privacyBadges = [
-  { icon: BadgeCheck, title: 'OTP Verified', description: 'Verified campus email' },
-  { icon: Users, title: 'RBAC Access', description: 'Role-based permissions' },
-  { icon: History, title: 'Audit Logged', description: 'Recorded case history' },
-  { icon: LockKeyhole, title: 'Confidential', description: 'Protected sensitive details' },
-];
-
-const privacyPillars = [
-  { title: 'Student Identity Protection', description: 'Sensitive cases hide student details from Staff and HOD views.' },
-  { title: 'Controlled Role Access', description: 'Each role sees the cases and actions needed for its work.' },
-  { title: 'Confidential Resolution Records', description: 'Remarks, evidence, and outcomes stay linked to the case record.' },
-];
-
-const faqs = [
+const ACCESS_MATRIX_ROWS = [
   {
-    question: 'Who can submit a campus grievance?',
-    answer: 'Students can register with a campus email, verify it with an OTP, and submit a grievance from their portal.',
+    capability: 'Case conversation & evidence attachments',
+    studentStaff: true,
+    hodWarden: true,
+    adminDirector: true,
   },
   {
-    question: 'How do I follow a submitted complaint?',
-    answer: 'Sign in to the student portal to see its status, department, official updates, and recorded timeline.',
+    capability: 'Assign staff & manage department queues',
+    studentStaff: false,
+    hodWarden: true,
+    adminDirector: true,
   },
   {
-    question: 'Can I appeal a resolution?',
-    answer: 'Yes. Open the resolved complaint in your portal and use the appeal flow to request a review.',
+    capability: 'SLA escalation & appeal resolution control',
+    studentStaff: false,
+    hodWarden: true,
+    adminDirector: true,
   },
   {
-    question: 'Who can see sensitive complaint details?',
-    answer: 'Sensitive complaints hide student identity from Staff and HOD views. Admin and Director roles retain access for oversight.',
+    capability: 'Campus-wide CSV exports & analytics',
+    studentStaff: false,
+    hodWarden: true,
+    adminDirector: true,
+  },
+  {
+    capability: 'View full identity on sensitive cases',
+    studentStaff: false,
+    hodWarden: false,
+    adminDirector: true,
+  },
+  {
+    capability: 'Cross-department governance & closure',
+    studentStaff: false,
+    hodWarden: false,
+    adminDirector: true,
   },
 ];
 
-function StatusBadge({ status, tone }) {
-  const { t } = useLanguage();
-  const toneClasses = {
-    slate: 'border-slate-200/90 bg-slate-100 text-slate-700',
-    blue: 'border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]',
-    amber: 'border-amber-200 bg-amber-50 text-amber-800',
-    green: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  };
-  return <span className={'font-mono tabular-nums inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ' + toneClasses[tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />{t(status)}</span>;
+const FAQ_ITEMS = [
+  {
+    question: 'Who can submit a complaint and how is identity protected?',
+    answer:
+      'Verified students can submit grievances after signing in via Google or OTP-verified registration. Marking a complaint as sensitive masks student identity details from Staff and HOD views while keeping Admin and Director oversight intact.',
+  },
+  {
+    question: 'How fast are grievances routed to the right authority?',
+    answer:
+      'Every complaint carries a selected category, department, and priority-based SLA deadline (24 hours for Urgent, 48 hours for High, 5 days for Normal, and 7 days for Low), making overdue queues immediately visible to department heads.',
+  },
+  {
+    question: 'Can escalated or resolved issues be appealed?',
+    answer:
+      'Yes. Unresolved SLA breaches can be escalated to Admin and Director views, and students can open any resolved case within the 14-day window to file a formal appeal with their reason.',
+  },
+  {
+    question: 'Does Campus Care support bilingual EN / हिं switching everywhere?',
+    answer:
+      'Yes. The EN | हिं switcher translates public guides, login/registration screens, status badges, and role dashboards without losing active filters or page context.',
+  },
+];
+
+function smoothScrollTo(href) {
+  const id = href.replace(/^#/, '');
+  const target = document.getElementById(id);
+  if (!target) return;
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+  target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 
-function PreviewWindow({ portalPath }) {
+function WorkbenchStatusPill({ label, tone }) {
   const { t } = useLanguage();
-  const selectedCase = heroCases[0];
+  const styles = {
+    blue: 'border-[#2563EB]/30 bg-[#2563EB] text-white shadow-[0_0_18px_rgba(37,99,235,0.28)]',
+    amber:
+      'border-amber-300 bg-amber-50 text-amber-800 shadow-[0_0_16px_rgba(245,158,11,0.18)]',
+    indigo:
+      'border-indigo-200 bg-indigo-50 text-indigo-700 shadow-[0_0_16px_rgba(79,70,229,0.16)]',
+  };
 
   return (
-    <div className="relative isolate mx-auto w-full max-w-2xl">
-      <div aria-hidden="true" className="animate-hero-glow pointer-events-none absolute left-1/2 top-1/2 -z-10 h-5/6 w-5/6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(37,99,235,0.14)_0%,rgba(59,130,246,0.06)_48%,transparent_75%)] blur-2xl" />
-      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/90 shadow-[0_20px_50px_-24px_rgba(10,25,47,0.14)] backdrop-blur-md">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 px-6 py-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]"><Building2 aria-hidden="true" className="h-4 w-4" /></span>
-            <div className="min-w-0">
-              <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#64748B]">{t('Campus Care Portal')}</p>
-              <h3 className="font-sans mt-0.5 truncate text-base font-semibold text-[#0A192F] sm:text-lg">{t('Grievance workspace')}</h3>
-            </div>
+    <span
+      className={`font-mono tabular-nums inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${
+        styles[tone] || styles.blue
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 rounded-full bg-current"
+      />
+      {t(label)}
+    </span>
+  );
+}
+
+function PortalHeaderIllustration({ id }) {
+  const { t } = useLanguage();
+
+  if (id === 'student-staff') {
+    return (
+      <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
+        <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] font-semibold text-slate-600">
+              CC-2026-108
+            </span>
+            <span className="font-mono rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#2563EB]">
+              {t('Verified Student')}
+            </span>
           </div>
-          <span className="font-mono inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-[#F8FAFC]/90 px-3 py-1 text-xs font-medium text-[#475569]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />{t('Sample complaint')}</span>
+          <div className="mt-2.5 flex items-center gap-2 text-xs font-medium text-slate-600">
+            <Paperclip aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
+            <span>{t('Evidence PDF attached')}</span>
+          </div>
         </div>
+      </div>
+    );
+  }
 
-        <div className="p-6 sm:p-7">
-          <article role="region" aria-live="polite" aria-label={t('Complaint details')}>
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Complaint ID')}</p>
-                <p className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#334155]">{selectedCase.id}</p>
-                <h4 className="font-sans mt-1.5 break-words text-base font-bold leading-snug text-[#0A192F] sm:text-lg">{t(selectedCase.title)}</h4>
-              </div>
-              <StatusBadge status={selectedCase.status} tone={selectedCase.tone} />
-            </div>
+  if (id === 'hod-dept') {
+    return (
+      <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
+        <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <span className="font-mono font-semibold text-[#0A192F]">
+              {t('Dept HOD')}
+            </span>
+            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
+            <span className="font-mono rounded bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
+              {t('Staff Queue')}
+            </span>
+          </div>
+          <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+            <div className="h-full w-3/4 rounded-full bg-[#2563EB]" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-            <dl className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-              <div className="min-w-0 rounded-xl border border-slate-200/90 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Complaint Category')}</dt>
-                <dd className="mt-1 break-words text-sm font-semibold leading-5 text-[#0A192F]">{t(selectedCase.category)}</dd>
-              </div>
-              <div className="min-w-0 rounded-xl border border-slate-200/90 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Current Complaint Status')}</dt>
-                <dd className="mt-1"><StatusBadge status={selectedCase.status} tone={selectedCase.tone} /></dd>
-              </div>
-              <div className="min-w-0 rounded-xl border border-slate-200/90 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">{t('Assigned Authority')}</dt>
-                <dd className="mt-1 break-words text-sm font-semibold leading-5 text-[#0A192F]">{t(selectedCase.authority)}</dd>
-              </div>
-            </dl>
-
-            <section aria-label={t('Complaint Progress Timeline')} className="mt-4 rounded-xl border border-slate-200/90 bg-[#F8FAFC]/90 p-3.5 sm:p-4">
-              <h5 className="flex items-center gap-2 text-xs font-medium text-[#0A192F]"><History aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />{t('Complaint Progress Timeline')}</h5>
-              <div className="relative mt-3.5">
-                <span aria-hidden="true" className="absolute inset-x-[12.5%] top-[11px] h-px bg-slate-200"><span className="block h-px w-2/3 bg-[#2563EB]" /></span>
-                <ol className="relative grid grid-cols-4 gap-1.5 sm:gap-2">
-                  {complaintTimeline.map((step, index) => {
-                    const isComplete = index <= selectedCase.currentStep;
-                    return (
-                      <li key={step} aria-current={index === selectedCase.currentStep ? 'step' : undefined} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-                        <span className={'relative z-10 flex h-6 w-6 items-center justify-center rounded-full border ' + (isComplete ? 'border-[#2563EB] bg-[#2563EB] text-white' : 'border-slate-200/90 bg-white text-slate-400')}>{isComplete ? <Check aria-hidden="true" className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}</span>
-                        <span className={'break-words text-xs leading-4 font-medium ' + (isComplete ? 'text-[#0A192F]' : 'text-[#64748B]')}>{t(step)}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            </section>
-
-            <section aria-label={t('Recent status update')} className="mt-4 rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/75 px-3.5 py-3 sm:px-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h5 className="flex items-center gap-2 text-xs font-medium text-[#0A192F]"><MessageSquare aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />{t('Recent status update')}</h5>
-                <time className="font-mono tabular-nums text-xs font-medium text-[#64748B]">{t(selectedCase.updatedAt)}</time>
-              </div>
-              <p className="mt-1.5 break-words text-sm leading-relaxed text-[#334155]">{t(selectedCase.remark)}</p>
-              <p className="mt-1.5 text-xs font-medium text-[#64748B]"><span className="font-mono text-[11px] uppercase tracking-wider">{t('Assigned Authority')}:</span> {t(selectedCase.authority)}</p>
-            </section>
-
-            <div className="mt-4 flex justify-end border-t border-slate-200/90 pt-3">
-              <Link to={portalPath} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('View in portal')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-            </div>
-          </article>
+  return (
+    <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
+      <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[11px] font-semibold text-[#0A192F]">
+            {t('SLA Compliance')}
+          </span>
+          <span className="font-mono rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+            {t('Audit Active')}
+          </span>
+        </div>
+        <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+          <span className="h-2 rounded-full bg-[#2563EB]" />
+          <span className="h-2 rounded-full bg-[#3B82F6]/60" />
+          <span className="h-2 rounded-full bg-slate-200" />
         </div>
       </div>
     </div>
   );
 }
 
-function FeatureDiagram({ kind }) {
-  const { t } = useLanguage();
-  if (kind === 'tracking') {
-    return <div className="space-y-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono tabular-nums text-[10px] font-semibold text-[#0A192F]">CC-1042</span><span className="font-mono rounded border border-blue-200 bg-[#EFF6FF] px-1.5 py-0.5 text-[9px] font-medium text-[#1D4ED8]">{t('In Progress')}</span></div><div className="h-px bg-[#E2E8F0]" /><div className="flex items-center gap-2 text-[10px] text-[#64748B]"><History aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />{t('Assigned to Facilities')}</div></div>;
-  }
-  if (kind === 'sla') {
-    return <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"><div className="flex items-center justify-between gap-2 text-[10px]"><span className="font-semibold text-[#0A192F]">{t('Response window')}</span><span className="text-[#64748B]">{t('On track')}</span></div><div className="mt-3 h-1.5 rounded-full bg-[#E2E8F0]"><div className="h-1.5 w-2/3 rounded-full bg-[#2563EB]" /></div><div className="mt-2 flex items-center gap-1.5 text-[9px] text-[#64748B]"><Clock3 aria-hidden="true" className="h-3 w-3" />{t('Escalation path visible')}</div></div>;
-  }
-  if (kind === 'evidence') {
-    return <div className="flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#2563EB]"><FileText aria-hidden="true" className="h-4 w-4" /></span><span className="min-w-0"><span className="block truncate text-[10px] font-semibold text-[#0A192F]">{t('Supporting document')}</span><span className="mt-0.5 block text-[9px] text-[#64748B]">{t('Evidence attached to case')}</span></span><BadgeCheck aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-[#2563EB]" /></div>;
-  }
-  return <div className="space-y-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"><div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EFF6FF] text-[#2563EB]"><Users aria-hidden="true" className="h-3.5 w-3.5" /></span><span className="text-[10px] font-semibold text-[#0A192F]">{t('Official staff reply')}</span></div><p className="text-[9px] leading-4 text-[#64748B]">{t('Reply recorded on the complaint timeline.')}</p></div>;
-}
-
 export default function LandingPage() {
   const { user, isAuthenticated } = useAuth();
   const { t, lang, setLang } = useLanguage();
-  const [openFaq, setOpenFaq] = useState(null);
+  const [activeScenarioIdx, setActiveScenarioIdx] = useState(0);
+  const [openFaq, setOpenFaq] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const dashboardPath = getDashboardPath(user?.role);
   const portalPath = isAuthenticated ? dashboardPath : '/login';
-  const getStartedPath = isAuthenticated ? dashboardPath : '/register';
+  const primaryCtaPath = isAuthenticated ? dashboardPath : '/register';
+  const activeCase = WORKBENCH_SCENARIOS[activeScenarioIdx];
 
-  const closeMobileMenu = () => setMobileMenuOpen(false);
+  const handleAnchorClick = (event, href) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    smoothScrollTo(href);
+  };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-transparent text-[#0A192F]">
-      <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 text-[#0A192F] backdrop-blur-md">
-        <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link to="/" aria-label={t('Campus Care home')} className="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
-            <BrandLogo className="h-9 w-auto" />
-          </Link>
+    <div className="landing-workbench-shell min-h-screen overflow-x-clip bg-transparent text-[#0A192F]">
+      {/* Dual-Tier Sticky Glass Navigation */}
+      <header className="sticky top-0 z-40">
+        <div className="border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+          <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <Link
+              to="/"
+              aria-label={t('Campus Care home')}
+              className="inline-flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
+            >
+              <BrandLogo className="h-8 w-auto sm:h-9" />
+              <span className="font-sans text-lg font-bold tracking-tight text-[#0A192F]">
+                Campus Care
+              </span>
+            </Link>
 
-          <nav aria-label={t('Main navigation')} className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-6 lg:flex xl:gap-8">
-            {navigation.map(({ href, label }) => <a key={href} href={href} className="whitespace-nowrap text-sm font-medium text-[#475569] transition-colors hover:text-[#0A192F] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">{t(label)}</a>)}
-          </nav>
+            <nav
+              aria-label={t('Main navigation')}
+              className="hidden items-center gap-6 lg:flex"
+            >
+              {PRIMARY_NAV.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={(e) => handleAnchorClick(e, href)}
+                  className="font-sans whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-[#0A192F] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
+                >
+                  {t(label)}
+                </a>
+              ))}
+            </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
-            <div role="group" aria-label={t('Language')} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200/90 bg-white/90 px-2 py-1 text-xs font-medium backdrop-blur-md">
-              <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={`rounded-full px-2 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${lang === 'en' ? 'bg-[#EFF6FF] font-semibold text-[#2563EB]' : 'text-[#64748B] hover:text-[#0A192F]'}`}>EN</button>
-              <span aria-hidden="true" className="text-slate-300">|</span>
-              <button type="button" aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} className={`rounded-full px-2 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${lang === 'hi' ? 'bg-[#EFF6FF] font-semibold text-[#2563EB]' : 'text-[#64748B] hover:text-[#0A192F]'}`}>&#2361;&#2367;&#2306;</button>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+              <div
+                role="group"
+                aria-label={t('Language')}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200/90 bg-white/95 px-2 py-1 text-xs font-semibold backdrop-blur-sm"
+              >
+                <button
+                  type="button"
+                  aria-pressed={lang === 'en'}
+                  onClick={() => setLang('en')}
+                  className={`rounded-full px-2 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                    lang === 'en'
+                      ? 'bg-[#EFF6FF] text-[#2563EB]'
+                      : 'text-[#64748B] hover:text-[#0A192F]'
+                  }`}
+                >
+                  EN
+                </button>
+                <span aria-hidden="true" className="text-slate-300">
+                  |
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={lang === 'hi'}
+                  onClick={() => setLang('hi')}
+                  className={`rounded-full px-2 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                    lang === 'hi'
+                      ? 'bg-[#EFF6FF] text-[#2563EB]'
+                      : 'text-[#64748B] hover:text-[#0A192F]'
+                  }`}
+                >
+                  &#2361;&#2367;&#2306;
+                </button>
+              </div>
+
+              {!isAuthenticated ? (
+                <Link
+                  to="/login"
+                  className="font-sans hidden rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:inline-flex"
+                >
+                  {t('Sign In')}
+                </Link>
+              ) : null}
+
+              <Link
+                to={primaryCtaPath}
+                className="font-sans inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A192F] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-4 sm:text-sm"
+              >
+                <span>{t('Open Portal')}</span>
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')}
+                aria-expanded={mobileMenuOpen}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden"
+              >
+                {mobileMenuOpen ? (
+                  <X aria-hidden="true" className="h-4 w-4" />
+                ) : (
+                  <Menu aria-hidden="true" className="h-4 w-4" />
+                )}
+              </button>
             </div>
-            {!isAuthenticated && <Link to="/login" className="hidden rounded-full px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:inline-flex">{t('Sign In')}</Link>}
-            <Link to={getStartedPath} className="inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0A192F] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-5 sm:text-sm sm:font-semibold">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link>
-            <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')} aria-expanded={mobileMenuOpen} className="ml-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/90 bg-white/90 text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden">
-              {mobileMenuOpen ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
-            </button>
           </div>
         </div>
-        {mobileMenuOpen && <nav aria-label={t('Main navigation')} className="absolute inset-x-0 top-full border-b border-slate-200/90 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md lg:hidden"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 sm:grid-cols-2">{navigation.map(({ href, label }) => <a key={href} href={href} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0A192F]">{t(label)}</a>)}<div className="mt-2 flex items-center gap-2 border-t border-slate-200/90 pt-3 sm:col-span-2">{!isAuthenticated && <Link to="/login" onClick={closeMobileMenu} className="rounded-full px-4 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0A192F]">{t('Sign In')}</Link>}<Link to={getStartedPath} onClick={closeMobileMenu} className="inline-flex items-center gap-1 rounded-full bg-[#0A192F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E293B]">{t(isAuthenticated ? 'Open Portal' : 'Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link></div></div></nav>}
+
+        {/* Secondary Quick-Jump Sub-Bar */}
+        <div className="hidden border-b border-slate-200/70 bg-slate-50/80 backdrop-blur-sm md:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              {t('Quick Jump')}
+            </span>
+            <nav
+              aria-label={t('Quick section jump')}
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              {QUICK_JUMP_PILLS.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={(e) => handleAnchorClick(e, href)}
+                  className="font-sans rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                >
+                  {t(label)}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        {/* Mobile Drawer Menu */}
+        {mobileMenuOpen ? (
+          <nav
+            aria-label={t('Main navigation')}
+            className="border-b border-slate-200/90 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md lg:hidden"
+          >
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 sm:grid-cols-2">
+              {QUICK_JUMP_PILLS.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={(e) => handleAnchorClick(e, href)}
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0A192F]"
+                >
+                  {t(label)}
+                </a>
+              ))}
+              {!isAuthenticated ? (
+                <div className="mt-2 flex items-center gap-2 border-t border-slate-200/80 pt-3 sm:col-span-2">
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700"
+                  >
+                    {t('Sign In')}
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A192F] px-4 py-2 text-sm font-semibold text-white"
+                  >
+                    {t('Raise a Concern')}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                </div>
+              ) : null}
+            </div>
+          </nav>
+        ) : null}
       </header>
 
       <main>
-        <section id="hero" className="relative isolate flex min-h-[calc(100vh-4.5rem)] scroll-mt-20 items-center overflow-hidden bg-transparent py-8 text-[#0A192F] lg:py-12">
-          <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        {/* Hero + Interactive Workbench */}
+        <section
+          id="hero"
+          className="relative isolate scroll-mt-28 overflow-hidden bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14"
+        >
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Column */}
             <div className="min-w-0 lg:col-span-6">
-              <p className="font-mono inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF]/90 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-[#2563EB] backdrop-blur-sm sm:text-[13px]">{t('CAMPUS GRIEVANCE MANAGEMENT PLATFORM')} <span aria-hidden="true">&#8250;</span></p>
-              <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#0A192F] sm:mt-6 sm:text-5xl lg:text-[3.5rem]">
-                <span className="block">{t('Your Voice Matters.')}</span>
-                <span className="mt-1 block">{t('Your Campus Should Listen.')}</span>
+              <p className="font-mono inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#2563EB] backdrop-blur-sm">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                <span>{t('VERIFIED CAMPUS GRIEVANCE SYSTEM')}</span>
+              </p>
+
+              <h1 className="font-sans mt-5 text-4xl leading-[1.08] font-bold tracking-tight text-[#0A192F] sm:text-5xl lg:text-[3.35rem]">
+                {t('Campus grievances,')}{' '}
+                <span className="text-[#2563EB]">
+                  {t('resolved transparently.')}
+                </span>
               </h1>
-              <p className="font-sans mt-5 max-w-xl text-base leading-relaxed text-[#475569] sm:text-lg lg:text-[1.125rem]">{t('A smarter way to raise campus concerns, track every update, and connect with the right college authorities \u2014 all in one secure platform.')}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <Link to={getStartedPath} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A192F] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base">{t('Get Started')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-                <a href="#how-it-works" onClick={(event) => { const target = document.getElementById('how-it-works'); if (target) { event.preventDefault(); target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }} className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base">{t('Explore How It Works')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+
+              <p className="font-sans mt-4 max-w-xl text-base leading-relaxed font-medium text-slate-600 sm:text-lg">
+                {t(
+                  'Submit academic, hostel, or facility concerns, track real-time authority updates, and verify closure — all in one secure workspace.'
+                )}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  to={primaryCtaPath}
+                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A192F] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base"
+                >
+                  <span>{t('Raise a Concern')}</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+
+                <a
+                  href="#workflows"
+                  onClick={(e) => handleAnchorClick(e, '#workflows')}
+                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#0A192F] backdrop-blur-sm transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base"
+                >
+                  <span>{t('Explore Workflows')}</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
               </div>
-              <ul className="mt-7 grid grid-cols-1 gap-3 border-t border-slate-200/80 pt-5 sm:grid-cols-3 sm:gap-4">
-                {heroHighlights.map(({ icon: Icon, label }) => (
-                  <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-[#334155]">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 bg-white/90 text-[#2563EB] backdrop-blur-md">
-                      <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
-                    </span>
-                    <span className="leading-snug">{t(label)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
-            <div className="min-w-0 lg:col-span-6">
-              <PreviewWindow portalPath={portalPath} />
-            </div>
-          </div>
-        </section>
-
-        <section id="trust" aria-label={t('Trust principles')} className="border-y border-slate-200/90 bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="mx-auto max-w-7xl">
-            <p className="font-mono mb-8 text-center text-xs font-semibold uppercase tracking-wider text-[#64748B] lg:mb-10">{t('BUILT ON FOUR CORE PRINCIPLES')}</p>
-            <ul className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
-              {trustPillars.map(({ icon: Icon, title, description }, index) => (
-                <li key={title} className={`flex min-w-0 items-start gap-3 px-2 py-4 sm:px-5 ${trustDividerClasses[index]}`}>
-                  <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" strokeWidth={1.8} />
-                  <div className="min-w-0">
-                    <h2 className="font-heading text-sm font-semibold text-[#0A192F]">{t(title)}</h2>
-                    <p className="mt-1 text-xs leading-5 text-[#475569]">{t(description)}</p>
+              {/* 3-Column Architectural Strip */}
+              <dl className="mt-6 grid grid-cols-3 gap-2.5 border-t border-slate-200/80 pt-5 sm:gap-4">
+                {HERO_ARCHITECTURAL_METRICS.map((item) => (
+                  <div key={item.key} className="min-w-0">
+                    <dt className="font-mono text-xs font-semibold text-[#0A192F] sm:text-sm">
+                      {item.literal ? item.key : t(item.key)}
+                    </dt>
+                    <dd className="font-sans mt-0.5 text-[11px] font-medium text-slate-500 sm:text-xs">
+                      {t(item.sub)}
+                    </dd>
                   </div>
-                </li>
-              ))}
-            </ul>
+                ))}
+              </dl>
+            </div>
+
+            {/* Right Column: Interactive Grievance Workbench Card */}
+            <div className="min-w-0 lg:col-span-6">
+              <div className="relative isolate mx-auto w-full max-w-2xl">
+                <div
+                  aria-hidden="true"
+                  className="animate-hero-glow pointer-events-none absolute top-1/2 left-1/2 -z-10 h-5/6 w-5/6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(37,99,235,0.14)_0%,rgba(59,130,246,0.06)_50%,transparent_75%)] blur-2xl"
+                />
+
+                <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.10)] backdrop-blur-md sm:p-6">
+                  {/* Interactive Scenario Selector Pills */}
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200/80 pb-4">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      {t('Interactive Workbench')}
+                    </span>
+                    <div
+                      role="tablist"
+                      aria-label={t('Select sample scenario')}
+                      className="flex flex-wrap items-center gap-1.5"
+                    >
+                      {WORKBENCH_SCENARIOS.map((scenario, idx) => {
+                        const selected = idx === activeScenarioIdx;
+                        return (
+                          <button
+                            key={scenario.key}
+                            type="button"
+                            role="tab"
+                            aria-selected={selected}
+                            onClick={() => setActiveScenarioIdx(idx)}
+                            className={`font-sans rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                              selected
+                                ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                                : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-[#2563EB]/40 hover:text-[#0A192F]'
+                            }`}
+                          >
+                            {t(scenario.tabLabel)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Active Case Panel */}
+                  <div
+                    role="tabpanel"
+                    aria-live="polite"
+                    className="mt-4 space-y-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2.5">
+                      <div className="min-w-0">
+                        <p className="font-mono tabular-nums text-xs font-semibold text-slate-500">
+                          {t('Complaint ID')}: {activeCase.id}
+                        </p>
+                        <h2 className="font-sans mt-1 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
+                          {t(activeCase.title)}
+                        </h2>
+                      </div>
+                      <WorkbenchStatusPill
+                        label={activeCase.status}
+                        tone={activeCase.tone}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 px-3.5 py-2.5">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                          {t('Category')}
+                        </p>
+                        <p className="font-sans mt-0.5 text-sm font-semibold text-[#0A192F]">
+                          {t(activeCase.category)}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 px-3.5 py-2.5">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                          {t('Assigned Authority')}
+                        </p>
+                        <p className="font-sans mt-0.5 text-sm font-semibold text-[#0A192F]">
+                          {t(activeCase.authority)}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* 4-Node Cobalt Timeline */}
+                    <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 p-3.5">
+                      <p className="font-mono flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                        <History aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
+                        {t('Resolution Progress')}
+                      </p>
+                      <div className="relative mt-3.5">
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-[12.5%] top-3 h-0.5 bg-slate-200"
+                        >
+                          <span
+                            className="block h-0.5 bg-[#2563EB] transition-all duration-200"
+                            style={{
+                              width:
+                                activeCase.currentStep === 1 ? '34%' : '67%',
+                            }}
+                          />
+                        </span>
+                        <ol className="relative grid grid-cols-4 gap-1">
+                          {TIMELINE_STEPS.map((step, index) => {
+                            const done = index < activeCase.currentStep;
+                            const active = index === activeCase.currentStep;
+                            return (
+                              <li
+                                key={step}
+                                className="flex min-w-0 flex-col items-center gap-1.5 text-center"
+                              >
+                                {done ? (
+                                  <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#2563EB] text-white">
+                                    <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                                  </span>
+                                ) : active ? (
+                                  <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#2563EB] bg-white">
+                                    <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
+                                  </span>
+                                ) : (
+                                  <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                                  </span>
+                                )}
+                                <span
+                                  className={`font-sans text-[11px] leading-tight ${
+                                    active
+                                      ? 'font-bold text-[#0A192F]'
+                                      : done
+                                        ? 'font-semibold text-slate-700'
+                                        : 'font-medium text-slate-500'
+                                  }`}
+                                >
+                                  {t(step)}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      </div>
+                    </div>
+
+                    {/* Official Remark Box */}
+                    <div className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/75 px-3.5 py-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0A192F]">
+                          <MessageSquare aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
+                          {t('Official Remark')}
+                        </span>
+                        <time className="font-mono tabular-nums text-[11px] font-medium text-slate-600">
+                          {t(activeCase.updatedAt)}
+                        </time>
+                      </div>
+                      <p className="font-sans mt-1.5 text-sm leading-relaxed text-slate-700">
+                        {t(activeCase.remark)}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-end border-t border-slate-200/80 pt-3">
+                      <Link
+                        to={portalPath}
+                        className="font-sans inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                      >
+                        <span>{t('View in portal')}</span>
+                        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section id="how-it-works" className="scroll-mt-24 bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        {/* Section A — Choose Your Portal (3-Card Visual Grid) */}
+        <section
+          id="portals"
+          className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+        >
           <div className="mx-auto max-w-7xl">
-            <header className="mx-auto mb-8 max-w-3xl text-center lg:mb-10">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('HOW IT WORKS')}</p>
-              <h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Resolve grievances in three clear steps')}</h2>
-              <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[#475569]">{t('A clear process from your first report to the final outcome.')}</p>
+            <header className="mb-8 max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                {t('SECTION 01 · PORTALS')}
+              </p>
+              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+                {t('Choose Your Portal')}
+              </h2>
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {t(
+                  'One accountable workflow tailored for every campus stakeholder role.'
+                )}
+              </p>
             </header>
 
-            <div className="relative">
-              <div aria-hidden="true" className="pointer-events-none absolute left-[16.6667%] right-[16.6667%] top-[22px] hidden h-px bg-[#E2E8F0] md:block" />
-              <ol className="relative grid list-none grid-cols-1 md:grid-cols-3">
-                {processSteps.map(({ number, title, description, icon: Icon }, index) => (
-                  <li key={number} className={`relative flex gap-4 pb-8 last:pb-0 md:flex-col md:items-center md:px-5 md:pb-0 md:text-center ${index < processSteps.length - 1 ? 'after:absolute after:left-[21px] after:top-11 after:bottom-0 after:w-px after:bg-[#E2E8F0] after:content-[""] md:after:hidden' : ''}`}>
-                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200/90 bg-[#EFF6FF] text-[#2563EB]">
-                      <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
-                    </span>
-                    <div className="min-w-0 pt-0.5 md:pt-4">
-                      <p className="font-mono tabular-nums text-xs font-semibold tracking-[0.12em] text-[#2563EB]">{number}</p>
-                      <h3 className="mt-1 font-heading text-base font-semibold text-[#0A192F]">{t(title)}</h3>
-                      <p className="mt-1.5 text-sm leading-6 text-[#475569]">{t(description)}</p>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {PORTAL_CARDS.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <article
+                    key={card.id}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-md transition-all hover:border-[#2563EB]/50 hover:shadow-[0_14px_34px_-20px_rgba(37,99,235,0.3)]"
+                  >
+                    <PortalHeaderIllustration id={card.id} />
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="flex items-center gap-2">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
+                          <Icon aria-hidden="true" className="h-4 w-4" />
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          {t(card.tag)}
+                        </span>
+                      </div>
+
+                      <h3 className="font-sans mt-3.5 text-lg font-bold tracking-tight text-[#0A192F]">
+                        {t(card.title)}
+                      </h3>
+                      <p className="font-sans mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">
+                        {t(card.description)}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {card.chips.map((chip) => (
+                          <span
+                            key={chip}
+                            className="font-mono rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600"
+                          >
+                            {t(chip)}
+                          </span>
+                        ))}
+                      </div>
+
+                      <Link
+                        to={portalPath}
+                        className="font-sans mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#2563EB] transition-colors group-hover:text-[#1D4ED8]"
+                      >
+                        <span>{t('Open workspace')}</span>
+                        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      </Link>
                     </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        <section id="features" className="scroll-mt-24 border-y border-slate-200/90 bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-8 max-w-2xl lg:mb-10"><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('04 · Features')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Everything stays connected to the case')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A shared record for the report, the work, and the outcome.')}</p></div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {featureCards.map(({ icon: Icon, title, description, kind }) => <article key={kind} className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md transition-shadow hover:shadow-[0_12px_30px_-24px_rgba(10,25,47,0.35)]"><div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></div><h3 className="mt-3.5 text-base font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 max-w-xl text-xs leading-5 text-[#475569]">{t(description)}</p><div className="mt-4"><FeatureDiagram kind={kind} /></div></article>)}
-            </div>
-          </div>
-        </section>
-
-        <section id="roles" className="scroll-mt-24 bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-8 max-w-2xl lg:mb-10"><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('05 · Roles')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Built for the entire campus')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('One shared process, with clear workspaces for each role.')}</p></div>
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {roleCards.map(({ icon: Icon, title, description }) => <article key={title} className="flex min-h-[180px] flex-col rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md"><span className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><h3 className="mt-3.5 text-sm font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1.5 flex-1 text-xs leading-5 text-[#475569]">{t(description)}</p><Link to={portalPath} className="mt-4 inline-flex w-fit items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Continue')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></Link></article>)}
-            </div>
-          </div>
-        </section>
-
-        <section id="privacy" className="scroll-mt-24 border-y border-slate-200/90 bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-8 grid gap-6 lg:mb-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('06 · Privacy')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Privacy and security, built into the process')}</h2><p className="mt-2 max-w-lg text-sm leading-6 text-[#475569]">{t('Access follows role. Sensitive reports are handled with care at every step.')}</p></div>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {privacyBadges.map(({ icon: Icon, title, description }) => <div key={title} className="rounded-xl border border-slate-200/90 bg-white/90 p-3.5 backdrop-blur-md"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]"><Icon aria-hidden="true" className="h-4 w-4" /></span><p className="mt-3 text-xs font-semibold text-[#0A192F]">{t(title)}</p><p className="mt-1 text-[11px] leading-4 text-[#64748B]">{t(description)}</p></div>)}
-              </div>
-            </div>
-            <div className="grid gap-4 border-t border-slate-200/90 pt-6 md:grid-cols-3">
-              {privacyPillars.map(({ title, description }) => <article key={title} className="flex gap-3"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-[#EFF6FF] text-[#2563EB]"><Check aria-hidden="true" className="h-3.5 w-3.5" /></span><div><h3 className="text-xs font-semibold text-[#0A192F]">{t(title)}</h3><p className="mt-1 text-xs leading-5 text-[#64748B]">{t(description)}</p></div></article>)}
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="scroll-mt-24 bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-8 max-w-2xl lg:mb-10"><p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('07 · FAQ')}</p><h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Questions, answered')}</h2><p className="mt-2 text-sm leading-6 text-[#475569]">{t('A few details about submitting, tracking, and resolving a grievance.')}</p></div>
-            <div className="grid gap-x-8 md:grid-cols-2">
-              {faqs.map(({ question, answer }, index) => {
-                const expanded = openFaq === index;
-                const answerId = `faq-answer-${index}`;
-                return <article key={question} className="border-t border-slate-200/90 py-1"><h3><button type="button" aria-expanded={expanded} aria-controls={answerId} onClick={() => setOpenFaq(expanded ? null : index)} className="flex w-full items-start justify-between gap-4 py-3.5 text-left text-sm font-semibold leading-5 text-[#0A192F] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"><span>{t(question)}</span><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-slate-200/90 bg-white/90 text-[#2563EB] backdrop-blur-md">{expanded ? <Minus aria-hidden="true" className="h-3 w-3" /> : <Plus aria-hidden="true" className="h-3 w-3" />}</span></button></h3><div id={answerId} hidden={!expanded}><p className="pb-4 pr-9 text-xs leading-5 text-[#475569]">{t(answer)}</p></div></article>;
+                  </article>
+                );
               })}
             </div>
           </div>
         </section>
 
-        <section id="get-started" className="bg-white/70 px-4 py-10 backdrop-blur-[2px] sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200/90 bg-white/90 px-5 py-10 text-center backdrop-blur-md sm:px-10 sm:py-12">
-            <p className="font-mono tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">{t('08 · Start here')}</p>
-            <h2 className="mx-auto mt-2.5 max-w-3xl font-heading text-2xl font-bold leading-tight tracking-[-0.03em] text-[#0A192F] sm:text-3xl">{t('Make campus issue resolution easier to follow.')}</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#475569]">{t('Start with a clear report. Keep every next step on record.')}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3"><Link to={portalPath} className="inline-flex items-center gap-2 rounded-lg bg-[#0A192F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#112240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Open Portal')}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>{!isAuthenticated && <Link to="/register" className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0A192F] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">{t('Student Register')}</Link>}</div>
+        {/* Section B — How Campus Care Works in 3 Steps */}
+        <section
+          id="how-it-works"
+          className="scroll-mt-28 border-y border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
+        >
+          <div className="mx-auto max-w-7xl">
+            <header className="mb-8 max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                {t('SECTION 02 · WORKFLOW OVERVIEW')}
+              </p>
+              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+                {t('How Campus Care Works in 3 Steps')}
+              </h2>
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {t(
+                  'From initial submission to verified closure on record.'
+                )}
+              </p>
+            </header>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {PROCESS_STEPS.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <article
+                    key={step.badge}
+                    className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md sm:p-6"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-1 text-xs font-semibold tracking-wider text-[#2563EB]">
+                        {t(step.badge)}
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-[#0A192F]">
+                        <Icon aria-hidden="true" className="h-4 w-4" />
+                      </span>
+                    </div>
+                    <h3 className="font-sans mt-4 text-lg font-bold tracking-tight text-[#0A192F]">
+                      {t(step.title)}
+                    </h3>
+                    <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600">
+                      {t(step.description)}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Section C — Featured Campus Workflows (2x2 Studio Preview Grid) */}
+        <section
+          id="workflows"
+          className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+        >
+          <div className="mx-auto max-w-7xl">
+            <header className="mb-8 max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                {t('SECTION 03 · FEATURED WORKFLOWS')}
+              </p>
+              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+                {t('Featured Campus Workflows')}
+              </h2>
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {t(
+                  'Pre-configured routing pipelines mapped to real university departments.'
+                )}
+              </p>
+            </header>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {WORKFLOW_SHOWCASE.map((wf) => {
+                const Icon = wf.icon;
+                return (
+                  <article
+                    key={wf.code}
+                    className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md transition-all hover:border-[#2563EB]/40 sm:p-6"
+                  >
+                    {/* Studio Schema Header */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-2.5">
+                      <span className="font-mono text-xs font-semibold text-[#2563EB]">
+                        {t(wf.code)}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono tabular-nums text-[11px] font-semibold text-slate-600">
+                          {wf.sampleId}
+                        </span>
+                        <span className="font-mono rounded-full border border-blue-200 bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#1D4ED8]">
+                          {t(wf.sampleState)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
+                        <Icon aria-hidden="true" className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-sans text-lg font-bold tracking-tight text-[#0A192F]">
+                          {t(wf.title)}
+                        </h3>
+                        <p className="font-sans mt-1.5 text-sm leading-relaxed text-slate-600">
+                          {t(wf.description)}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Section D — Built for Students & Administration (4-Column Strip) */}
+        <section
+          id="capabilities"
+          className="scroll-mt-28 border-y border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
+        >
+          <div className="mx-auto max-w-7xl">
+            <header className="mb-8 max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                {t('SECTION 04 · PLATFORM CAPABILITIES')}
+              </p>
+              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+                {t('Built for Students & Administration')}
+              </h2>
+            </header>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {CAPABILITY_STRIP.map((cap) => {
+                const Icon = cap.icon;
+                return (
+                  <article
+                    key={cap.title}
+                    className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-sans mt-4 text-base font-bold text-[#0A192F]">
+                      {t(cap.title)}
+                    </h3>
+                    <p className="font-sans mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                      {t(cap.description)}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Section E — Role Permissions & Access Matrix */}
+        <section
+          id="access-matrix"
+          className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+        >
+          <div className="mx-auto max-w-7xl">
+            <header className="mb-8 max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                {t('SECTION 05 · GOVERNANCE')}
+              </p>
+              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+                {t('Role Permissions & Access Matrix')}
+              </h2>
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {t(
+                  'Strict role-based access enforces privacy, triage responsibility, and institutional accountability.'
+                )}
+              </p>
+            </header>
+
+            <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/95 shadow-xs backdrop-blur-md">
+              <table className="w-full min-w-[600px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200/80 bg-[#F8FAFC]">
+                    <th className="font-mono px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                      {t('Capability')}
+                    </th>
+                    <th className="font-mono px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-slate-700">
+                      {t('Student / Staff')}
+                    </th>
+                    <th className="font-mono px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-slate-700">
+                      {t('HOD / Warden')}
+                    </th>
+                    <th className="font-mono px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                      {t('Admin / Director')}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/70">
+                  {ACCESS_MATRIX_ROWS.map((row) => (
+                    <tr
+                      key={row.capability}
+                      className="transition-colors hover:bg-slate-50/70"
+                    >
+                      <td className="font-sans px-5 py-3.5 font-medium text-[#0A192F]">
+                        {t(row.capability)}
+                      </td>
+                      {[row.studentStaff, row.hodWarden, row.adminDirector].map(
+                        (allowed, i) => (
+                          <td key={i} className="px-5 py-3.5 text-center">
+                            {allowed ? (
+                              <span
+                                aria-label={t('Included')}
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#2563EB]"
+                              >
+                                <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                              </span>
+                            ) : (
+                              <span
+                                aria-label={t('Restricted')}
+                                className="font-mono text-sm font-medium text-slate-300"
+                              >
+                                &#8212;
+                              </span>
+                            )}
+                          </td>
+                        )
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Section F — FAQ Accordion */}
+        <section
+          id="faq"
+          className="scroll-mt-28 border-t border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
+        >
+          <div className="mx-auto max-w-4xl">
+            <header className="mb-8 text-center">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                {t('SECTION 06 · FAQ')}
+              </p>
+              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+                {t('Frequently Asked Questions')}
+              </h2>
+            </header>
+
+            <div className="space-y-3">
+              {FAQ_ITEMS.map((item, idx) => {
+                const expanded = openFaq === idx;
+                const answerId = `faq-panel-${idx}`;
+                return (
+                  <article
+                    key={item.question}
+                    className="rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-md"
+                  >
+                    <h3>
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        aria-controls={answerId}
+                        onClick={() => setOpenFaq(expanded ? null : idx)}
+                        className="font-sans flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base"
+                      >
+                        <span>{t(item.question)}</span>
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#2563EB]">
+                          {expanded ? (
+                            <Minus aria-hidden="true" className="h-3.5 w-3.5" />
+                          ) : (
+                            <Plus aria-hidden="true" className="h-3.5 w-3.5" />
+                          )}
+                        </span>
+                      </button>
+                    </h3>
+                    <div id={answerId} hidden={!expanded}>
+                      <p className="font-sans border-t border-slate-100 px-5 py-3.5 text-sm leading-relaxed text-slate-600">
+                        {t(item.answer)}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
       </main>
 
+      {/* Multi-Column Deep Navy Footer */}
       <footer className="bg-[#0A192F] text-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-[1fr_auto] md:items-center lg:px-8">
-          <div><Link to="/" aria-label={t('Campus Care home')} className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><BrandLogo className="h-10 w-auto brightness-0 invert" /></Link><p className="mt-2 text-xs text-slate-300">{t('Campus grievances, resolved on record.')}</p></div>
-          <nav aria-label={t('Footer navigation')} className="grid grid-cols-2 gap-x-6 gap-y-3 text-xs font-medium text-slate-200 sm:grid-cols-3 md:justify-items-end">{navigation.map(({ href, label }) => <a key={href} href={href} className="transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t(label)}</a>)}</nav>
-          <p className="tabular-nums border-t border-white/15 pt-4 text-[11px] text-slate-300 md:col-span-2">&copy; {new Date().getFullYear()} Campus Care. {t('All rights reserved.')}</p>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                <BrandLogo className="h-9 w-auto brightness-0 invert" />
+                <span className="font-sans text-lg font-bold tracking-tight text-white">
+                  Campus Care
+                </span>
+              </Link>
+              <p className="font-sans mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
+                {t('Campus grievances, resolved on record.')}
+              </p>
+              <span className="font-mono mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-200">
+                <Clock3 aria-hidden="true" className="h-3.5 w-3.5 text-blue-400" />
+                {t('Official University Grievance Platform')}
+              </span>
+            </div>
+
+            <div className="md:col-span-4">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                {t('Platform')}
+              </p>
+              <ul className="mt-3 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm font-medium text-slate-200">
+                {QUICK_JUMP_PILLS.map(({ href, label }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      onClick={(e) => handleAnchorClick(e, href)}
+                      className="transition-colors hover:text-white"
+                    >
+                      {t(label)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                {t('Portals & Access')}
+              </p>
+              <ul className="mt-3 space-y-2.5 text-sm font-medium text-slate-200">
+                <li>
+                  <Link
+                    to="/login"
+                    className="transition-colors hover:text-white"
+                  >
+                    {t('Sign In')}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/register"
+                    className="transition-colors hover:text-white"
+                  >
+                    {t('Student Register')}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={portalPath}
+                    className="inline-flex items-center gap-1 text-blue-300 transition-colors hover:text-blue-200"
+                  >
+                    <span>{t('Open Portal')}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="font-mono tabular-nums mt-10 border-t border-white/15 pt-5 text-xs text-slate-400">
+            &copy; {new Date().getFullYear()} Campus Care.{' '}
+            {t('All rights reserved.')}
+          </div>
         </div>
       </footer>
     </div>
