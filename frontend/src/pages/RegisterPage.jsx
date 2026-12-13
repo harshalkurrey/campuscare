@@ -1,5 +1,4 @@
-import { TranslationText as Tx } from '../context/LanguageContext';
-import { useLanguage } from '../context/LanguageContext';
+import { TranslationText as Tx, useLanguage } from '../context/LanguageContext';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -15,7 +14,7 @@ import {
   RefreshCw,
   UserRound,
 } from 'lucide-react';
-import AuthShell from '../components/AuthShell';
+import AuthSplitLayout from '../components/AuthSplitLayout';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -35,7 +34,7 @@ const BLOCKED_FAKE_DOMAINS = new Set([
   'fake.com',
 ]);
 const INPUT_CLASS =
-  'w-full rounded-lg border border-[#CBD5E1] bg-white py-2.5 text-sm text-[#0A192F] placeholder:text-[#94A3B8] transition-colors hover:border-[#94A3B8] focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:text-[#64748B]';
+  'font-sans h-10 w-full rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500';
 
 function checkEmailValidity(rawEmail) {
   const normalized = String(rawEmail || '')
@@ -50,7 +49,8 @@ function checkEmailValidity(rawEmail) {
     return {
       valid: false,
       normalized,
-      reason: 'Enter a valid email address (e.g., name@rungta.org or name@gmail.com).',
+      reason:
+        'Enter a valid email address (e.g., name@rungta.org or name@gmail.com).',
     };
   }
 
@@ -275,68 +275,78 @@ export default function RegisterPage() {
     !submitting;
 
   return (
-    <AuthShell
-      badge="Student Verification"
-      title="Create your account"
-      subtitle="Verify your email to get started."
-    >
-      <GoogleSignInButton
-        onSuccess={handleGoogleSuccess}
-        onError={() => setError('Google Sign-In failed')}
-      />
+    <AuthSplitLayout panelLabel={t('Create your account')}>
+      <header className="text-center">
+        <h1
+          id="register-title"
+          className="font-sans text-2xl font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]"
+        >
+          {t('Create your account')}
+        </h1>
+        <p className="font-sans mt-1 text-xs font-medium text-slate-500 sm:text-sm">
+          {t('Verify your email to get started.')}
+        </p>
+      </header>
 
-      <div className="my-5 flex items-center gap-3">
+      <div className="mt-3.5">
+        <GoogleSignInButton
+          onSuccess={handleGoogleSuccess}
+          onError={() => setError('Google Sign-In failed')}
+        />
+      </div>
+
+      <div className="my-2.5 flex items-center gap-3">
         <div className="h-px flex-1 bg-slate-200/80" />
-        <span className="font-mono shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]"><Tx>
-          Or continue with email
-        </Tx></span>
+        <span className="font-mono shrink-0 text-xs font-semibold tracking-wider text-slate-500">
+          {t('OR CONTINUE WITH EMAIL')}
+        </span>
         <div className="h-px flex-1 bg-slate-200/80" />
       </div>
 
       {error ? (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800"
+          className="mb-2.5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-xs font-medium text-rose-800"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <span>{t(error)}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-2.5">
         <div>
           <label
             htmlFor="reg-email"
-            className="block text-xs font-semibold text-[#334155]"
-          ><Tx>
-            Email address
-          </Tx></label>
-          <div className="relative mt-1.5">
-            <Mail
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#94A3B8]"
-            />
-            <input
-              id="reg-email"
-              type="email"
-              required
-              autoComplete="email"
-              disabled={emailIsVerified || sendingOtp || verifyingOtp || submitting}
-              value={email}
-              onChange={(e) => handleEmailChange(e.target.value)}
-              placeholder={t('you@campus.edu')}
-              className={`${INPUT_CLASS} pl-10 pr-3`}
-            />
-          </div>
-          {email.trim() && !emailValidation.valid ? (
-            <p className="mt-1.5 text-[11px] font-medium text-rose-600">
-              {t(emailValidation.reason)}
-            </p>
-          ) : null}
-          <div className="mt-2 flex min-h-8 items-center justify-end">
+            className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+          >
+            <Tx>Email address</Tx>
+          </label>
+          <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="relative min-w-0 flex-1">
+              <Mail
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              />
+              <input
+                id="reg-email"
+                type="email"
+                required
+                autoComplete="email"
+                disabled={
+                  emailIsVerified || sendingOtp || verifyingOtp || submitting
+                }
+                value={email}
+                onChange={(e) => handleEmailChange(e.target.value)}
+                placeholder={t('you@campus.edu')}
+                className={`${INPUT_CLASS} pr-3 pl-10`}
+              />
+            </div>
+
             <button
               type="button"
-              onClick={emailIsVerified ? handleChangeVerifiedEmail : handleSendOtp}
+              onClick={
+                emailIsVerified ? handleChangeVerifiedEmail : handleSendOtp
+              }
               disabled={
                 submitting ||
                 (emailIsVerified
@@ -346,153 +356,153 @@ export default function RegisterPage() {
                     sendingOtp ||
                     verifyingOtp)
               }
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0A192F] transition-colors hover:border-[#CBD5E1] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:text-[#94A3B8]"
+              className="font-sans inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
             >
               {emailIsVerified ? (
                 t('Change')
               ) : sendingOtp ? (
                 <>
-                  <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" /><Tx>
-                  Sending...
-                </Tx></>
+                  <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />
+                  <Tx>Sending...</Tx>
+                </>
               ) : otpSent ? (
                 <span className="font-mono tabular-nums">
-                  {resendSeconds > 0 ? t('Sent ({count}s)', { count: resendSeconds }) : t('Code sent')}
+                  {resendSeconds > 0
+                    ? t('Sent ({count}s)', { count: resendSeconds })
+                    : t('Code sent')}
                 </span>
               ) : (
                 <>
-                  <Mail aria-hidden="true" className="h-3.5 w-3.5" /><Tx>
-                  Send OTP
-                </Tx></>
+                  <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+                  <Tx>Send OTP</Tx>
+                </>
               )}
             </button>
           </div>
+          {email.trim() && !emailValidation.valid ? (
+            <p className="mt-1 text-[11px] font-medium text-rose-600">
+              {t(emailValidation.reason)}
+            </p>
+          ) : null}
         </div>
 
         {otpSent ? (
           <div
-            className={`space-y-3 rounded-lg border p-3 ${
+            className={`space-y-1.5 rounded-xl border p-2.5 ${
               emailIsVerified
                 ? 'border-emerald-200 bg-emerald-50/50'
-                : 'border-[#E2E8F0] bg-[#F8FAFC]'
+                : 'border-slate-200 bg-[#F8FAFC]'
             }`}
           >
-            <div className="flex items-start gap-2 text-xs">
-              {emailIsVerified ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-              ) : (
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#64748B]" />
-              )}
-              <div className="min-w-0 flex-1">
-                <p
-                  role="status"
-                  className="break-all font-semibold text-[#334155]"
-                >
-                  {emailIsVerified ? t('Email verified') : t('Code sent to {email}', { email: otpSentForEmail })}
-                </p>
-                {devOtpHint ? (
-                  <p className="mt-1 font-mono text-[11px] text-amber-800"><Tx>
-                    Local Dev OTP: </Tx><span className="font-bold">{devOtpHint}</span>
-                  </p>
-                ) : null}
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span
+                role="status"
+                className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-slate-700"
+              >
+                {emailIsVerified ? (
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                ) : (
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                )}
+                <span className="truncate">
+                  {emailIsVerified
+                    ? t('Email verified')
+                    : t('Code sent to {email}', { email: otpSentForEmail })}
+                </span>
+              </span>
+              {devOtpHint ? (
+                <span className="font-mono text-[10px] text-amber-800">
+                  <Tx>Local Dev OTP: </Tx>
+                  <strong className="font-bold">{devOtpHint}</strong>
+                </span>
+              ) : !emailIsVerified ? (
+                <span className="font-mono tabular-nums text-[10px] font-medium text-slate-500">
+                  <Tx>Valid for 5 min</Tx>
+                </span>
+              ) : null}
             </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                  <label
-                    htmlFor="reg-otp"
-                    className="block text-[11px] font-semibold text-[#334155]"
-                  ><Tx>
-                    Verification code
-                  </Tx></label>
-                  <span className="font-mono tabular-nums text-[10px] font-medium text-[#64748B]"><Tx>
-                    Valid for 5 min
-                  </Tx></span>
-                </div>
-                <input
-                  id="reg-otp"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={6}
-                  required
-                  disabled={emailIsVerified || submitting}
-                  value={otp}
-                  onChange={(e) => {
-                    setOtp(e.target.value.replace(/\D/g, '').slice(0, 6));
-                    if (otpVerified) {
-                      setOtpVerified(false);
-                      setOtpVerifiedForEmail('');
-                    }
-                  }}
-                  placeholder="000000"
-                  aria-label={t('6-digit verification code')}
-                  className="tabular-nums mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-center font-mono text-base font-semibold tracking-[0.35em] text-[#0A192F] placeholder:text-[#CBD5E1] transition-colors hover:border-[#94A3B8] focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-white disabled:text-[#64748B]"
-                />
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                id="reg-otp"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                required
+                disabled={emailIsVerified || submitting}
+                value={otp}
+                onChange={(e) => {
+                  setOtp(e.target.value.replace(/\D/g, '').slice(0, 6));
+                  if (otpVerified) {
+                    setOtpVerified(false);
+                    setOtpVerifiedForEmail('');
+                  }
+                }}
+                placeholder="000000"
+                aria-label={t('6-digit verification code')}
+                className="font-mono tabular-nums h-9 min-w-[120px] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 text-center text-sm font-semibold tracking-[0.3em] text-[#0A192F] transition-colors placeholder:text-slate-300 hover:border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-white disabled:text-slate-500"
+              />
               {emailIsVerified ? (
-                <span className="font-mono inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-800 sm:w-auto">
-                  <CheckCircle2 className="h-3.5 w-3.5" /><Tx>
-                  Verified
-                </Tx></span>
+                <span className="font-mono inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-800">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <Tx>Verified</Tx>
+                </span>
               ) : (
                 <button
                   type="button"
                   onClick={handleVerifyOtp}
                   disabled={!/^\d{6}$/.test(otp) || verifyingOtp || submitting}
-                  className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2.5 text-xs font-semibold text-[#0A192F] transition-colors hover:border-[#CBD5E1] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:text-[#94A3B8] sm:w-auto"
+                  className="font-sans inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                 >
                   {verifyingOtp ? (
                     <>
-                      <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" /><Tx>
-                      Checking...
-                    </Tx></>
+                      <Loader2
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 animate-spin"
+                      />
+                      <Tx>Checking...</Tx>
+                    </>
                   ) : (
                     t('Verify OTP')
                   )}
                 </button>
               )}
-            </div>
-
-            {!emailIsVerified ? (
-              <div className="flex flex-col gap-1 text-[11px] sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-[#64748B]">
-                  {t("Didn't receive the code?")}
-                </span>
-                {resendSeconds > 0 ? (
-                  <span className="tabular-nums font-medium text-[#64748B] sm:text-right">
+              {!emailIsVerified ? (
+                resendSeconds > 0 ? (
+                  <span className="font-mono tabular-nums shrink-0 text-[10px] font-medium text-slate-500">
                     {t('Resend in {count}s', { count: resendSeconds })}
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={handleSendOtp}
-                    disabled={sendingOtp || submitting || !emailValidation.valid}
-                    className="inline-flex w-fit items-center gap-1 font-semibold text-[#2563EB] hover:underline disabled:cursor-not-allowed disabled:text-[#94A3B8] sm:ml-auto"
+                    disabled={
+                      sendingOtp || submitting || !emailValidation.valid
+                    }
+                    className="font-sans inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#2563EB] hover:underline disabled:cursor-not-allowed disabled:text-slate-400"
                   >
-                    <RefreshCw aria-hidden="true" className="h-3 w-3" /><Tx>
-                    Resend OTP
-                  </Tx></button>
-                )}
-              </div>
-            ) : null}
+                    <RefreshCw aria-hidden="true" className="h-3 w-3" />
+                    <Tx>Resend OTP</Tx>
+                  </button>
+                )
+              ) : null}
+            </div>
           </div>
         ) : null}
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="reg-name"
-              className="block text-xs font-semibold text-[#334155]"
-            ><Tx>
-              Full name
-            </Tx></label>
-            <div className="relative mt-1.5">
+              className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+            >
+              <Tx>Full name</Tx>
+            </label>
+            <div className="relative mt-1">
               <UserRound
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#94A3B8]"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
               />
               <input
                 id="reg-name"
@@ -504,7 +514,7 @@ export default function RegisterPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t('Full name')}
-                className={`${INPUT_CLASS} pl-10 pr-3`}
+                className={`${INPUT_CLASS} pr-3 pl-10`}
               />
             </div>
           </div>
@@ -512,23 +522,25 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="reg-dept"
-              className="block text-xs font-semibold text-[#334155]"
-            ><Tx>
-              Department / cohort
-            </Tx></label>
-            <div className="relative mt-1.5">
+              className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+            >
+              <Tx>Department / cohort</Tx>
+            </label>
+            <div className="relative mt-1">
               <Building2
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#94A3B8]"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
               />
               <select
                 id="reg-dept"
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
                 disabled={!emailIsVerified || submitting}
-                className={`ui-select ${INPUT_CLASS} pl-10 pr-8`}
+                className={`ui-select ${INPUT_CLASS} pr-8 pl-10`}
               >
-                <option value=""><Tx>None / Central</Tx></option>
+                <option value="">
+                  <Tx>None / Central</Tx>
+                </option>
                 {DEPARTMENTS.map((dept) => (
                   <option key={dept} value={dept}>
                     {dept}
@@ -542,14 +554,14 @@ export default function RegisterPage() {
         <div>
           <label
             htmlFor="reg-password"
-            className="block text-xs font-semibold text-[#334155]"
-          ><Tx>
-            Password
-          </Tx></label>
-          <div className="relative mt-1.5">
+            className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+          >
+            <Tx>Password</Tx>
+          </label>
+          <div className="relative mt-1">
             <Lock
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#94A3B8]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
             />
             <input
               id="reg-password"
@@ -561,14 +573,14 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t('At least 6 characters')}
-              className={`${INPUT_CLASS} pl-10 pr-10`}
+              className={`${INPUT_CLASS} pr-11 pl-10`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               disabled={!emailIsVerified || submitting}
               aria-label={t(showPassword ? 'Hide password' : 'Show password')}
-              className="absolute right-2.5 top-2 rounded-md p-1 text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#94A3B8]"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-slate-400"
             >
               {showPassword ? (
                 <EyeOff aria-hidden="true" className="h-4 w-4" />
@@ -582,31 +594,31 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={!isSubmitReady}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A192F] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-px hover:bg-[#112240] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50"
+          className="font-sans flex h-10.5 w-full items-center justify-center gap-2 rounded-xl bg-[#0A192F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting ? (
             <>
-              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /><Tx>
-              Creating account...
-            </Tx></>
+              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+              <Tx>Creating account...</Tx>
+            </>
           ) : (
             <>
-              <KeyRound aria-hidden="true" className="h-4 w-4" /><Tx>
-              Create account
-            </Tx></>
+              <KeyRound aria-hidden="true" className="h-4 w-4" />
+              <Tx>Create account</Tx>
+            </>
           )}
         </button>
       </form>
 
-      <p className="mt-5 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#475569]">
+      <p className="font-sans mt-3.5 border-t border-slate-200/80 pt-3 text-center text-xs font-medium text-slate-500 sm:text-sm">
         {t('Already registered?')}{' '}
         <Link
           to="/login"
           className="font-semibold text-[#2563EB] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-        ><Tx>
-          Sign in here
-        </Tx></Link>
+        >
+          <Tx>Sign in here</Tx>
+        </Link>
       </p>
-    </AuthShell>
+    </AuthSplitLayout>
   );
 }
