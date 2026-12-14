@@ -69,14 +69,14 @@ export default function LoginPage() {
         </p>
       </header>
 
-      <div className="mt-4">
+      <div className="mt-3">
         <GoogleSignInButton
           onSuccess={handleGoogleSuccess}
           onError={() => setError('Google Sign-In failed')}
         />
       </div>
 
-      <div className="my-3 flex items-center gap-3">
+      <div className="my-2.5 flex items-center gap-3">
         <div className="h-px flex-1 bg-slate-200/80" />
         <span className="font-mono shrink-0 text-xs font-semibold tracking-wider text-slate-500">
           {t('OR CONTINUE WITH EMAIL')}
@@ -87,14 +87,14 @@ export default function LoginPage() {
       {error ? (
         <div
           role="alert"
-          className="mb-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-xs font-medium text-rose-800"
+          className="mb-2.5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-2 text-xs font-medium text-rose-800"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" />
           <span>{t(error)}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-3">
         <div>
           <label
             htmlFor="login-email"
@@ -173,7 +173,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p className="font-sans mt-4 border-t border-slate-200/80 pt-3.5 text-center text-sm font-medium text-slate-500">
+      <p className="font-sans mt-3.5 border-t border-slate-200/80 pt-3 text-center text-sm font-medium text-slate-500">
         {t('New to Campus Care?')}{' '}
         <Link
           to="/register"

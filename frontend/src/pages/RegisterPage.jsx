@@ -279,16 +279,16 @@ export default function RegisterPage() {
       <header className="text-center">
         <h1
           id="register-title"
-          className="font-heading text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]"
+          className="font-heading text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.7rem]"
         >
           {t('Create your account')}
         </h1>
-        <p className="font-sans mt-1 text-sm font-medium text-slate-500">
+        <p className="font-sans mt-0.5 text-xs font-medium text-slate-500 sm:text-sm">
           {t('Verify your email to get started.')}
         </p>
       </header>
 
-      <div className="mt-3.5">
+      <div className="mt-3">
         <GoogleSignInButton
           onSuccess={handleGoogleSuccess}
           onError={() => setError('Google Sign-In failed')}
@@ -306,14 +306,14 @@ export default function RegisterPage() {
       {error ? (
         <div
           role="alert"
-          className="mb-2.5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-xs font-medium text-rose-800"
+          className="mb-2 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-2 text-xs font-medium text-rose-800"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" />
           <span>{t(error)}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-2.5">
+      <form onSubmit={handleSubmit} className="space-y-2">
         <div>
           <label
             htmlFor="reg-email"
@@ -388,7 +388,7 @@ export default function RegisterPage() {
 
         {otpSent ? (
           <div
-            className={`space-y-1.5 rounded-xl border p-2.5 ${
+            className={`space-y-1.5 rounded-xl border px-2.5 py-2 ${
               emailIsVerified
                 ? 'border-emerald-200 bg-emerald-50/50'
                 : 'border-slate-200 bg-[#F8FAFC]'
@@ -441,10 +441,10 @@ export default function RegisterPage() {
                 }}
                 placeholder="000000"
                 aria-label={t('6-digit verification code')}
-                className="font-mono tabular-nums h-9 min-w-[120px] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 text-center text-sm font-semibold tracking-[0.3em] text-[#0A192F] transition-colors placeholder:text-slate-300 hover:border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-white disabled:text-slate-500"
+                className="font-mono tabular-nums h-8.5 min-w-[110px] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 text-center text-sm font-semibold tracking-[0.28em] text-[#0A192F] transition-colors placeholder:text-slate-300 hover:border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-hidden disabled:cursor-not-allowed disabled:bg-white disabled:text-slate-500"
               />
               {emailIsVerified ? (
-                <span className="font-mono inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-800">
+                <span className="font-mono inline-flex h-8.5 shrink-0 items-center justify-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-800">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <Tx>Verified</Tx>
                 </span>
@@ -453,7 +453,7 @@ export default function RegisterPage() {
                   type="button"
                   onClick={handleVerifyOtp}
                   disabled={!/^\d{6}$/.test(otp) || verifyingOtp || submitting}
-                  className="font-sans inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                  className="font-sans inline-flex h-8.5 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                 >
                   {verifyingOtp ? (
                     <>
@@ -610,7 +610,7 @@ export default function RegisterPage() {
         </button>
       </form>
 
-      <p className="font-sans mt-3.5 border-t border-slate-200/80 pt-3 text-center text-sm font-medium text-slate-500">
+      <p className="font-sans mt-2.5 border-t border-slate-200/80 pt-2.5 text-center text-sm font-medium text-slate-500">
         {t('Already registered?')}{' '}
         <Link
           to="/login"

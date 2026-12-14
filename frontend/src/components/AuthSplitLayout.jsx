@@ -14,12 +14,12 @@ export default function AuthSplitLayout({ panelLabel, children }) {
   const { t, lang, setLang } = useLanguage();
 
   return (
-    <div className="login-split-shell relative isolate flex min-h-screen flex-col justify-center overflow-x-clip bg-transparent px-4 py-3 text-[#0A192F] sm:px-6 lg:h-screen lg:overflow-hidden lg:px-8 lg:py-3.5">
+    <div className="login-split-shell relative isolate flex min-h-screen flex-col justify-center overflow-x-hidden bg-transparent px-4 py-2.5 text-[#0A192F] sm:px-6 lg:h-screen lg:max-h-screen lg:overflow-hidden lg:px-8 lg:py-3">
       {/* Top Utility Bar */}
-      <header className="mx-auto mb-2.5 flex w-full max-w-[1180px] shrink-0 items-center justify-between gap-3">
+      <header className="mx-auto mb-2 flex w-full max-w-[1160px] shrink-0 items-center justify-between gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-sm font-semibold text-slate-800 shadow-xs backdrop-blur-sm transition-colors hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300/90 bg-white/95 px-3.5 py-1.5 text-sm font-semibold text-slate-800 shadow-xs backdrop-blur-sm transition-colors hover:border-slate-400 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           <span>{t('Back to Home')}</span>
@@ -28,7 +28,7 @@ export default function AuthSplitLayout({ panelLabel, children }) {
         <div
           role="group"
           aria-label={t('Language')}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200/90 bg-white/95 px-2 py-1 text-xs font-semibold shadow-xs backdrop-blur-sm"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300/90 bg-white/95 px-2 py-1 text-xs font-semibold shadow-xs backdrop-blur-sm"
         >
           <button
             type="button"
@@ -60,12 +60,12 @@ export default function AuthSplitLayout({ panelLabel, children }) {
         </div>
       </header>
 
-      {/* Identical Wide Split Rectangle */}
-      <main className="mx-auto grid w-full max-w-[1180px] grid-cols-1 overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.10)] backdrop-blur-md lg:h-[min(640px,calc(100vh-4.25rem))] lg:grid-cols-12">
+      {/* Identical Wide Split Rectangle with Crisp Stroke Border */}
+      <main className="mx-auto grid w-full max-w-[1160px] grid-cols-1 overflow-hidden rounded-2xl border-[1.5px] border-slate-300/95 bg-white/95 shadow-[0_22px_55px_-15px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/[0.04] backdrop-blur-md lg:h-[min(595px,calc(100vh-4.25rem))] lg:grid-cols-12">
         {/* Left Ice-Blue Showcase Panel */}
         <section
           aria-label={t('Campus Care Portal')}
-          className="relative flex flex-col justify-between gap-3 overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-[#EEF5FF]/95 via-[#F5F9FF]/95 to-[#E1EDFF]/90 p-5 sm:p-6 lg:col-span-6 lg:border-r lg:border-b-0 lg:px-8 lg:py-6"
+          className="relative flex min-w-0 flex-col justify-between overflow-hidden border-b border-slate-300/85 bg-gradient-to-br from-[#EEF5FF]/95 via-[#F5F9FF]/95 to-[#E1EDFF]/90 p-5 sm:p-6 lg:col-span-6 lg:h-full lg:border-r lg:border-b-0 lg:border-slate-300/85 lg:px-7 lg:py-5"
         >
           <div
             aria-hidden="true"
@@ -77,14 +77,14 @@ export default function AuthSplitLayout({ panelLabel, children }) {
             }}
           />
 
-          <div className="relative z-10 flex h-full flex-col justify-between gap-3">
+          <div className="relative z-10 flex h-full flex-col justify-between gap-2.5">
             {/* Showcase Brand Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <Link
                 to="/"
                 className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
               >
-                <BrandLogo className="h-7 w-auto sm:h-8" />
+                <BrandLogo className="h-7 w-auto" />
                 <span className="font-heading text-base font-bold tracking-tight text-[#0A192F] sm:text-lg">
                   Campus Care
                 </span>
@@ -94,22 +94,22 @@ export default function AuthSplitLayout({ panelLabel, children }) {
               </span>
             </div>
 
-            {/* Hero Messaging */}
+            {/* Compact Hero Messaging */}
             <div>
-              <h2 className="font-heading text-3xl leading-[1.1] font-bold tracking-tight text-[#0A192F] sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="font-heading text-2xl leading-[1.1] font-bold tracking-tight text-[#0A192F] lg:text-[1.8rem]">
                 {t('Your Voice Deserves Transparent Action.')}
               </h2>
-              <p className="font-sans mt-1.5 text-sm leading-relaxed font-medium text-slate-600">
+              <p className="font-sans mt-1 text-xs leading-snug font-medium text-slate-600 sm:text-sm">
                 {t(
                   'One secure platform to report concerns, track updates, and connect with authorities.'
                 )}
               </p>
             </div>
 
-            {/* Floating Live Ticket Preview Card */}
+            {/* Compact Live Ticket Preview Card */}
             <article
               aria-label={t('Complaint details')}
-              className="rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-xs lg:p-4"
+              className="rounded-xl border border-slate-200/95 bg-white p-3.5 shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono tabular-nums text-xs font-semibold text-slate-600">
@@ -124,18 +124,18 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                 </span>
               </div>
 
-              <h3 className="font-heading mt-2 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
+              <h3 className="font-heading mt-1.5 text-base font-bold tracking-tight text-[#0A192F]">
                 {t('Lab Equipment Issue')}
               </h3>
-              <p className="font-sans mt-0.5 text-sm font-medium text-slate-500">
+              <p className="font-sans mt-0.5 text-xs font-medium text-slate-500">
                 {t('Physics Lab 3 · workbench power supply failure')}
               </p>
 
-              {/* 4-Step Cobalt Progress Tracker */}
-              <div className="relative mt-3.5">
+              {/* Compact 4-Step Cobalt Progress Tracker */}
+              <div className="relative mt-2.5">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-[12.5%] top-[11px] h-0.5 bg-slate-200"
+                  className="absolute inset-x-[12.5%] top-[10px] h-0.5 bg-slate-200"
                 >
                   <div className="h-0.5 w-2/3 bg-[#2563EB]" />
                 </div>
@@ -146,15 +146,15 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                       className="flex min-w-0 flex-col items-center gap-1 text-center"
                     >
                       {step.state === 'done' ? (
-                        <span className="relative z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#2563EB] text-white shadow-xs">
+                        <span className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-xs">
                           <Check aria-hidden="true" className="h-3 w-3" />
                         </span>
                       ) : step.state === 'active' ? (
-                        <span className="relative z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-[#2563EB] bg-white shadow-xs">
+                        <span className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#2563EB] bg-white shadow-xs">
                           <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
                         </span>
                       ) : (
-                        <span className="relative z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border border-slate-200 bg-white">
+                        <span className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full border border-slate-200 bg-white">
                           <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
                         </span>
                       )}
@@ -174,7 +174,7 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                 </ol>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 text-xs">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2 text-xs">
                 <span className="font-sans font-medium text-slate-600">
                   <strong className="font-semibold text-slate-800">
                     {t('Assigned')}:
@@ -187,34 +187,38 @@ export default function AuthSplitLayout({ panelLabel, children }) {
               </div>
             </article>
 
-            {/* 2-Column Feature Cards */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-200/85 bg-white/85 p-3 shadow-2xs backdrop-blur-xs">
-                <Shuffle
-                  aria-hidden="true"
-                  className="h-4 w-4 text-[#2563EB]"
-                  strokeWidth={2}
-                />
-                <h4 className="font-heading mt-1.5 text-sm font-bold text-[#0A192F]">
-                  {t('Direct HOD & Warden Routing')}
-                </h4>
-                <p className="font-sans mt-0.5 text-xs leading-snug font-medium text-slate-500">
+            {/* Compact 2-Column Feature Cards */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="rounded-xl border border-slate-200/90 bg-white/85 p-2.5 shadow-2xs backdrop-blur-xs">
+                <div className="flex items-center gap-1.5">
+                  <Shuffle
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0 text-[#2563EB]"
+                    strokeWidth={2}
+                  />
+                  <h4 className="font-heading text-xs font-bold text-[#0A192F] sm:text-sm">
+                    {t('Direct HOD & Warden Routing')}
+                  </h4>
+                </div>
+                <p className="font-sans mt-1 line-clamp-2 text-xs leading-snug font-medium text-slate-500">
                   {t(
                     'Concerns routed instantly to departmental heads and hostel wardens.'
                   )}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/85 bg-white/85 p-3 shadow-2xs backdrop-blur-xs">
-                <ShieldCheck
-                  aria-hidden="true"
-                  className="h-4 w-4 text-[#2563EB]"
-                  strokeWidth={2}
-                />
-                <h4 className="font-heading mt-1.5 text-sm font-bold text-[#0A192F]">
-                  {t('Encrypted Student Identity')}
-                </h4>
-                <p className="font-sans mt-0.5 text-xs leading-snug font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200/90 bg-white/85 p-2.5 shadow-2xs backdrop-blur-xs">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0 text-[#2563EB]"
+                    strokeWidth={2}
+                  />
+                  <h4 className="font-heading text-xs font-bold text-[#0A192F] sm:text-sm">
+                    {t('Encrypted Student Identity')}
+                  </h4>
+                </div>
+                <p className="font-sans mt-1 line-clamp-2 text-xs leading-snug font-medium text-slate-500">
                   {t(
                     'Submit issues securely with privacy-first confidentiality.'
                   )}
@@ -222,9 +226,9 @@ export default function AuthSplitLayout({ panelLabel, children }) {
               </div>
             </div>
 
-            {/* Bottom Official Pill */}
+            {/* Compact Bottom Official Pill */}
             <div>
-              <span className="font-sans inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
+              <span className="font-sans inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200/95 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
                 <Check aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
                 {t('Official University Grievance Platform')}
               </span>
@@ -232,12 +236,12 @@ export default function AuthSplitLayout({ panelLabel, children }) {
           </div>
         </section>
 
-        {/* Right Form Panel */}
+        {/* Right Form Panel (Equal Height, Zero Scroll on Desktop) */}
         <section
           aria-label={panelLabel}
-          className="flex flex-col bg-white p-5 sm:p-7 lg:col-span-6 lg:overflow-y-auto lg:px-10 lg:py-6"
+          className="flex min-w-0 flex-col justify-center overflow-hidden bg-white p-5 sm:p-7 lg:col-span-6 lg:h-full lg:px-9 lg:py-5"
         >
-          <div className="mx-auto my-auto w-full max-w-[420px]">{children}</div>
+          <div className="mx-auto w-full max-w-[420px]">{children}</div>
         </section>
       </main>
     </div>
