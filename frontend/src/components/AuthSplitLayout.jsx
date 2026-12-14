@@ -19,7 +19,7 @@ export default function AuthSplitLayout({ panelLabel, children }) {
       <header className="mx-auto mb-2.5 flex w-full max-w-[1180px] shrink-0 items-center justify-between gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-xs backdrop-blur-sm transition-colors hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-sm"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-sm font-semibold text-slate-800 shadow-xs backdrop-blur-sm transition-colors hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           <span>{t('Back to Home')}</span>
@@ -85,7 +85,7 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                 className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
               >
                 <BrandLogo className="h-7 w-auto sm:h-8" />
-                <span className="font-sans text-base font-bold tracking-tight text-[#0A192F] sm:text-lg">
+                <span className="font-heading text-base font-bold tracking-tight text-[#0A192F] sm:text-lg">
                   Campus Care
                 </span>
               </Link>
@@ -96,10 +96,10 @@ export default function AuthSplitLayout({ panelLabel, children }) {
 
             {/* Hero Messaging */}
             <div>
-              <h2 className="font-sans text-2xl leading-[1.12] font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem] lg:text-[1.95rem]">
+              <h2 className="font-heading text-3xl leading-[1.1] font-bold tracking-tight text-[#0A192F] sm:text-4xl lg:text-[2.75rem]">
                 {t('Your Voice Deserves Transparent Action.')}
               </h2>
-              <p className="font-sans mt-1.5 text-xs leading-relaxed font-medium text-slate-600 sm:text-sm">
+              <p className="font-sans mt-1.5 text-sm leading-relaxed font-medium text-slate-600">
                 {t(
                   'One secure platform to report concerns, track updates, and connect with authorities.'
                 )}
@@ -115,7 +115,7 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                 <span className="font-mono tabular-nums text-xs font-semibold text-slate-600">
                   {t('Complaint ID')}: CC-2026-108
                 </span>
-                <span className="font-mono inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                <span className="font-mono inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-2.5 py-0.5 text-xs font-semibold text-white">
                   <span
                     aria-hidden="true"
                     className="h-1.5 w-1.5 rounded-full bg-white"
@@ -124,10 +124,10 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                 </span>
               </div>
 
-              <h3 className="font-sans mt-2 text-sm font-bold text-[#0A192F] sm:text-base">
+              <h3 className="font-heading mt-2 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
                 {t('Lab Equipment Issue')}
               </h3>
-              <p className="font-sans mt-0.5 text-xs font-medium text-slate-500">
+              <p className="font-sans mt-0.5 text-sm font-medium text-slate-500">
                 {t('Physics Lab 3 · workbench power supply failure')}
               </p>
 
@@ -159,7 +159,7 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                         </span>
                       )}
                       <span
-                        className={`font-sans break-words text-[11px] leading-tight ${
+                        className={`font-sans break-words text-xs leading-tight ${
                           step.state === 'active'
                             ? 'font-bold text-[#0A192F]'
                             : step.state === 'done'
@@ -174,7 +174,7 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                 </ol>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 text-[11px]">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 text-xs">
                 <span className="font-sans font-medium text-slate-600">
                   <strong className="font-semibold text-slate-800">
                     {t('Assigned')}:
@@ -195,10 +195,10 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                   className="h-4 w-4 text-[#2563EB]"
                   strokeWidth={2}
                 />
-                <h4 className="font-sans mt-1.5 text-xs font-bold text-[#0A192F]">
+                <h4 className="font-heading mt-1.5 text-sm font-bold text-[#0A192F]">
                   {t('Direct HOD & Warden Routing')}
                 </h4>
-                <p className="font-sans mt-0.5 text-[11px] leading-snug font-medium text-slate-500">
+                <p className="font-sans mt-0.5 text-xs leading-snug font-medium text-slate-500">
                   {t(
                     'Concerns routed instantly to departmental heads and hostel wardens.'
                   )}
@@ -211,10 +211,10 @@ export default function AuthSplitLayout({ panelLabel, children }) {
                   className="h-4 w-4 text-[#2563EB]"
                   strokeWidth={2}
                 />
-                <h4 className="font-sans mt-1.5 text-xs font-bold text-[#0A192F]">
+                <h4 className="font-heading mt-1.5 text-sm font-bold text-[#0A192F]">
                   {t('Encrypted Student Identity')}
                 </h4>
-                <p className="font-sans mt-0.5 text-[11px] leading-snug font-medium text-slate-500">
+                <p className="font-sans mt-0.5 text-xs leading-snug font-medium text-slate-500">
                   {t(
                     'Submit issues securely with privacy-first confidentiality.'
                   )}

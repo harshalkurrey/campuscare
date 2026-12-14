@@ -70,7 +70,7 @@ export default function QuickFilterPills({
           >
             <span>{t(opt.label)}</span>
             <span
-              className={`tabular-nums rounded px-1.5 py-0.5 text-[10px] font-bold ${
+              className={`font-mono tabular-nums rounded px-1.5 py-0.5 text-xs font-bold ${
                 active
                   ? 'bg-white/20 text-white'
                   : isOverdueAlert

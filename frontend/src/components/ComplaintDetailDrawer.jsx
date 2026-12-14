@@ -335,12 +335,12 @@ export default function ComplaintDetailDrawer({
                     />
                     {complaint.isSensitive ? <SensitiveBadge compact /> : null}
                   </div>
-                  <h2 className="font-heading mt-2 text-lg font-bold text-slate-900">
+                  <h2 className="font-heading mt-2 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                     {complaint.title}
                   </h2>
                 </>
               ) : (
-                <h2 className="font-heading text-lg font-bold text-slate-900"><Tx>
+                <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl"><Tx>
                   Complaint Case File
                 </Tx></h2>
               )}
@@ -428,7 +428,7 @@ export default function ComplaintDetailDrawer({
               {activeTab === 'overview' ? (
                 <div className="space-y-5">
                   <div className="rounded-xl border border-slate-200 bg-white p-4">
-                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400"><Tx>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400"><Tx>
                       Grievance Description
                     </Tx></h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-800">
@@ -439,7 +439,7 @@ export default function ComplaintDetailDrawer({
                   {/* Metadata Grid */}
                   <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2">
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Category
                       </Tx></span>
                       <p className="mt-0.5 text-sm font-semibold text-slate-900">
@@ -447,7 +447,7 @@ export default function ComplaintDetailDrawer({
                       </p>
                     </div>
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Department
                       </Tx></span>
                       <p className="mt-0.5 text-sm font-semibold text-slate-900">
@@ -456,7 +456,7 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Tracking Secret
                       </Tx></span>
                       <div className="mt-1 flex items-center gap-2">
@@ -468,7 +468,7 @@ export default function ComplaintDetailDrawer({
                           onClick={() =>
                             handleCopy('secret', complaint.trackingSecret)
                           }
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                         >
                           {copiedKey === 'secret' ? (
                             <>
@@ -486,7 +486,7 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Recovery Key (8-Char)
                       </Tx></span>
                       {complaint.recoveryCode ? (
@@ -499,7 +499,7 @@ export default function ComplaintDetailDrawer({
                             onClick={() =>
                               handleCopy('recovery', complaint.recoveryCode)
                             }
-                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                           >
                             {copiedKey === 'recovery' ? (
                               <>
@@ -522,7 +522,7 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Assigned Handler
                       </Tx></span>
                       <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-slate-900">
@@ -538,7 +538,7 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         SLA Target Deadline
                       </Tx></span>
                       <p className="font-mono tabular-nums mt-0.5 text-xs font-medium text-slate-700">
@@ -549,7 +549,7 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Submitted By
                       </Tx></span>
                       <p className="mt-0.5 text-sm font-semibold text-slate-900">
@@ -564,7 +564,7 @@ export default function ComplaintDetailDrawer({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Tx>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400"><Tx>
                         Filed Timestamp
                       </Tx></span>
                       <p className="font-mono tabular-nums mt-0.5 text-xs font-medium text-slate-700">
@@ -645,7 +645,7 @@ export default function ComplaintDetailDrawer({
                                     alt={att.fileName}
                                     className="h-32 w-full object-cover transition-transform duration-200 group-hover:scale-105"
                                   />
-                                  <span className="absolute right-2 bottom-2 rounded bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white"><Tx>
+                                  <span className="absolute right-2 bottom-2 rounded bg-slate-900/75 px-2 py-0.5 text-xs font-semibold text-white"><Tx>
                                     Preview
                                   </Tx></span>
                                 </button>
@@ -653,7 +653,7 @@ export default function ComplaintDetailDrawer({
                                 <div className="mb-2.5 flex h-20 items-center justify-center rounded-lg border border-slate-200 bg-white text-rose-700">
                                   <div className="flex flex-col items-center gap-1">
                                     <FileText className="h-7 w-7" />
-                                    <span className="text-[10px] font-bold uppercase tracking-wider"><Tx>
+                                    <span className="text-xs font-bold uppercase tracking-wider"><Tx>
                                       PDF Document
                                     </Tx></span>
                                   </div>
@@ -672,7 +672,7 @@ export default function ComplaintDetailDrawer({
                                       {att.fileName}
                                     </span>
                                   </p>
-                                  <p className="font-mono tabular-nums mt-0.5 text-[11px] text-slate-500">
+                                  <p className="font-mono tabular-nums mt-0.5 text-xs text-slate-500">
                                     {formatBytes(att.fileSize)} ·{' '}
                                     {new Date(att.uploadedAt).toLocaleDateString()}
                                   </p>
@@ -713,7 +713,7 @@ export default function ComplaintDetailDrawer({
                           Official Resolution Note
                         </Tx></span>
                         {complaint.resolvedAt ? (
-                          <span className="font-mono tabular-nums text-[11px] font-medium text-emerald-700">
+                          <span className="font-mono tabular-nums text-xs font-medium text-emerald-700">
                             Resolved{' '}
                             {new Date(complaint.resolvedAt).toLocaleDateString()}
                           </span>
@@ -734,7 +734,7 @@ export default function ComplaintDetailDrawer({
                           Student Appeal Filed
                         </Tx></span>
                         {complaint.appealedAt ? (
-                          <span className="font-mono tabular-nums text-[11px] text-orange-700">
+                          <span className="font-mono tabular-nums text-xs text-orange-700">
                             {new Date(complaint.appealedAt).toLocaleString()}
                           </span>
                         ) : null}
@@ -846,7 +846,7 @@ export default function ComplaintDetailDrawer({
                                 <p className="text-xs font-bold text-slate-900">
                                   {log.action}
                                 </p>
-                                <span className="font-mono tabular-nums text-[11px] text-slate-400">
+                                <span className="font-mono tabular-nums text-xs text-slate-400">
                                   {new Date(log.createdAt).toLocaleString()}
                                 </span>
                               </div>
@@ -855,7 +855,7 @@ export default function ComplaintDetailDrawer({
                                 <span className="font-semibold text-slate-800">
                                   {log.actorName}
                                 </span>{' '}
-                                <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                                <span className="font-mono rounded border border-slate-200 bg-white px-1.5 py-0.5 text-xs font-semibold text-slate-600">
                                   {log.actorRole}
                                 </span>
                               </p>
@@ -913,7 +913,7 @@ export default function ComplaintDetailDrawer({
                                 {msg.content}
                               </p>
                               <p
-                                className={`font-mono tabular-nums mt-1.5 text-[10px] ${
+                                className={`font-mono tabular-nums mt-1.5 text-xs ${
                                   isMine ? 'text-slate-300' : 'text-slate-400'
                                 }`}
                               >
@@ -1003,7 +1003,7 @@ export default function ComplaintDetailDrawer({
                               </span>
                               <RoleBadge role={note.senderRole} />
                             </div>
-                            <span className="font-mono tabular-nums text-[11px] text-amber-800">
+                            <span className="font-mono tabular-nums text-xs text-amber-800">
                               {new Date(note.createdAt).toLocaleString()}
                             </span>
                           </div>

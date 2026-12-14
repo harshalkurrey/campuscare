@@ -299,7 +299,7 @@ function WorkbenchStatusPill({ label, tone }) {
 
   return (
     <span
-      className={`font-mono tabular-nums inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${
+      className={`font-mono tabular-nums inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
         styles[tone] || styles.blue
       }`}
     >
@@ -320,14 +320,14 @@ function PortalHeaderIllustration({ id }) {
       <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
         <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] font-semibold text-slate-600">
+            <span className="font-mono text-xs font-semibold text-slate-600">
               CC-2026-108
             </span>
-            <span className="font-mono rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#2563EB]">
+            <span className="font-mono rounded-full bg-[#EFF6FF] px-2 py-0.5 text-xs font-semibold text-[#2563EB]">
               {t('Verified Student')}
             </span>
           </div>
-          <div className="mt-2.5 flex items-center gap-2 text-xs font-medium text-slate-600">
+          <div className="mt-2.5 flex items-center gap-2 text-sm font-medium text-slate-600">
             <Paperclip aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
             <span>{t('Evidence PDF attached')}</span>
           </div>
@@ -340,7 +340,7 @@ function PortalHeaderIllustration({ id }) {
     return (
       <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
         <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
-          <div className="flex items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-mono font-semibold text-[#0A192F]">
               {t('Dept HOD')}
             </span>
@@ -361,10 +361,10 @@ function PortalHeaderIllustration({ id }) {
     <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
       <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[11px] font-semibold text-[#0A192F]">
+          <span className="font-mono text-xs font-semibold text-[#0A192F]">
             {t('SLA Compliance')}
           </span>
-          <span className="font-mono rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+          <span className="font-mono rounded bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
             {t('Audit Active')}
           </span>
         </div>
@@ -408,7 +408,7 @@ export default function LandingPage() {
               className="inline-flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
             >
               <BrandLogo className="h-8 w-auto sm:h-9" />
-              <span className="font-sans text-lg font-bold tracking-tight text-[#0A192F]">
+              <span className="font-heading text-lg font-bold tracking-tight text-[#0A192F]">
                 Campus Care
               </span>
             </Link>
@@ -475,7 +475,7 @@ export default function LandingPage() {
 
               <Link
                 to={primaryCtaPath}
-                className="font-sans inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A192F] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-4 sm:text-sm"
+                className="font-sans inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A192F] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-4"
               >
                 <span>{t('Open Portal')}</span>
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -501,7 +501,7 @@ export default function LandingPage() {
         {/* Secondary Quick-Jump Sub-Bar */}
         <div className="hidden border-b border-slate-200/70 bg-slate-50/80 backdrop-blur-sm md:block">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
               {t('Quick Jump')}
             </span>
             <nav
@@ -577,14 +577,14 @@ export default function LandingPage() {
                 <span>{t('VERIFIED CAMPUS GRIEVANCE SYSTEM')}</span>
               </p>
 
-              <h1 className="font-sans mt-5 text-4xl leading-[1.08] font-bold tracking-tight text-[#0A192F] sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="font-heading mt-5 text-3xl leading-[1.1] font-bold tracking-tight text-[#0A192F] sm:text-4xl lg:text-[2.75rem]">
                 {t('Campus grievances,')}{' '}
                 <span className="text-[#2563EB]">
                   {t('resolved transparently.')}
                 </span>
               </h1>
 
-              <p className="font-sans mt-4 max-w-xl text-base leading-relaxed font-medium text-slate-600 sm:text-lg">
+              <p className="font-sans mt-4 max-w-xl text-sm leading-relaxed font-medium text-slate-600 sm:text-base">
                 {t(
                   'Submit academic, hostel, or facility concerns, track real-time authority updates, and verify closure — all in one secure workspace.'
                 )}
@@ -593,7 +593,7 @@ export default function LandingPage() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   to={primaryCtaPath}
-                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A192F] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base"
+                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A192F] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
                   <span>{t('Raise a Concern')}</span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -602,7 +602,7 @@ export default function LandingPage() {
                 <a
                   href="#workflows"
                   onClick={(e) => handleAnchorClick(e, '#workflows')}
-                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#0A192F] backdrop-blur-sm transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base"
+                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#0A192F] backdrop-blur-sm transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
                   <span>{t('Explore Workflows')}</span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -613,10 +613,10 @@ export default function LandingPage() {
               <dl className="mt-6 grid grid-cols-3 gap-2.5 border-t border-slate-200/80 pt-5 sm:gap-4">
                 {HERO_ARCHITECTURAL_METRICS.map((item) => (
                   <div key={item.key} className="min-w-0">
-                    <dt className="font-mono text-xs font-semibold text-[#0A192F] sm:text-sm">
+                    <dt className="font-heading text-sm font-bold text-[#0A192F] sm:text-base">
                       {item.literal ? item.key : t(item.key)}
                     </dt>
-                    <dd className="font-sans mt-0.5 text-[11px] font-medium text-slate-500 sm:text-xs">
+                    <dd className="font-sans mt-0.5 text-xs font-medium text-slate-500">
                       {t(item.sub)}
                     </dd>
                   </div>
@@ -635,7 +635,7 @@ export default function LandingPage() {
                 <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.10)] backdrop-blur-md sm:p-6">
                   {/* Interactive Scenario Selector Pills */}
                   <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200/80 pb-4">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                       {t('Interactive Workbench')}
                     </span>
                     <div
@@ -676,7 +676,7 @@ export default function LandingPage() {
                         <p className="font-mono tabular-nums text-xs font-semibold text-slate-500">
                           {t('Complaint ID')}: {activeCase.id}
                         </p>
-                        <h2 className="font-sans mt-1 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
+                        <h2 className="font-heading mt-1 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
                           {t(activeCase.title)}
                         </h2>
                       </div>
@@ -688,7 +688,7 @@ export default function LandingPage() {
 
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                           {t('Category')}
                         </p>
                         <p className="font-sans mt-0.5 text-sm font-semibold text-[#0A192F]">
@@ -696,7 +696,7 @@ export default function LandingPage() {
                         </p>
                       </div>
                       <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 px-3.5 py-2.5">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                           {t('Assigned Authority')}
                         </p>
                         <p className="font-sans mt-0.5 text-sm font-semibold text-[#0A192F]">
@@ -707,7 +707,7 @@ export default function LandingPage() {
 
                     {/* 4-Node Cobalt Timeline */}
                     <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 p-3.5">
-                      <p className="font-mono flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                      <p className="font-mono flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
                         <History aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
                         {t('Resolution Progress')}
                       </p>
@@ -747,7 +747,7 @@ export default function LandingPage() {
                                   </span>
                                 )}
                                 <span
-                                  className={`font-sans text-[11px] leading-tight ${
+                                  className={`font-sans text-xs leading-tight ${
                                     active
                                       ? 'font-bold text-[#0A192F]'
                                       : done
@@ -767,11 +767,11 @@ export default function LandingPage() {
                     {/* Official Remark Box */}
                     <div className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/75 px-3.5 py-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0A192F]">
+                        <span className="font-mono flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0A192F]">
                           <MessageSquare aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
                           {t('Official Remark')}
                         </span>
-                        <time className="font-mono tabular-nums text-[11px] font-medium text-slate-600">
+                        <time className="font-mono tabular-nums text-xs font-medium text-slate-600">
                           {t(activeCase.updatedAt)}
                         </time>
                       </div>
@@ -806,10 +806,10 @@ export default function LandingPage() {
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t('SECTION 01 · PORTALS')}
               </p>
-              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+              <h2 className="font-heading mt-2 text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]">
                 {t('Choose Your Portal')}
               </h2>
-              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600">
                 {t(
                   'One accountable workflow tailored for every campus stakeholder role.'
                 )}
@@ -831,12 +831,12 @@ export default function LandingPage() {
                         <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
                           <Icon aria-hidden="true" className="h-4 w-4" />
                         </span>
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                           {t(card.tag)}
                         </span>
                       </div>
 
-                      <h3 className="font-sans mt-3.5 text-lg font-bold tracking-tight text-[#0A192F]">
+                      <h3 className="font-heading mt-3.5 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
                         {t(card.title)}
                       </h3>
                       <p className="font-sans mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">
@@ -847,7 +847,7 @@ export default function LandingPage() {
                         {card.chips.map((chip) => (
                           <span
                             key={chip}
-                            className="font-mono rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600"
+                            className="font-mono rounded-md border border-slate-200/80 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-600"
                           >
                             {t(chip)}
                           </span>
@@ -879,10 +879,10 @@ export default function LandingPage() {
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t('SECTION 02 · WORKFLOW OVERVIEW')}
               </p>
-              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+              <h2 className="font-heading mt-2 text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]">
                 {t('How Campus Care Works in 3 Steps')}
               </h2>
-              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600">
                 {t(
                   'From initial submission to verified closure on record.'
                 )}
@@ -905,7 +905,7 @@ export default function LandingPage() {
                         <Icon aria-hidden="true" className="h-4 w-4" />
                       </span>
                     </div>
-                    <h3 className="font-sans mt-4 text-lg font-bold tracking-tight text-[#0A192F]">
+                    <h3 className="font-heading mt-4 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
                       {t(step.title)}
                     </h3>
                     <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600">
@@ -928,10 +928,10 @@ export default function LandingPage() {
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t('SECTION 03 · FEATURED WORKFLOWS')}
               </p>
-              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+              <h2 className="font-heading mt-2 text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]">
                 {t('Featured Campus Workflows')}
               </h2>
-              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600">
                 {t(
                   'Pre-configured routing pipelines mapped to real university departments.'
                 )}
@@ -952,10 +952,10 @@ export default function LandingPage() {
                         {t(wf.code)}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono tabular-nums text-[11px] font-semibold text-slate-600">
+                        <span className="font-mono tabular-nums text-xs font-semibold text-slate-600">
                           {wf.sampleId}
                         </span>
-                        <span className="font-mono rounded-full border border-blue-200 bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#1D4ED8]">
+                        <span className="font-mono rounded-full border border-blue-200 bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#1D4ED8]">
                           {t(wf.sampleState)}
                         </span>
                       </div>
@@ -966,7 +966,7 @@ export default function LandingPage() {
                         <Icon aria-hidden="true" className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <h3 className="font-sans text-lg font-bold tracking-tight text-[#0A192F]">
+                        <h3 className="font-heading text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
                           {t(wf.title)}
                         </h3>
                         <p className="font-sans mt-1.5 text-sm leading-relaxed text-slate-600">
@@ -991,7 +991,7 @@ export default function LandingPage() {
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t('SECTION 04 · PLATFORM CAPABILITIES')}
               </p>
-              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+              <h2 className="font-heading mt-2 text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]">
                 {t('Built for Students & Administration')}
               </h2>
             </header>
@@ -1007,10 +1007,10 @@ export default function LandingPage() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
                       <Icon aria-hidden="true" className="h-5 w-5" />
                     </span>
-                    <h3 className="font-sans mt-4 text-base font-bold text-[#0A192F]">
+                    <h3 className="font-heading mt-4 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
                       {t(cap.title)}
                     </h3>
-                    <p className="font-sans mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    <p className="font-sans mt-1.5 text-sm leading-relaxed text-slate-600">
                       {t(cap.description)}
                     </p>
                   </article>
@@ -1030,10 +1030,10 @@ export default function LandingPage() {
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t('SECTION 05 · GOVERNANCE')}
               </p>
-              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+              <h2 className="font-heading mt-2 text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]">
                 {t('Role Permissions & Access Matrix')}
               </h2>
-              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="font-sans mt-2 text-sm leading-relaxed text-slate-600">
                 {t(
                   'Strict role-based access enforces privacy, triage responsibility, and institutional accountability.'
                 )}
@@ -1106,7 +1106,7 @@ export default function LandingPage() {
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t('SECTION 06 · FAQ')}
               </p>
-              <h2 className="font-sans mt-2 text-2xl font-bold tracking-tight text-[#0A192F] sm:text-3xl">
+              <h2 className="font-heading mt-2 text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]">
                 {t('Frequently Asked Questions')}
               </h2>
             </header>
@@ -1126,7 +1126,7 @@ export default function LandingPage() {
                         aria-expanded={expanded}
                         aria-controls={answerId}
                         onClick={() => setOpenFaq(expanded ? null : idx)}
-                        className="font-sans flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:text-base"
+                        className="font-sans flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                       >
                         <span>{t(item.question)}</span>
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#2563EB]">
@@ -1161,14 +1161,14 @@ export default function LandingPage() {
                 className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <BrandLogo className="h-9 w-auto brightness-0 invert" />
-                <span className="font-sans text-lg font-bold tracking-tight text-white">
+                <span className="font-heading text-lg font-bold tracking-tight text-white">
                   Campus Care
                 </span>
               </Link>
               <p className="font-sans mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
                 {t('Campus grievances, resolved on record.')}
               </p>
-              <span className="font-mono mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-200">
+              <span className="font-mono mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
                 <Clock3 aria-hidden="true" className="h-3.5 w-3.5 text-blue-400" />
                 {t('Official University Grievance Platform')}
               </span>

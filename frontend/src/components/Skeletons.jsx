@@ -64,10 +64,10 @@ export function EmptyStatePanel({ icon: Icon, title, description, action }) {
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
         {Icon ? <Icon className="h-6 w-6" /> : null}
       </div>
-      <h3 className="font-heading mt-3.5 text-sm font-bold text-slate-900">
+      <h3 className="font-heading mt-3.5 text-lg font-bold tracking-tight text-slate-900">
         {title}
       </h3>
-      <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
+      <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-slate-500">
         {description}
       </p>
       {action ? <div className="mt-4">{action}</div> : null}

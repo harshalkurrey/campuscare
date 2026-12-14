@@ -1,10 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-grotesk: "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-serif: "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "TikTok Sans", "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-heading: "TikTok Sans", "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Noto Sans Devanagari", monospace;
 }
 
@@ -14,18 +13,53 @@
     background-color: #f8fafc;
   }
 
+  html,
+  body,
+  #root,
+  button,
+  input,
+  select,
+  textarea,
+  p,
+  span,
+  a,
+  label,
+  td,
+  th {
+    font-family: "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
+  }
+
   body {
-    font-family: var(--font-sans);
     background-color: transparent;
     color: #0a192f;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, .font-heading {
-    font-family: var(--font-display);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "TikTok Sans", "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
     letter-spacing: -0.02em;
+    font-weight: 700;
   }
+}
+
+.font-heading,
+.font-display {
+  font-family: "TikTok Sans", "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:is(h1, h2, h3, h4, .font-heading, .font-display) > span:not(.font-mono) {
+  font-family: inherit;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", "Noto Sans Devanagari", monospace;
 }
 
 .tabular-nums {
@@ -341,14 +375,10 @@ select.ui-select {
   }
 }
 
-html[lang="hi"] :is(h1, h2, h3, h4, .font-heading) {
-  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+html[lang="hi"] :is(h1, h2, h3, h4, .font-heading, .font-display) {
+  font-family: "TikTok Sans", "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
   letter-spacing: normal;
   line-height: 1.3;
-}
-
-html[lang="hi"] .font-serif {
-  font-family: "Noto Sans Devanagari", "Playfair Display", Georgia, serif;
 }
 
 .dashboard-kpi-strip > .group {
@@ -366,30 +396,6 @@ html[lang="hi"] .font-serif {
 
 .dashboard-shell details > summary::marker {
   color: #2563eb;
-}
-
-.login-split-shell,
-.landing-workbench-shell {
-  --font-sans: var(--font-grotesk);
-  --font-display: var(--font-grotesk);
-  font-family: var(--font-grotesk);
-}
-
-.login-split-shell :is(h1, h2, h3, h4, .font-heading, .font-sans),
-.landing-workbench-shell :is(h1, h2, h3, h4, .font-heading, .font-sans) {
-  font-family: var(--font-grotesk);
-}
-
-html[lang="hi"] .login-split-shell,
-html[lang="hi"] .login-split-shell :is(h1, h2, h3, h4, .font-heading, .font-sans),
-html[lang="hi"] .landing-workbench-shell,
-html[lang="hi"] .landing-workbench-shell :is(h1, h2, h3, h4, .font-heading, .font-sans) {
-  font-family: "Noto Sans Devanagari", "Space Grotesk", system-ui, sans-serif;
-}
-
-.login-split-shell .font-mono,
-.landing-workbench-shell .font-mono {
-  font-family: var(--font-mono);
 }
 
 .auth-shell {

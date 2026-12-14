@@ -461,7 +461,7 @@ export default function StudentDashboard() {
         <div className="space-y-3 border-b border-slate-200 px-5 py-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-heading text-base font-bold text-slate-900">
+              <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                 {t('My Complaints ({count})', { count: filteredComplaints.length })}
               </h2>
             </div>
@@ -549,7 +549,7 @@ export default function StudentDashboard() {
                       <span className="tabular-nums font-mono text-xs font-bold text-slate-900">
                         {c.complaintCode}
                       </span>
-                      <span className="tabular-nums rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                      <span className="tabular-nums rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-700">
                         Secret: {c.trackingSecret}
                       </span>
                     </div>
@@ -564,7 +564,7 @@ export default function StudentDashboard() {
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-bold text-slate-900">
+                      <h3 className="font-heading text-base font-bold tracking-tight text-slate-900">
                         {c.title}
                       </h3>
                       {c.isSensitive ? <SensitiveBadge compact /> : null}
@@ -581,7 +581,7 @@ export default function StudentDashboard() {
                     <PriorityBadge priority={c.priority} />
                     <StatusBadge status={c.status} />
                     {c.attachments?.length > 0 ? (
-                      <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                      <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700">
                         <Paperclip className="h-3 w-3" />
                         {c.attachments.length}
                       </span>
@@ -629,7 +629,7 @@ export default function StudentDashboard() {
             {/* Laptop & Desktop Table */}
             <div className="hidden overflow-x-auto md:block">
               <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <thead className="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="px-5 py-3"><Tx>Code &amp; Keys</Tx></th>
                     <th className="px-5 py-3"><Tx>Complaint</Tx></th>
@@ -649,10 +649,10 @@ export default function StudentDashboard() {
                         <span className="tabular-nums block font-mono text-xs font-bold text-slate-900">
                           {c.complaintCode}
                         </span>
-                        <span className="tabular-nums mt-1 inline-block rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                        <span className="tabular-nums mt-1 inline-block rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-700">
                           Secret: {c.trackingSecret}
                         </span>
-                        <span className="font-mono tabular-nums mt-1.5 block text-[11px] text-slate-400">
+                        <span className="font-mono tabular-nums mt-1.5 block text-xs text-slate-400">
                           {new Date(c.createdAt).toLocaleDateString()}
                         </span>
                       </td>
@@ -670,7 +670,7 @@ export default function StudentDashboard() {
                             </span>
                             {c.isSensitive ? <SensitiveBadge compact /> : null}
                             {c.attachments?.length > 0 ? (
-                              <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                              <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-xs font-semibold text-slate-700">
                                 <Paperclip className="h-3 w-3" />
                                 {c.attachments.length}
                               </span>
@@ -705,7 +705,7 @@ export default function StudentDashboard() {
                       <td className="whitespace-nowrap px-5 py-4">
                         <StatusBadge status={c.status} />
                         {c.assignedTo ? (
-                          <p className="mt-1.5 text-[11px] text-slate-500">
+                          <p className="mt-1.5 text-xs text-slate-500">
                             Handler: {c.assignedTo.name}
                           </p>
                         ) : null}
@@ -767,12 +767,12 @@ export default function StudentDashboard() {
             <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono tabular-nums rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                  <span className="font-mono tabular-nums rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-bold text-[#1D4ED8]">
                     Step {modalStep} of 2
                   </span>
                   <h2
                     id="new-complaint-modal-title"
-                    className="font-heading text-lg font-bold text-slate-900"
+                    className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl"
                   >
                     {modalStep === 1 ? 'File New Grievance' : 'Review & Confirm'}
                   </h2>
@@ -956,7 +956,7 @@ export default function StudentDashboard() {
                             <span className="truncate font-semibold text-slate-900">
                               {file.name}
                             </span>
-                            <span className="tabular-nums shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600">
+                            <span className="tabular-nums shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-600">
                               {formatBytes(file.size)}
                             </span>
                           </div>
@@ -1030,7 +1030,7 @@ export default function StudentDashboard() {
 
                 <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500"><Tx>
                       Submission Summary
                     </Tx></span>
                     <div className="flex items-center gap-2">
@@ -1038,7 +1038,7 @@ export default function StudentDashboard() {
                       {form.isSensitive ? <SensitiveBadge /> : null}
                     </div>
                   </div>
-                  <h3 className="font-heading text-base font-bold text-slate-900">
+                  <h3 className="font-heading text-lg font-bold tracking-tight text-slate-900">
                     {form.title}
                   </h3>
                   <div className="grid grid-cols-2 gap-3 text-xs">
@@ -1064,7 +1064,7 @@ export default function StudentDashboard() {
                         {selectedFiles.map((f, i) => (
                           <span
                             key={`${f.name}-${i}`}
-                            className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-800"
+                            className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-800"
                           >
                             <Paperclip className="h-3 w-3 text-[#1D4ED8]" />
                             {f.name} ({formatBytes(f.size)})

@@ -397,7 +397,7 @@ export default function AdminDashboard() {
       <div className="mt-6 space-y-3 rounded-xl border border-slate-200/90 bg-white/90 px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <h2 className="font-heading text-base font-bold text-slate-900">
+            <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
               {activeView === 'reports'
                 ? `Reports (${filteredComplaints.length})`
                 : `All Complaints (${filteredComplaints.length})`}
@@ -528,7 +528,7 @@ export default function AdminDashboard() {
                             {c.category}
                           </span>
                           {c.attachments?.length > 0 ? (
-                            <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                            <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700">
                               <Paperclip className="h-3 w-3" />
                               {c.attachments.length}
                             </span>
@@ -536,7 +536,7 @@ export default function AdminDashboard() {
                           {c.isSensitive ? <SensitiveBadge compact /> : null}
                         </div>
 
-                        <h3 className="font-heading text-base font-bold text-slate-900">
+                        <h3 className="font-heading text-base font-bold tracking-tight text-slate-900 sm:text-lg">
                           {c.title}
                         </h3>
                         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -582,7 +582,7 @@ export default function AdminDashboard() {
                             <p>{c.student.email}</p>
                           </>
                         ) : null}
-                        <p className="font-mono tabular-nums mt-1 text-[11px] text-slate-400">
+                        <p className="font-mono tabular-nums mt-1 text-xs text-slate-400">
                           Filed {new Date(c.createdAt).toLocaleDateString()}
                         </p>
                       </div>
@@ -596,7 +596,7 @@ export default function AdminDashboard() {
                       <div className="lg:col-span-3">
                         <label
                           htmlFor={`admin-dept-${c.id}`}
-                          className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                          className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                         ><Tx>
                           Department
                         </Tx></label>
@@ -619,7 +619,7 @@ export default function AdminDashboard() {
                       <div className="lg:col-span-4">
                         <label
                           htmlFor={`admin-staff-${c.id}`}
-                          className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                          className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                         ><Tx>
                           Assign Staff / HOD
                         </Tx></label>
@@ -647,7 +647,7 @@ export default function AdminDashboard() {
                       <div className="lg:col-span-2">
                         <label
                           htmlFor={`admin-priority-${c.id}`}
-                          className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                          className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                         ><Tx>
                           Priority
                         </Tx></label>
@@ -670,7 +670,7 @@ export default function AdminDashboard() {
                       <div className="lg:col-span-3">
                         <label
                           htmlFor={`admin-status-${c.id}`}
-                          className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                          className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                         ><Tx>
                           Status
                         </Tx></label>
@@ -693,7 +693,7 @@ export default function AdminDashboard() {
                       <div className="sm:col-span-2 lg:col-span-9 xl:col-span-10">
                         <label
                           htmlFor={`admin-note-${c.id}`}
-                          className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                          className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                         ><Tx>
                           Resolution Note
                         </Tx></label>

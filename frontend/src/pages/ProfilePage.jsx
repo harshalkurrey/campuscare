@@ -76,11 +76,11 @@ export default function ProfilePage() {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-heading break-words text-lg font-bold text-slate-900">
+                <h2 className="font-heading break-words text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                   {user?.name}
                 </h2>
                 {user?.isVerified ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                     <BadgeCheck className="h-3.5 w-3.5" /><Tx>
                     Verified
                   </Tx></span>
@@ -99,7 +99,7 @@ export default function ProfilePage() {
           {error ? (
             <div
               role="alert"
-              className="mt-4 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800"
+              className="mt-4 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-800"
             >
               <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
               <span>{t(error)}</span>
@@ -107,7 +107,7 @@ export default function ProfilePage() {
           ) : null}
 
           {success ? (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>{t(success)}</span>
             </div>
@@ -117,7 +117,7 @@ export default function ProfilePage() {
             <div>
               <label
                 htmlFor="profile-name"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+                className="block text-sm font-semibold text-slate-700"
               ><Tx>
                 Full Name
               </Tx></label>
@@ -138,7 +138,7 @@ export default function ProfilePage() {
               <div>
                 <label
                   htmlFor="profile-dept"
-                  className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+                  className="block text-sm font-semibold text-slate-700"
                 ><Tx>
                   Department
                 </Tx></label>
@@ -160,7 +160,7 @@ export default function ProfilePage() {
               <div>
                 <label
                   htmlFor="profile-phone"
-                  className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+                  className="block text-sm font-semibold text-slate-700"
                 ><Tx>
                   Phone Number
                 </Tx></label>
@@ -181,7 +181,7 @@ export default function ProfilePage() {
             <div>
               <label
                 htmlFor="profile-avatar"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+                className="block text-sm font-semibold text-slate-700"
               ><Tx>
                 Avatar URL (Optional)
               </Tx></label>

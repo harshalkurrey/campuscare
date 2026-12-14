@@ -400,7 +400,7 @@ export default function HodDashboard() {
             <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#1D4ED8]" />
-                <h2 className="font-heading text-sm font-bold text-slate-900"><Tx>
+                <h2 className="font-heading text-base font-bold tracking-tight text-slate-900 sm:text-lg"><Tx>
                   Department Handler Workload
                 </Tx></h2>
               </div>
@@ -411,18 +411,18 @@ export default function HodDashboard() {
                     className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-slate-900">
+                      <p className="truncate text-sm font-bold text-slate-900">
                         {member.name}
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-xs text-slate-500">
                         {member.role} · {member.department || 'Central'}
                       </p>
                     </div>
                     <div className="tabular-nums text-right">
-                      <span className="block text-sm font-bold text-[#1D4ED8]">
+                      <span className="font-heading block text-base font-bold text-[#1D4ED8]">
                         {member.activeCount} active
                       </span>
-                      <span className="text-[10px] text-slate-500">
+                      <span className="text-xs text-slate-500">
                         {member.totalAssigned} total
                       </span>
                     </div>
@@ -436,7 +436,7 @@ export default function HodDashboard() {
             <div className="space-y-3 border-b border-slate-200 px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-heading text-base font-bold text-slate-900">
+                  <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                     Department Grievance Queue ({filteredComplaints.length})
                   </h2>
                 </div>
@@ -517,7 +517,7 @@ export default function HodDashboard() {
                               {c.category}
                             </span>
                             {c.attachments?.length > 0 ? (
-                              <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                              <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700">
                                 <Paperclip className="h-3 w-3" />
                                 {c.attachments.length}
                               </span>
@@ -525,7 +525,7 @@ export default function HodDashboard() {
                             {c.isSensitive ? <SensitiveBadge /> : null}
                           </div>
 
-                          <h3 className="font-heading text-base font-bold text-slate-900">
+                          <h3 className="font-heading text-base font-bold tracking-tight text-slate-900 sm:text-lg">
                             {c.title}
                           </h3>
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-500">
@@ -590,7 +590,7 @@ export default function HodDashboard() {
                           <div className="xl:col-span-5">
                             <label
                               htmlFor={`hod-staff-${c.id}`}
-                              className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                              className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                             ><Tx>
                               Assign Staff
                             </Tx></label>
@@ -618,7 +618,7 @@ export default function HodDashboard() {
                           <div className="xl:col-span-4">
                             <label
                               htmlFor={`hod-status-${c.id}`}
-                              className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                              className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                             ><Tx>
                               Status
                             </Tx></label>

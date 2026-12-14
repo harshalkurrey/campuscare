@@ -367,11 +367,11 @@ export default function DirectorDashboard() {
         <>
           <section className="mt-6 rounded-xl border border-rose-200/80 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="border-b border-rose-100 bg-rose-50/50 px-5 py-4">
-              <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
+              <h2 className="font-heading flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                 <AlertTriangle className="h-4 w-4 text-rose-600" />
                 Priority Executive Review ({executiveQueue.length})
               </h2>
-              <p className="text-xs text-slate-600"><Tx>
+              <p className="text-sm text-slate-600"><Tx>
                 Cases marked ESCALATED or APPEAL_SUBMITTED requiring final
                 decision (REOPENED, RESOLVED, or CLOSED)
               </Tx></p>
@@ -415,7 +415,7 @@ export default function DirectorDashboard() {
                               {c.department}
                             </span>
                             {c.attachments?.length > 0 ? (
-                              <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                              <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700">
                                 <Paperclip className="h-3 w-3" />
                                 {c.attachments.length}
                               </span>
@@ -423,7 +423,7 @@ export default function DirectorDashboard() {
                             {c.isSensitive ? <SensitiveBadge compact /> : null}
                           </div>
 
-                          <h3 className="font-heading text-base font-bold text-slate-900">
+                          <h3 className="font-heading text-base font-bold tracking-tight text-slate-900 sm:text-lg">
                             {c.title}
                           </h3>
                           {c.appealReason ? (
@@ -480,7 +480,7 @@ export default function DirectorDashboard() {
                               <p>{c.student.email}</p>
                             </>
                           ) : null}
-                          <p className="font-mono tabular-nums mt-1 text-[11px] text-slate-400">
+                          <p className="font-mono tabular-nums mt-1 text-xs text-slate-400">
                             Filed {new Date(c.createdAt).toLocaleDateString()}
                           </p>
                         </div>
@@ -494,7 +494,7 @@ export default function DirectorDashboard() {
                         <div className="md:col-span-3">
                           <label
                             htmlFor={`dir-decision-${c.id}`}
-                            className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                            className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                           ><Tx>
                             Final Decision
                           </Tx></label>
@@ -521,7 +521,7 @@ export default function DirectorDashboard() {
                         <div className="md:col-span-7">
                           <label
                             htmlFor={`dir-note-${c.id}`}
-                            className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                            className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                           ><Tx>
                             Director Decision Note
                           </Tx></label>
@@ -579,11 +579,11 @@ export default function DirectorDashboard() {
 
           <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
             <div className="border-b border-slate-200 px-5 py-4">
-              <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
+              <h2 className="font-heading flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                 <BarChart3 className="h-4 w-4 text-[#1D4ED8]" /><Tx>
                 Department Performance Summary
               </Tx></h2>
-              <p className="text-xs text-slate-500"><Tx>
+              <p className="text-sm text-slate-500"><Tx>
                 Resolution throughput and escalation load across campus
                 departments
               </Tx></p>
@@ -591,7 +591,7 @@ export default function DirectorDashboard() {
 
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <thead className="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="px-5 py-3"><Tx>Department</Tx></th>
                     <th className="px-5 py-3"><Tx>Total Cases</Tx></th>
@@ -612,16 +612,16 @@ export default function DirectorDashboard() {
                         <td className="px-5 py-3.5 font-semibold text-slate-900">
                           {row.department}
                         </td>
-                        <td className="tabular-nums px-5 py-3.5 text-slate-700">
+                        <td className="font-heading tabular-nums px-5 py-3.5 font-bold text-slate-700">
                           {row.total}
                         </td>
-                        <td className="tabular-nums px-5 py-3.5 font-medium text-[#1D4ED8]">
+                        <td className="font-heading tabular-nums px-5 py-3.5 font-bold text-[#1D4ED8]">
                           {row.active}
                         </td>
-                        <td className="tabular-nums px-5 py-3.5 font-semibold text-rose-700">
+                        <td className="font-heading tabular-nums px-5 py-3.5 font-bold text-rose-700">
                           {row.escalatedOrAppeal}
                         </td>
-                        <td className="tabular-nums px-5 py-3.5 font-medium text-emerald-700">
+                        <td className="font-heading tabular-nums px-5 py-3.5 font-bold text-emerald-700">
                           {row.resolved}
                         </td>
                         <td className="px-5 py-3.5">
@@ -649,7 +649,7 @@ export default function DirectorDashboard() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ClipboardList className="h-4 w-4 text-slate-700" />
-                <h2 className="font-heading text-base font-bold text-slate-900">
+                <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                   All Campus Cases ({filteredAllComplaints.length})
                 </h2>
               </div>

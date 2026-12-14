@@ -23,13 +23,13 @@ export default function AuthShell({ badge, title, subtitle, children }) {
           </Link>
           <section aria-labelledby="auth-title" className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_20px_45px_-15px_rgba(10,25,47,0.07)] backdrop-blur-md sm:p-8">
             <div className="mb-6 text-center">
-              <span className="font-mono inline-flex items-center rounded-full border border-blue-100 bg-[#EFF6FF] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">{t(badge)}</span>
+              <span className="font-mono inline-flex items-center rounded-full border border-blue-100 bg-[#EFF6FF] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">{t(badge)}</span>
               <h1 id="auth-title" className="mt-4 font-heading text-[1.65rem] font-bold leading-tight tracking-[-0.045em] text-[#0A192F]">{t(title)}</h1>
               <p className="mt-2 text-sm leading-5 text-[#475569]">{t(subtitle)}</p>
             </div>
             {children}
           </section>
-          <div className="font-mono mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] font-medium text-[#64748B] sm:gap-x-2.5">
+          <div className="font-mono mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium text-[#64748B] sm:gap-x-2.5">
             <span className="inline-flex items-center gap-1"><LockKeyhole aria-hidden="true" className="h-3 w-3" />{t('OTP-Verified Access')}</span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1"><ShieldCheck aria-hidden="true" className="h-3 w-3" />{t('Encrypted Session')}</span>

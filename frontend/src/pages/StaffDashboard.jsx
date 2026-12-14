@@ -266,7 +266,7 @@ export default function StaffDashboard() {
         <div className="space-y-3 border-b border-slate-200 px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-heading text-base font-bold text-slate-900">
+              <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                 Assigned Cases ({filteredComplaints.length})
               </h2>
             </div>
@@ -350,14 +350,14 @@ export default function StaffDashboard() {
                           {c.department}
                         </span>
                         {c.attachments?.length > 0 ? (
-                          <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                          <span className="tabular-nums inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700">
                             <Paperclip className="h-3 w-3" />
                             {c.attachments.length}
                           </span>
                         ) : null}
                         {c.isSensitive ? <SensitiveBadge compact /> : null}
                       </div>
-                      <h3 className="font-heading text-base font-bold text-slate-900">
+                      <h3 className="font-heading text-base font-bold tracking-tight text-slate-900 sm:text-lg">
                         {c.title}
                       </h3>
                       <p className="text-xs font-medium text-[#1D4ED8]">
@@ -379,7 +379,7 @@ export default function StaffDashboard() {
                           <p>{c.student?.email}</p>
                         </>
                       )}
-                      <p className="font-mono tabular-nums mt-1 text-[11px] text-slate-400">
+                      <p className="font-mono tabular-nums mt-1 text-xs text-slate-400">
                         Filed {new Date(c.createdAt).toLocaleDateString()}
                       </p>
                     </div>
@@ -426,7 +426,7 @@ export default function StaffDashboard() {
                     <div className="md:col-span-4 xl:col-span-3">
                       <label
                         htmlFor={`staff-status-${c.id}`}
-                        className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                        className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                       ><Tx>
                         Quick Status
                       </Tx></label>
@@ -454,7 +454,7 @@ export default function StaffDashboard() {
                     <div className="md:col-span-5 xl:col-span-7">
                       <label
                         htmlFor={`staff-note-${c.id}`}
-                        className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                        className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
                       ><Tx>
                         Resolution Note
                       </Tx></label>

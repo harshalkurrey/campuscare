@@ -113,7 +113,7 @@ export default function NotificationBell({ onSelectComplaintCode }) {
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 ? (
-          <span className="tabular-nums absolute -top-1.5 -right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#1D4ED8] px-1 text-[10px] font-bold text-white ring-2 ring-white">
+          <span className="font-mono tabular-nums absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1D4ED8] px-1 text-xs font-bold text-white ring-2 ring-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         ) : null}
@@ -123,10 +123,10 @@ export default function NotificationBell({ onSelectComplaintCode }) {
         <div className="animate-modal-in fixed right-3 left-3 top-16 z-50 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg sm:absolute sm:top-11 sm:right-0 sm:left-auto sm:w-96">
           <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/70 px-4 py-3">
             <div>
-              <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>
+              <h3 className="font-heading text-base font-bold tracking-tight text-slate-900"><Tx>
                 Notification Center
               </Tx></h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 {unreadCount > 0
                   ? t('{count} unread updates', { count: unreadCount })
                   : t('All notifications read')}
@@ -137,7 +137,7 @@ export default function NotificationBell({ onSelectComplaintCode }) {
                 type="button"
                 onClick={handleMarkAllRead}
                 disabled={markingAll}
-                className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8] transition-colors hover:bg-blue-100 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-blue-100 disabled:opacity-50"
               >
                 {markingAll ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -158,10 +158,10 @@ export default function NotificationBell({ onSelectComplaintCode }) {
             ) : notifications.length === 0 ? (
               <div className="px-6 py-12 text-center">
                 <BellOff className="mx-auto h-7 w-7 text-slate-300" />
-                <p className="mt-2 text-xs font-semibold text-slate-700"><Tx>
+                <p className="mt-2 text-sm font-semibold text-slate-700"><Tx>
                   No notifications yet
                 </Tx></p>
-                <p className="mt-0.5 text-[11px] text-slate-500"><Tx>
+                <p className="mt-0.5 text-xs text-slate-500"><Tx>
                   Updates on assignments, replies, and SLA alerts appear here.
                 </Tx></p>
               </div>
@@ -182,19 +182,19 @@ export default function NotificationBell({ onSelectComplaintCode }) {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-xs font-bold text-slate-900">
+                      <p className="truncate text-sm font-bold text-slate-900">
                         {item.title}
                       </p>
                       {item.complaintCode ? (
-                        <span className="tabular-nums shrink-0 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+                        <span className="tabular-nums shrink-0 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-700">
                           {item.complaintCode}
                         </span>
                       ) : null}
                     </div>
-                    <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
                       {item.message}
                     </p>
-                    <p className="font-mono tabular-nums mt-1 text-[10px] text-slate-400">
+                    <p className="font-mono tabular-nums mt-1 text-xs text-slate-400">
                       {new Date(item.createdAt).toLocaleString()}
                     </p>
                   </div>

@@ -88,7 +88,7 @@ export default function DashboardLayout({
         to={item.to}
         onClick={() => setSidebarOpen(false)}
         className={({ isActive }) =>
-          `group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
+          `group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
             isActive
               ? 'bg-[#EFF6FF] text-[#2563EB]'
               : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0A192F]'
@@ -134,13 +134,13 @@ export default function DashboardLayout({
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-        <p className="font-mono px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]"><Tx>
+        <p className="font-mono px-3 pb-1.5 text-xs font-semibold uppercase tracking-wider text-[#64748B]"><Tx>
           Workspace
         </Tx></p>
         {roleNavItems.map(renderNavLink)}
 
         <div className="pt-5">
-          <p className="font-mono px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+          <p className="font-mono px-3 pb-1.5 text-xs font-semibold uppercase tracking-wider text-[#64748B]">
           {t('Account & Policy')}
           </p>
           {renderNavLink({
@@ -156,7 +156,7 @@ export default function DashboardLayout({
           <Link
             to="/"
             onClick={() => setSidebarOpen(false)}
-            className="group flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
+            className="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
           >
             <Home className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#0A192F]" /><Tx>
             Public Home
@@ -178,22 +178,22 @@ export default function DashboardLayout({
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-[#0A192F]">
+            <p className="truncate text-sm font-semibold text-[#0A192F]">
               {user?.name}
             </p>
-            <p className="truncate text-[11px] text-[#64748B]">{user?.email}</p>
+            <p className="truncate text-xs text-[#64748B]">{user?.email}</p>
           </div>
         </div>
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <RoleBadge role={user?.role} />
-          <span className="font-mono rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]">
+          <span className="font-mono rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-xs font-medium text-[#475569]">
             {t(user?.department || 'Central')}
           </span>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-semibold text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
         >
           <LogOut className="h-3.5 w-3.5" />{t('Sign Out')}
         </button>
@@ -242,7 +242,7 @@ export default function DashboardLayout({
                 <BrandLogo className="h-8 w-auto" />
               </Link>
               <div className="hidden min-w-0 flex-1 sm:block">
-                <h1 className="font-heading break-words text-base font-bold leading-tight text-[#0A192F] sm:text-lg">
+                <h1 className="font-heading break-words text-lg font-bold leading-tight tracking-tight text-[#0A192F] sm:text-xl">
                   {pageTitle}
                 </h1>
               </div>
@@ -260,14 +260,14 @@ export default function DashboardLayout({
                 className="flex items-center gap-1.5 rounded-lg transition-colors hover:bg-[#F8FAFC] sm:gap-2.5 sm:border sm:border-slate-200/90 sm:bg-white/90 sm:px-2.5 sm:py-1.5"
               >
                 <div className="hidden text-right lg:block">
-                  <p className="text-xs font-semibold text-[#0A192F]">
+                  <p className="text-sm font-semibold text-[#0A192F]">
                     {user?.name}
                   </p>
-                  <p className="text-[11px] text-[#64748B]">
+                  <p className="text-xs text-[#64748B]">
                     {t(user?.department || 'Central')}
                   </p>
                 </div>
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px] font-bold text-[#2563EB] sm:hidden">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#2563EB] sm:hidden">
                   {initials}
                 </div>
                 <span className="hidden sm:inline-flex"><RoleBadge role={user?.role} /></span>
@@ -275,7 +275,7 @@ export default function DashboardLayout({
             </div>
 
             <div className="order-2 w-full min-w-0 sm:hidden">
-              <h1 className="font-heading break-words text-base font-bold leading-tight text-[#0A192F]">
+              <h1 className="font-heading break-words text-lg font-bold leading-tight tracking-tight text-[#0A192F]">
                 {pageTitle}
               </h1>
             </div>

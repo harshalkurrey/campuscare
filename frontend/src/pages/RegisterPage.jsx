@@ -279,11 +279,11 @@ export default function RegisterPage() {
       <header className="text-center">
         <h1
           id="register-title"
-          className="font-sans text-2xl font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]"
+          className="font-heading text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]"
         >
           {t('Create your account')}
         </h1>
-        <p className="font-sans mt-1 text-xs font-medium text-slate-500 sm:text-sm">
+        <p className="font-sans mt-1 text-sm font-medium text-slate-500">
           {t('Verify your email to get started.')}
         </p>
       </header>
@@ -317,7 +317,7 @@ export default function RegisterPage() {
         <div>
           <label
             htmlFor="reg-email"
-            className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+            className="font-sans block text-sm font-semibold text-slate-800"
           >
             <Tx>Email address</Tx>
           </label>
@@ -356,7 +356,7 @@ export default function RegisterPage() {
                     sendingOtp ||
                     verifyingOtp)
               }
-              className="font-sans inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+              className="font-sans inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
             >
               {emailIsVerified ? (
                 t('Change')
@@ -380,7 +380,7 @@ export default function RegisterPage() {
             </button>
           </div>
           {email.trim() && !emailValidation.valid ? (
-            <p className="mt-1 text-[11px] font-medium text-rose-600">
+            <p className="mt-1 text-xs font-medium text-rose-600">
               {t(emailValidation.reason)}
             </p>
           ) : null}
@@ -394,7 +394,7 @@ export default function RegisterPage() {
                 : 'border-slate-200 bg-[#F8FAFC]'
             }`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span
                 role="status"
                 className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-slate-700"
@@ -411,12 +411,12 @@ export default function RegisterPage() {
                 </span>
               </span>
               {devOtpHint ? (
-                <span className="font-mono text-[10px] text-amber-800">
+                <span className="font-mono text-xs text-amber-800">
                   <Tx>Local Dev OTP: </Tx>
                   <strong className="font-bold">{devOtpHint}</strong>
                 </span>
               ) : !emailIsVerified ? (
-                <span className="font-mono tabular-nums text-[10px] font-medium text-slate-500">
+                <span className="font-mono tabular-nums text-xs font-medium text-slate-500">
                   <Tx>Valid for 5 min</Tx>
                 </span>
               ) : null}
@@ -453,7 +453,7 @@ export default function RegisterPage() {
                   type="button"
                   onClick={handleVerifyOtp}
                   disabled={!/^\d{6}$/.test(otp) || verifyingOtp || submitting}
-                  className="font-sans inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                  className="font-sans inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[#0A192F] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                 >
                   {verifyingOtp ? (
                     <>
@@ -470,7 +470,7 @@ export default function RegisterPage() {
               )}
               {!emailIsVerified ? (
                 resendSeconds > 0 ? (
-                  <span className="font-mono tabular-nums shrink-0 text-[10px] font-medium text-slate-500">
+                  <span className="font-mono tabular-nums shrink-0 text-xs font-medium text-slate-500">
                     {t('Resend in {count}s', { count: resendSeconds })}
                   </span>
                 ) : (
@@ -480,7 +480,7 @@ export default function RegisterPage() {
                     disabled={
                       sendingOtp || submitting || !emailValidation.valid
                     }
-                    className="font-sans inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#2563EB] hover:underline disabled:cursor-not-allowed disabled:text-slate-400"
+                    className="font-sans inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline disabled:cursor-not-allowed disabled:text-slate-400"
                   >
                     <RefreshCw aria-hidden="true" className="h-3 w-3" />
                     <Tx>Resend OTP</Tx>
@@ -495,7 +495,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="reg-name"
-              className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+              className="font-sans block text-sm font-semibold text-slate-800"
             >
               <Tx>Full name</Tx>
             </label>
@@ -522,7 +522,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="reg-dept"
-              className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+              className="font-sans block text-sm font-semibold text-slate-800"
             >
               <Tx>Department / cohort</Tx>
             </label>
@@ -554,7 +554,7 @@ export default function RegisterPage() {
         <div>
           <label
             htmlFor="reg-password"
-            className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+            className="font-sans block text-sm font-semibold text-slate-800"
           >
             <Tx>Password</Tx>
           </label>
@@ -610,7 +610,7 @@ export default function RegisterPage() {
         </button>
       </form>
 
-      <p className="font-sans mt-3.5 border-t border-slate-200/80 pt-3 text-center text-xs font-medium text-slate-500 sm:text-sm">
+      <p className="font-sans mt-3.5 border-t border-slate-200/80 pt-3 text-center text-sm font-medium text-slate-500">
         {t('Already registered?')}{' '}
         <Link
           to="/login"

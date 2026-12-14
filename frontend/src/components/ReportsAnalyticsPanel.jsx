@@ -152,7 +152,7 @@ export default function ReportsAnalyticsPanel({
     <section className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white/90 px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
         <div>
-          <h2 className="font-heading flex items-center gap-2 text-base font-bold text-slate-900">
+          <h2 className="font-heading flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
             <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
             {t(title)}
           </h2>
@@ -162,7 +162,7 @@ export default function ReportsAnalyticsPanel({
           type="button"
           disabled={complaints.length === 0}
           onClick={() => exportComplaintsToCsv(complaints, filenamePrefix)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
           {t('Export CSV Report ({count})', { count: complaints.length })}
@@ -172,7 +172,7 @@ export default function ReportsAnalyticsPanel({
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Resolution Rate
             </Tx></span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -193,7 +193,7 @@ export default function ReportsAnalyticsPanel({
 
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500"><Tx>
               Avg. Resolution Time
             </Tx></span>
             <Clock className="h-4 w-4 text-[#1D4ED8]" />
@@ -208,7 +208,7 @@ export default function ReportsAnalyticsPanel({
 
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Tx>
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500"><Tx>
               SLA Compliance (On-Time vs Overdue)
             </Tx></span>
             {analytics.overdueCount > 0 ? (
@@ -241,7 +241,7 @@ export default function ReportsAnalyticsPanel({
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
             <Layers className="h-4 w-4 text-[#1D4ED8]" />
-            <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>
+            <h3 className="font-heading text-lg font-bold tracking-tight text-slate-900"><Tx>
               Department-Wise Breakdown
             </Tx></h3>
           </div>
@@ -277,7 +277,7 @@ export default function ReportsAnalyticsPanel({
         <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
             <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
-            <h3 className="font-heading text-sm font-bold text-slate-900"><Tx>
+            <h3 className="font-heading text-lg font-bold tracking-tight text-slate-900"><Tx>
               Category Distribution
             </Tx></h3>
           </div>

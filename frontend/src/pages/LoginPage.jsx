@@ -60,11 +60,11 @@ export default function LoginPage() {
       <header className="text-center">
         <h1
           id="login-title"
-          className="font-sans text-2xl font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]"
+          className="font-heading text-2xl leading-tight font-bold tracking-tight text-[#0A192F] sm:text-[1.75rem]"
         >
           {t('Sign in to your account')}
         </h1>
-        <p className="font-sans mt-1 text-xs font-medium text-slate-500 sm:text-sm">
+        <p className="font-sans mt-1 text-sm font-medium text-slate-500">
           {t('Enter your credentials to access your Campus Care portal')}
         </p>
       </header>
@@ -98,7 +98,7 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="login-email"
-            className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+            className="font-sans block text-sm font-semibold text-slate-800"
           >
             {t('Email address')}
           </label>
@@ -123,7 +123,7 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="login-password"
-            className="font-sans block text-xs font-semibold text-slate-800 sm:text-sm"
+            className="font-sans block text-sm font-semibold text-slate-800"
           >
             {t('Password')}
           </label>
@@ -173,7 +173,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p className="font-sans mt-4 border-t border-slate-200/80 pt-3.5 text-center text-xs font-medium text-slate-500 sm:text-sm">
+      <p className="font-sans mt-4 border-t border-slate-200/80 pt-3.5 text-center text-sm font-medium text-slate-500">
         {t('New to Campus Care?')}{' '}
         <Link
           to="/register"

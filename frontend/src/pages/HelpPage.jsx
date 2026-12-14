@@ -68,10 +68,10 @@ export default function HelpPage() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F172A] text-white">
               <CheckCircle2 className="h-4 w-4 text-blue-600" />
             </div>
-            <h2 className="font-heading mt-3 text-sm font-bold text-slate-900"><Tx>
+            <h2 className="font-heading mt-3 text-base font-bold tracking-tight text-slate-900 sm:text-lg"><Tx>
               Verified Identity Policy
             </Tx></h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600"><Tx>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600"><Tx>
               All complaints require a verified Campus Care account (Email/Password
               or Google Sign-In). Anonymous guest submissions are disabled to
               preserve accountability.
@@ -82,10 +82,10 @@ export default function HelpPage() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700">
               <Lock className="h-4 w-4" />
             </div>
-            <h2 className="font-heading mt-3 text-sm font-bold text-slate-900"><Tx>
+            <h2 className="font-heading mt-3 text-base font-bold tracking-tight text-slate-900 sm:text-lg"><Tx>
               Sensitive Privacy Shield
             </Tx></h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
               {t("When a complaint is marked Sensitive, the student's name, email, and ID are hidden from HOD and Staff. Admin and Director can still view them.")}
             </p>
           </div>
@@ -94,10 +94,10 @@ export default function HelpPage() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-700">
               <RotateCcw className="h-4 w-4" />
             </div>
-            <h2 className="font-heading mt-3 text-sm font-bold text-slate-900">
+            <h2 className="font-heading mt-3 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
               <Tx>14-Day Appeal Window</Tx>
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
               {t('Students have 14 days after a complaint reaches {status} status to submit a formal appeal. Admin, HOD, and the Director are notified for review.', { status: 'RESOLVED' })}
             </p>
           </div>
@@ -107,7 +107,7 @@ export default function HelpPage() {
         <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-[#1D4ED8]" />
-            <h2 className="font-heading text-base font-bold text-slate-900"><Tx>
+            <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl"><Tx>
               Priority SLA Deadlines
             </Tx></h2>
           </div>
@@ -117,10 +117,10 @@ export default function HelpPage() {
                 key={row.priority}
                 className={`rounded-xl border p-3.5 ${row.tone}`}
               >
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider">
                   {t(row.priority)}
                 </span>
-                <p className="font-heading tabular-nums mt-1 text-lg font-bold">
+                <p className="font-heading tabular-nums mt-1 text-xl font-bold">
                   {t(row.target)}
                 </p>
               </div>
@@ -132,7 +132,7 @@ export default function HelpPage() {
         <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <HelpCircle className="h-4 w-4 text-[#1D4ED8]" />
-            <h2 className="font-heading text-base font-bold text-slate-900">
+            <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
               <Tx>12 Complaint Lifecycle Statuses</Tx>
             </h2>
           </div>
@@ -143,7 +143,7 @@ export default function HelpPage() {
                 className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-3.5"
               >
                 <StatusBadge status={status} />
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {t(STATUS_DESCRIPTIONS[status])}
                 </p>
               </div>
@@ -155,7 +155,7 @@ export default function HelpPage() {
         <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-[#1D4ED8]" />
-            <h2 className="font-heading text-base font-bold text-slate-900"><Tx>
+            <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl"><Tx>
               Role Responsibilities
             </Tx></h2>
           </div>
@@ -166,14 +166,14 @@ export default function HelpPage() {
                 className="rounded-lg border border-slate-200/90 bg-white/90 p-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-900">
+                  <h3 className="font-heading text-base font-bold tracking-tight text-slate-900">
                     {t(item.title)}
-                  </span>
-                  <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+                  </h3>
+                  <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
                     {item.role}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                   {t(item.summary)}
                 </p>
               </div>
@@ -185,7 +185,7 @@ export default function HelpPage() {
         <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            <h2 className="font-heading text-base font-bold text-slate-900">
+            <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
               {t('Supported Categories ({count})', { count: COMPLAINT_CATEGORIES.length })}
             </h2>
           </div>
