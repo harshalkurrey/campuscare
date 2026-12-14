@@ -746,7 +746,9 @@ const hi = {
   "SLA Timers": "SLA टाइमर",
   "Campus Analytics": "कैंपस विश्लेषण",
   "CSV Exports": "CSV रिपोर्ट",
-  "Final Closure": "अंतिम निपटान"
+  "Final Closure": "अंतिम निपटान",
+  "Campus grievances, resolved on record with transparent authority routing.": "कैंपस की शिकायतें, पारदर्शी अधिकारी आवंटन के साथ रिकॉर्ड पर हल।",
+  "Back to top": "ऊपर जाएँ"
 };
 
 export default hi;

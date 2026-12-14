@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUp,
   Building2,
   Check,
-  Clock3,
   FileCheck2,
   GraduationCap,
   History,
@@ -394,6 +394,13 @@ export default function LandingPage() {
     event.preventDefault();
     setMobileMenuOpen(false);
     smoothScrollTo(href);
+  };
+
+  const handleBackToTop = () => {
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
 
   return (
@@ -1154,85 +1161,142 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* Multi-Column Deep Navy Footer */}
-      <footer className="bg-[#0A192F] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-            <div className="md:col-span-5">
+      {/* Compact Soft Ice-Blue Footer */}
+      <footer className="relative z-10 w-full border-t-[1.5px] border-slate-300/90 bg-gradient-to-br from-[#EEF5FF]/95 via-[#F5F9FF]/95 to-[#E1EDFF]/90 text-[#0A192F] backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            {/* Left Brand Column */}
+            <div className="flex flex-col justify-between gap-3 lg:col-span-5">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                onClick={handleBackToTop}
+                className="inline-flex w-fit items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
               >
-                <BrandLogo className="h-9 w-auto brightness-0 invert" />
-                <span className="font-heading text-lg font-bold tracking-tight text-white">
+                <BrandLogo className="h-8 w-auto" />
+                <span className="font-heading text-lg font-bold tracking-tight text-[#0A192F]">
                   Campus Care
                 </span>
               </Link>
-              <p className="font-sans mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
-                {t('Campus grievances, resolved on record.')}
+              <p className="font-sans max-w-sm text-sm font-medium leading-relaxed text-slate-600">
+                {t(
+                  'Campus grievances, resolved on record with transparent authority routing.'
+                )}
               </p>
-              <span className="font-mono mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
-                <Clock3 aria-hidden="true" className="h-3.5 w-3.5 text-blue-400" />
-                {t('Official University Grievance Platform')}
+              <span className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-300/90 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-800">
+                <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                <span>{t('Official University Grievance Platform')}</span>
               </span>
             </div>
 
-            <div className="md:col-span-4">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
-                {t('Platform')}
-              </p>
-              <ul className="mt-3 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm font-medium text-slate-200">
-                {QUICK_JUMP_PILLS.map(({ href, label }) => (
-                  <li key={href}>
-                    <a
-                      href={href}
-                      onClick={(e) => handleAnchorClick(e, href)}
-                      className="transition-colors hover:text-white"
-                    >
-                      {t(label)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* Right-Side Aligned Link Columns */}
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-7 lg:justify-items-end lg:pl-16">
+              <div className="min-w-0">
+                <p className="font-mono mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  {t('Platform')}
+                </p>
+                <ul className="space-y-2 text-sm font-semibold text-slate-700">
+                  {PRIMARY_NAV.map(({ href, label }) => (
+                    <li key={href}>
+                      <a
+                        href={href}
+                        onClick={(e) => handleAnchorClick(e, href)}
+                        className="transition-colors hover:text-[#2563EB]"
+                      >
+                        {t(label)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            <div className="md:col-span-3">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
-                {t('Portals & Access')}
-              </p>
-              <ul className="mt-3 space-y-2.5 text-sm font-medium text-slate-200">
-                <li>
-                  <Link
-                    to="/login"
-                    className="transition-colors hover:text-white"
-                  >
-                    {t('Sign In')}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/register"
-                    className="transition-colors hover:text-white"
-                  >
-                    {t('Student Register')}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to={portalPath}
-                    className="inline-flex items-center gap-1 text-blue-300 transition-colors hover:text-blue-200"
-                  >
-                    <span>{t('Open Portal')}</span>
-                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                  </Link>
-                </li>
-              </ul>
+              <div className="min-w-0">
+                <p className="font-mono mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  {t('Portals & Access')}
+                </p>
+                <ul className="space-y-2 text-sm font-semibold text-slate-700">
+                  <li>
+                    <Link
+                      to="/login"
+                      className="transition-colors hover:text-[#2563EB]"
+                    >
+                      {t('Sign In')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/register"
+                      className="transition-colors hover:text-[#2563EB]"
+                    >
+                      {t('Student Register')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to={primaryCtaPath}
+                      className="inline-flex items-center gap-1 text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
+                    >
+                      <span>{t('Open Portal')}</span>
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div className="font-mono tabular-nums mt-10 border-t border-white/15 pt-5 text-xs text-slate-400">
-            &copy; {new Date().getFullYear()} Campus Care.{' '}
-            {t('All rights reserved.')}
+        {/* Bottom Utility Bar */}
+        <div className="border-t border-slate-300/80 bg-white/55">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-3.5 text-xs sm:flex-row sm:px-6 lg:px-8">
+            <p className="font-mono tabular-nums text-center font-medium text-slate-600 sm:text-left">
+              &copy; {new Date().getFullYear()} Campus Care.{' '}
+              {t('All rights reserved.')}
+            </p>
+
+            <div className="flex items-center gap-4">
+              <div
+                role="group"
+                aria-label={t('Language')}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border-[1.5px] border-slate-300/90 bg-white/95 px-2 py-0.5 text-xs font-semibold"
+              >
+                <button
+                  type="button"
+                  aria-pressed={lang === 'en'}
+                  onClick={() => setLang('en')}
+                  className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                    lang === 'en'
+                      ? 'bg-[#EFF6FF] text-[#2563EB]'
+                      : 'text-[#64748B] hover:text-[#0A192F]'
+                  }`}
+                >
+                  EN
+                </button>
+                <span aria-hidden="true" className="text-slate-300">
+                  |
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={lang === 'hi'}
+                  onClick={() => setLang('hi')}
+                  className={`rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                    lang === 'hi'
+                      ? 'bg-[#EFF6FF] text-[#2563EB]'
+                      : 'text-[#64748B] hover:text-[#0A192F]'
+                  }`}
+                >
+                  &#2361;&#2367;&#2306;
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleBackToTop}
+                className="inline-flex items-center gap-1 font-semibold text-slate-700 transition-colors hover:text-[#2563EB] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+              >
+                <span>{t('Back to top')}</span>
+                <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </footer>

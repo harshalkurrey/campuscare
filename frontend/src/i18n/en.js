@@ -770,7 +770,9 @@ const en = {
   "SLA Timers": "SLA Timers",
   "Campus Analytics": "Campus Analytics",
   "CSV Exports": "CSV Exports",
-  "Final Closure": "Final Closure"
+  "Final Closure": "Final Closure",
+  "Campus grievances, resolved on record with transparent authority routing.": "Campus grievances, resolved on record with transparent authority routing.",
+  "Back to top": "Back to top"
 };
 
 export default en;
