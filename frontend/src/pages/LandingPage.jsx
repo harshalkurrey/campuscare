@@ -398,135 +398,111 @@ export default function LandingPage() {
 
   return (
     <div className="landing-workbench-shell min-h-screen overflow-x-clip bg-transparent text-[#0A192F]">
-      {/* Dual-Tier Sticky Glass Navigation */}
-      <header className="sticky top-0 z-40">
-        <div className="border-b-[1.5px] border-slate-300/90 bg-white/90 backdrop-blur-md">
-          <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-            <Link
-              to="/"
-              aria-label={t('Campus Care home')}
-              className="inline-flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
-            >
-              <BrandLogo className="h-8 w-auto sm:h-9" />
-              <span className="font-heading text-lg font-bold tracking-tight text-[#0A192F]">
-                Campus Care
-              </span>
-            </Link>
+      {/* Sticky Single-Row Glass Navigation */}
+      <header className="sticky top-0 z-40 w-full border-b-[1.5px] border-slate-300/90 bg-white/92 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.08)] backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+          <Link
+            to="/"
+            aria-label={t('Campus Care home')}
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] sm:gap-2.5"
+          >
+            <BrandLogo className="h-7 w-auto sm:h-8" />
+            <span className="font-heading hidden text-base font-bold tracking-tight whitespace-nowrap text-[#0A192F] min-[370px]:inline sm:text-lg">
+              Campus Care
+            </span>
+          </Link>
 
-            <nav
-              aria-label={t('Main navigation')}
-              className="hidden items-center gap-6 lg:flex"
-            >
-              {PRIMARY_NAV.map(({ href, label }) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={(e) => handleAnchorClick(e, href)}
-                  className="font-sans whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-[#0A192F] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
-                >
-                  {t(label)}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-              <div
-                role="group"
-                aria-label={t('Language')}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border-[1.5px] border-slate-300/90 bg-white/95 px-2 py-1 text-xs font-semibold backdrop-blur-sm transition-colors hover:border-[#2563EB]/60"
+          <nav
+            aria-label={t('Main navigation')}
+            className="hidden items-center lg:flex lg:gap-5 xl:gap-7"
+          >
+            {PRIMARY_NAV.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                onClick={(e) => handleAnchorClick(e, href)}
+                className="font-sans shrink-0 whitespace-nowrap text-sm font-semibold text-slate-700 transition-colors hover:text-[#2563EB] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
               >
-                <button
-                  type="button"
-                  aria-pressed={lang === 'en'}
-                  onClick={() => setLang('en')}
-                  className={`rounded-full px-2 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
-                    lang === 'en'
-                      ? 'bg-[#EFF6FF] text-[#2563EB]'
-                      : 'text-[#64748B] hover:text-[#0A192F]'
-                  }`}
-                >
-                  EN
-                </button>
-                <span aria-hidden="true" className="text-slate-300">
-                  |
-                </span>
-                <button
-                  type="button"
-                  aria-pressed={lang === 'hi'}
-                  onClick={() => setLang('hi')}
-                  className={`rounded-full px-2 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
-                    lang === 'hi'
-                      ? 'bg-[#EFF6FF] text-[#2563EB]'
-                      : 'text-[#64748B] hover:text-[#0A192F]'
-                  }`}
-                >
-                  &#2361;&#2367;&#2306;
-                </button>
-              </div>
+                {t(label)}
+              </a>
+            ))}
+          </nav>
 
-              {!isAuthenticated ? (
-                <Link
-                  to="/login"
-                  className="font-sans hidden rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:inline-flex"
-                >
-                  {t('Sign In')}
-                </Link>
-              ) : null}
-
-              <Link
-                to={primaryCtaPath}
-                className="font-sans inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A192F] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-4"
-              >
-                <span>{t('Open Portal')}</span>
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </Link>
-
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <div
+              role="group"
+              aria-label={t('Language')}
+              className="inline-flex shrink-0 items-center gap-0.5 rounded-full border-[1.5px] border-slate-300/90 bg-white/95 px-1.5 py-0.5 text-xs font-semibold backdrop-blur-sm transition-colors hover:border-[#2563EB]/60 sm:gap-1 sm:px-2 sm:py-1"
+            >
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen((open) => !open)}
-                aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')}
-                aria-expanded={mobileMenuOpen}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-[1.5px] border-slate-300/90 bg-white text-slate-600 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden"
+                aria-pressed={lang === 'en'}
+                onClick={() => setLang('en')}
+                className={`whitespace-nowrap rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-2 ${
+                  lang === 'en'
+                    ? 'bg-[#EFF6FF] text-[#2563EB]'
+                    : 'text-[#64748B] hover:text-[#0A192F]'
+                }`}
               >
-                {mobileMenuOpen ? (
-                  <X aria-hidden="true" className="h-4 w-4" />
-                ) : (
-                  <Menu aria-hidden="true" className="h-4 w-4" />
-                )}
+                EN
+              </button>
+              <span aria-hidden="true" className="text-slate-300">
+                |
+              </span>
+              <button
+                type="button"
+                aria-pressed={lang === 'hi'}
+                onClick={() => setLang('hi')}
+                className={`whitespace-nowrap rounded-full px-1.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-2 ${
+                  lang === 'hi'
+                    ? 'bg-[#EFF6FF] text-[#2563EB]'
+                    : 'text-[#64748B] hover:text-[#0A192F]'
+                }`}
+              >
+                &#2361;&#2367;&#2306;
               </button>
             </div>
-          </div>
-        </div>
 
-        {/* Secondary Quick-Jump Sub-Bar */}
-        <div className="hidden border-b border-slate-300/80 bg-slate-50/85 backdrop-blur-sm md:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {t('Quick Jump')}
-            </span>
-            <nav
-              aria-label={t('Quick section jump')}
-              className="flex flex-wrap items-center gap-1.5"
+            {!isAuthenticated ? (
+              <Link
+                to="/login"
+                className="font-sans hidden shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-800 transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:inline-flex lg:px-3"
+              >
+                {t('Sign In')}
+              </Link>
+            ) : null}
+
+            <Link
+              to={primaryCtaPath}
+              className="font-sans inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A192F] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:min-h-10 sm:px-4 sm:py-2 sm:text-sm"
             >
-              {QUICK_JUMP_PILLS.map(({ href, label }) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={(e) => handleAnchorClick(e, href)}
-                  className="font-sans rounded-full border-[1.5px] border-slate-300/90 bg-white/95 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#2563EB]/75 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-                >
-                  {t(label)}
-                </a>
-              ))}
-            </nav>
+              <span>{t('Open Portal')}</span>
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-menu"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-slate-300/90 bg-white text-slate-600 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden"
+            >
+              {mobileMenuOpen ? (
+                <X aria-hidden="true" className="h-4 w-4" />
+              ) : (
+                <Menu aria-hidden="true" className="h-4 w-4" />
+              )}
+            </button>
           </div>
         </div>
 
         {/* Mobile Drawer Menu */}
         {mobileMenuOpen ? (
           <nav
-            aria-label={t('Main navigation')}
-            className="border-b-[1.5px] border-slate-300/95 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md lg:hidden"
+            id="mobile-nav-menu"
+            aria-label={t('Mobile navigation')}
+            className="border-t border-slate-200/90 border-b-[1.5px] border-b-slate-300/90 bg-white/98 px-4 py-3 shadow-lg backdrop-blur-md lg:hidden"
           >
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 sm:grid-cols-2">
               {QUICK_JUMP_PILLS.map(({ href, label }) => (
@@ -534,24 +510,24 @@ export default function LandingPage() {
                   key={href}
                   href={href}
                   onClick={(e) => handleAnchorClick(e, href)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0A192F]"
+                  className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#2563EB]"
                 >
                   {t(label)}
                 </a>
               ))}
               {!isAuthenticated ? (
-                <div className="mt-2 flex items-center gap-2 border-t border-slate-200/80 pt-3 sm:col-span-2">
+                <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3 sm:col-span-2">
                   <Link
                     to="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700"
+                    className="whitespace-nowrap rounded-xl border-[1.5px] border-slate-300/90 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:border-[#2563EB]/75 hover:text-[#2563EB]"
                   >
                     {t('Sign In')}
                   </Link>
                   <Link
                     to="/register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A192F] px-4 py-2 text-sm font-semibold text-white"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A192F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B]"
                   >
                     {t('Raise a Concern')}
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -563,11 +539,35 @@ export default function LandingPage() {
         ) : null}
       </header>
 
+      {/* Natural-Flow Secondary Quick-Jump Bar */}
+      <div className="relative z-30 hidden border-b border-slate-300/80 bg-slate-50/85 backdrop-blur-sm md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
+          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
+            {t('Quick Jump')}
+          </span>
+          <nav
+            aria-label={t('Quick section jump')}
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {QUICK_JUMP_PILLS.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                onClick={(e) => handleAnchorClick(e, href)}
+                className="font-sans whitespace-nowrap rounded-full border-[1.5px] border-slate-300/90 bg-white/95 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#2563EB]/75 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+              >
+                {t(label)}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+
       <main>
         {/* Hero + Interactive Workbench */}
         <section
           id="hero"
-          className="relative isolate scroll-mt-28 overflow-hidden bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14"
+          className="relative isolate scroll-mt-24 overflow-hidden bg-transparent px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column */}
@@ -802,7 +802,7 @@ export default function LandingPage() {
         {/* Section A — Choose Your Portal (3-Card Visual Grid) */}
         <section
           id="portals"
-          className="scroll-mt-28 border-t border-slate-200/80 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+          className="scroll-mt-24 border-t border-slate-200/80 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
         >
           <div className="mx-auto max-w-7xl">
             <header className="mb-8 max-w-2xl">
@@ -875,7 +875,7 @@ export default function LandingPage() {
         {/* Section B — How Campus Care Works in 3 Steps */}
         <section
           id="how-it-works"
-          className="scroll-mt-28 border-y border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
+          className="scroll-mt-24 border-y border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
         >
           <div className="mx-auto max-w-7xl">
             <header className="mb-8 max-w-2xl">
@@ -924,7 +924,7 @@ export default function LandingPage() {
         {/* Section C — Featured Campus Workflows (2x2 Studio Preview Grid) */}
         <section
           id="workflows"
-          className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+          className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
         >
           <div className="mx-auto max-w-7xl">
             <header className="mb-8 max-w-2xl">
@@ -987,7 +987,7 @@ export default function LandingPage() {
         {/* Section D — Built for Students & Administration (4-Column Strip) */}
         <section
           id="capabilities"
-          className="scroll-mt-28 border-y border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
+          className="scroll-mt-24 border-y border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
         >
           <div className="mx-auto max-w-7xl">
             <header className="mb-8 max-w-2xl">
@@ -1026,7 +1026,7 @@ export default function LandingPage() {
         {/* Section E — Role Permissions & Access Matrix */}
         <section
           id="access-matrix"
-          className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+          className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
         >
           <div className="mx-auto max-w-7xl">
             <header className="mb-8 max-w-2xl">
@@ -1102,7 +1102,7 @@ export default function LandingPage() {
         {/* Section F — FAQ Accordion */}
         <section
           id="faq"
-          className="scroll-mt-28 border-t border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
+          className="scroll-mt-24 border-t border-slate-200/80 bg-white/70 px-4 py-12 backdrop-blur-[2px] sm:px-6 sm:py-14 lg:px-8"
         >
           <div className="mx-auto max-w-4xl">
             <header className="mb-8 text-center">
