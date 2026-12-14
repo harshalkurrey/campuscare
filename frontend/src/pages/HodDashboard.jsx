@@ -273,7 +273,7 @@ export default function HodDashboard() {
                 `campus-care-hod-${(user?.department || 'dept').toLowerCase()}`
               )
             }
-            className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border-[1.5px] border-slate-300/90 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 disabled:opacity-50 sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" /><Tx>
             Export CSV
@@ -282,7 +282,7 @@ export default function HodDashboard() {
             type="button"
             onClick={fetchData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-300/90 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /><Tx>
             Refresh
@@ -322,7 +322,7 @@ export default function HodDashboard() {
 
       {/* Segmented View Switcher */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200/90 bg-slate-100/90 p-1 backdrop-blur-sm">
+        <div className="flex max-w-full flex-wrap rounded-xl border-[1.5px] border-slate-300/90 bg-slate-100/90 p-1 backdrop-blur-sm">
           <button
             type="button"
             onClick={() => setActiveView('queue')}
@@ -358,7 +358,7 @@ export default function HodDashboard() {
               `campus-care-hod-${(user?.department || 'dept').toLowerCase()}`
             )
           }
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:hidden"
+          className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 disabled:opacity-50 sm:hidden"
         >
           <Download className="h-3.5 w-3.5" /><Tx>
           Export CSV
@@ -397,8 +397,8 @@ export default function HodDashboard() {
       ) : (
         <>
           {staffWorkload.length > 0 ? (
-            <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-              <div className="flex items-center gap-2">
+            <section className="mt-6 rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-5 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+              <div className="flex items-center gap-2 border-b border-slate-200/90 pb-3">
                 <Users className="h-4 w-4 text-[#1D4ED8]" />
                 <h2 className="font-heading text-base font-bold tracking-tight text-slate-900 sm:text-lg"><Tx>
                   Department Handler Workload
@@ -408,7 +408,7 @@ export default function HodDashboard() {
                 {staffWorkload.map((member) => (
                   <div
                     key={member.id}
-                    className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5"
+                    className="flex items-center justify-between rounded-lg border-[1.5px] border-slate-300/85 bg-[#F8FAFC] px-3.5 py-2.5 transition-colors hover:border-[#2563EB]/75"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-slate-900">
@@ -432,8 +432,8 @@ export default function HodDashboard() {
             </section>
           ) : null}
 
-          <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-            <div className="space-y-3 border-b border-slate-200 px-5 py-4">
+          <section className="mt-6 overflow-hidden rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+            <div className="space-y-3 border-b border-slate-300/85 px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
@@ -449,7 +449,7 @@ export default function HodDashboard() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t('Search cases')}
-                    className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
+                    className="w-full rounded-lg border-[1.5px] border-slate-300/90 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
                   />
                 </label>
               </div>
@@ -484,7 +484,7 @@ export default function HodDashboard() {
                 }
               />
             ) : (
-              <div className="divide-y divide-slate-200">
+              <div className="divide-y divide-slate-200/90">
                 {filteredComplaints.map((c) => {
                   const draft = drafts[c.id] || {
                     assignedToId: c.assignedToId || '',
@@ -498,7 +498,7 @@ export default function HodDashboard() {
                     c.student.name === 'Protected Identity (Sensitive)';
 
                   return (
-                    <div key={c.id} className="p-5 transition-colors hover:bg-slate-50/40">
+                    <div key={c.id} className="p-5 transition-colors hover:bg-[#F8FAFC]/80">
                       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                         <div className="min-w-0 flex-1 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
@@ -554,7 +554,7 @@ export default function HodDashboard() {
                               onClick={() =>
                                 setDrawerState({ id: c.id, tab: 'overview' })
                               }
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                              className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50"
                             >
                               <Eye className="h-3.5 w-3.5" /><Tx>
                               Timeline
@@ -586,7 +586,7 @@ export default function HodDashboard() {
                           <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]">
                             Assign &amp; update
                           </summary>
-                          <div className="mt-3 grid w-full grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-12">
+                          <div className="mt-3 grid w-full grid-cols-1 gap-2.5 rounded-xl border-[1.5px] border-slate-300/85 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-12">
                           <div className="xl:col-span-5">
                             <label
                               htmlFor={`hod-staff-${c.id}`}

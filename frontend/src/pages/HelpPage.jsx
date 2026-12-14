@@ -50,10 +50,10 @@ const ROLE_SUMMARIES = [
 ];
 
 const SLA_POLICY_MATRIX = [
-  { priority: 'URGENT', target: '24 Hours', tone: 'border-red-200 bg-red-50 text-red-800' },
-  { priority: 'HIGH', target: '48 Hours', tone: 'border-orange-200 bg-orange-50 text-orange-800' },
-  { priority: 'NORMAL', target: '5 Days', tone: 'border-blue-200 bg-blue-50 text-blue-800' },
-  { priority: 'LOW', target: '7 Days', tone: 'border-slate-200 bg-slate-50 text-slate-700' },
+  { priority: 'URGENT', target: '24 Hours', tone: 'border-red-300 bg-red-50/90 text-red-800 hover:border-red-400' },
+  { priority: 'HIGH', target: '48 Hours', tone: 'border-orange-300 bg-orange-50/90 text-orange-800 hover:border-orange-400' },
+  { priority: 'NORMAL', target: '5 Days', tone: 'border-blue-300 bg-blue-50/90 text-blue-800 hover:border-[#2563EB]/75' },
+  { priority: 'LOW', target: '7 Days', tone: 'border-slate-300/90 bg-slate-50/95 text-slate-700 hover:border-[#2563EB]/75' },
 ];
 
 export default function HelpPage() {
@@ -64,7 +64,7 @@ export default function HelpPage() {
     >
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+          <div className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-5 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-colors hover:border-[#2563EB]/75">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F172A] text-white">
               <CheckCircle2 className="h-4 w-4 text-blue-600" />
             </div>
@@ -78,7 +78,7 @@ export default function HelpPage() {
             </Tx></p>
           </div>
 
-          <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+          <div className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-5 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-colors hover:border-[#2563EB]/75">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700">
               <Lock className="h-4 w-4" />
             </div>
@@ -90,7 +90,7 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+          <div className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-5 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-colors hover:border-[#2563EB]/75">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-700">
               <RotateCcw className="h-4 w-4" />
             </div>
@@ -104,8 +104,8 @@ export default function HelpPage() {
         </div>
 
         {/* SLA Priority Targets */}
-        <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-          <div className="flex items-center gap-2">
+        <section className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-6 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+          <div className="flex items-center gap-2 border-b border-slate-200/90 pb-3">
             <Clock className="h-4 w-4 text-[#1D4ED8]" />
             <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl"><Tx>
               Priority SLA Deadlines
@@ -115,7 +115,7 @@ export default function HelpPage() {
             {SLA_POLICY_MATRIX.map((row) => (
               <div
                 key={row.priority}
-                className={`rounded-xl border p-3.5 ${row.tone}`}
+                className={`rounded-xl border-[1.5px] p-3.5 transition-colors ${row.tone}`}
               >
                 <span className="font-mono text-xs font-bold uppercase tracking-wider">
                   {t(row.priority)}
@@ -129,8 +129,8 @@ export default function HelpPage() {
         </section>
 
         {/* All 12 Statuses Guide */}
-        <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-          <div className="flex items-center gap-2">
+        <section className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-6 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+          <div className="flex items-center gap-2 border-b border-slate-200/90 pb-3">
             <HelpCircle className="h-4 w-4 text-[#1D4ED8]" />
             <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
               <Tx>12 Complaint Lifecycle Statuses</Tx>
@@ -140,7 +140,7 @@ export default function HelpPage() {
             {STATUSES.map((status) => (
               <div
                 key={status}
-                className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-3.5"
+                className="rounded-lg border-[1.5px] border-slate-300/85 bg-[#F8FAFC]/95 p-3.5 transition-colors hover:border-[#2563EB]/75"
               >
                 <StatusBadge status={status} />
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -152,8 +152,8 @@ export default function HelpPage() {
         </section>
 
         {/* Role Matrix */}
-        <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-          <div className="flex items-center gap-2">
+        <section className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-6 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+          <div className="flex items-center gap-2 border-b border-slate-200/90 pb-3">
             <Users className="h-4 w-4 text-[#1D4ED8]" />
             <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl"><Tx>
               Role Responsibilities
@@ -163,13 +163,13 @@ export default function HelpPage() {
             {ROLE_SUMMARIES.map((item) => (
               <div
                 key={item.role}
-                className="rounded-lg border border-slate-200/90 bg-white/90 p-4"
+                className="rounded-lg border-[1.5px] border-slate-300/90 bg-white/95 p-4 transition-colors hover:border-[#2563EB]/75"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading text-base font-bold tracking-tight text-slate-900">
                     {t(item.title)}
                   </h3>
-                  <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
+                  <span className="rounded border border-slate-300/85 bg-slate-50 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
                     {item.role}
                   </span>
                 </div>
@@ -182,18 +182,18 @@ export default function HelpPage() {
         </section>
 
         {/* Supported Categories */}
-        <section className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-          <div className="flex items-center gap-2">
+        <section className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-6 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+          <div className="flex items-center gap-2 border-b border-slate-200/90 pb-3">
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
               {t('Supported Categories ({count})', { count: COMPLAINT_CATEGORIES.length })}
             </h2>
           </div>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {COMPLAINT_CATEGORIES.map((cat) => (
               <span
                 key={cat}
-                className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-slate-800"
+                className="rounded-lg border-[1.5px] border-slate-300/85 bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-[#2563EB]/70"
               >
                 {t(cat)}
               </span>

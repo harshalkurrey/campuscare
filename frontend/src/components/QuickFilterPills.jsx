@@ -60,12 +60,12 @@ export default function QuickFilterPills({
             key={opt.key}
             type="button"
             onClick={() => onChange(opt.key)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-2.5 py-1 text-xs font-semibold transition-all ${
               active
                 ? 'border-[#0A192F] bg-[#0A192F] text-white'
                 : isOverdueAlert
-                ? 'border-red-200 bg-red-50/70 text-red-700 hover:bg-red-100/70'
-                : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
+                ? 'border-red-300 bg-red-50/70 text-red-700 hover:border-red-400 hover:bg-red-100/70'
+                : 'border-slate-300/90 bg-white/95 text-slate-600 hover:border-[#2563EB]/75 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             <span>{t(opt.label)}</span>

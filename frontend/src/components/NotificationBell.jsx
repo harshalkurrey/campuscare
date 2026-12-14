@@ -105,10 +105,10 @@ export default function NotificationBell({ onSelectComplaintCode }) {
         onClick={handleToggle}
         aria-label={t('Open notifications')}
         aria-expanded={open}
-        className={`relative flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
+        className={`relative flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] transition-colors ${
           open
-            ? 'border-slate-300 bg-slate-100 text-slate-900'
-            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
+            ? 'border-[#2563EB]/75 bg-slate-100 text-slate-900'
+            : 'border-slate-300/90 bg-white/95 text-slate-600 hover:border-[#2563EB]/75 hover:bg-slate-50 hover:text-slate-900'
         }`}
       >
         <Bell className="h-4 w-4" />
@@ -120,8 +120,8 @@ export default function NotificationBell({ onSelectComplaintCode }) {
       </button>
 
       {open ? (
-        <div className="animate-modal-in fixed right-3 left-3 top-16 z-50 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg sm:absolute sm:top-11 sm:right-0 sm:left-auto sm:w-96">
-          <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/70 px-4 py-3">
+        <div className="animate-modal-in fixed right-3 left-3 top-16 z-50 overflow-hidden rounded-xl border-[1.5px] border-slate-300/95 bg-white/95 shadow-lg backdrop-blur-md sm:absolute sm:top-11 sm:right-0 sm:left-auto sm:w-96">
+          <div className="flex items-center justify-between border-b border-slate-300/85 bg-slate-50/70 px-4 py-3">
             <div>
               <h3 className="font-heading text-base font-bold tracking-tight text-slate-900"><Tx>
                 Notification Center
@@ -149,7 +149,7 @@ export default function NotificationBell({ onSelectComplaintCode }) {
             ) : null}
           </div>
 
-          <div className="max-h-96 divide-y divide-slate-100 overflow-y-auto">
+          <div className="max-h-96 divide-y divide-slate-200/90 overflow-y-auto">
             {loading && notifications.length === 0 ? (
               <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
                 <Loader2 className="h-4 w-4 animate-spin text-slate-700" /><Tx>

@@ -317,8 +317,8 @@ function PortalHeaderIllustration({ id }) {
 
   if (id === 'student-staff') {
     return (
-      <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
-        <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
+      <div className="border-b border-slate-300/85 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
+        <div className="rounded-xl border border-slate-300/90 bg-white p-3 shadow-2xs">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold text-slate-600">
               CC-2026-108
@@ -338,8 +338,8 @@ function PortalHeaderIllustration({ id }) {
 
   if (id === 'hod-dept') {
     return (
-      <div className="border-b border-slate-200/80 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
-        <div className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs">
+      <div className="border-b border-slate-300/85 bg-gradient-to-br from-[#EFF6FF]/90 to-[#F8FAFC] p-4">
+        <div className="rounded-xl border border-slate-300/90 bg-white p-3 shadow-2xs">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-mono font-semibold text-[#0A192F]">
               {t('Dept HOD')}
@@ -400,7 +400,7 @@ export default function LandingPage() {
     <div className="landing-workbench-shell min-h-screen overflow-x-clip bg-transparent text-[#0A192F]">
       {/* Dual-Tier Sticky Glass Navigation */}
       <header className="sticky top-0 z-40">
-        <div className="border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <div className="border-b-[1.5px] border-slate-300/90 bg-white/90 backdrop-blur-md">
           <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <Link
               to="/"
@@ -433,7 +433,7 @@ export default function LandingPage() {
               <div
                 role="group"
                 aria-label={t('Language')}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200/90 bg-white/95 px-2 py-1 text-xs font-semibold backdrop-blur-sm"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border-[1.5px] border-slate-300/90 bg-white/95 px-2 py-1 text-xs font-semibold backdrop-blur-sm transition-colors hover:border-[#2563EB]/60"
               >
                 <button
                   type="button"
@@ -486,7 +486,7 @@ export default function LandingPage() {
                 onClick={() => setMobileMenuOpen((open) => !open)}
                 aria-label={mobileMenuOpen ? t('Close menu') : t('Open menu')}
                 aria-expanded={mobileMenuOpen}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-[1.5px] border-slate-300/90 bg-white text-slate-600 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 hover:text-[#0A192F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden"
               >
                 {mobileMenuOpen ? (
                   <X aria-hidden="true" className="h-4 w-4" />
@@ -499,7 +499,7 @@ export default function LandingPage() {
         </div>
 
         {/* Secondary Quick-Jump Sub-Bar */}
-        <div className="hidden border-b border-slate-200/70 bg-slate-50/80 backdrop-blur-sm md:block">
+        <div className="hidden border-b border-slate-300/80 bg-slate-50/85 backdrop-blur-sm md:block">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
               {t('Quick Jump')}
@@ -513,7 +513,7 @@ export default function LandingPage() {
                   key={href}
                   href={href}
                   onClick={(e) => handleAnchorClick(e, href)}
-                  className="font-sans rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                  className="font-sans rounded-full border-[1.5px] border-slate-300/90 bg-white/95 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#2563EB]/75 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
                   {t(label)}
                 </a>
@@ -526,7 +526,7 @@ export default function LandingPage() {
         {mobileMenuOpen ? (
           <nav
             aria-label={t('Main navigation')}
-            className="border-b border-slate-200/90 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md lg:hidden"
+            className="border-b-[1.5px] border-slate-300/95 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md lg:hidden"
           >
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 sm:grid-cols-2">
               {QUICK_JUMP_PILLS.map(({ href, label }) => (
@@ -572,7 +572,7 @@ export default function LandingPage() {
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column */}
             <div className="min-w-0 lg:col-span-6">
-              <p className="font-mono inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#2563EB] backdrop-blur-sm">
+              <p className="font-mono inline-flex max-w-full items-center gap-1.5 rounded-full border-[1.5px] border-[#2563EB]/30 bg-[#EFF6FF]/95 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#2563EB] backdrop-blur-sm">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
                 <span>{t('VERIFIED CAMPUS GRIEVANCE SYSTEM')}</span>
               </p>
@@ -602,7 +602,7 @@ export default function LandingPage() {
                 <a
                   href="#workflows"
                   onClick={(e) => handleAnchorClick(e, '#workflows')}
-                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#0A192F] backdrop-blur-sm transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                  className="font-sans inline-flex items-center justify-center gap-2 rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 px-6 py-3.5 text-sm font-semibold text-[#0A192F] backdrop-blur-sm transition-colors hover:border-[#2563EB]/75 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
                   <span>{t('Explore Workflows')}</span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -610,9 +610,12 @@ export default function LandingPage() {
               </div>
 
               {/* 3-Column Architectural Strip */}
-              <dl className="mt-6 grid grid-cols-3 gap-2.5 border-t border-slate-200/80 pt-5 sm:gap-4">
+              <dl className="mt-6 grid grid-cols-1 gap-2.5 border-t border-slate-200/80 pt-5 sm:grid-cols-3 sm:gap-3">
                 {HERO_ARCHITECTURAL_METRICS.map((item) => (
-                  <div key={item.key} className="min-w-0">
+                  <div
+                    key={item.key}
+                    className="min-w-0 rounded-xl border-[1.5px] border-slate-300/90 bg-white/90 px-3.5 py-2.5 backdrop-blur-sm transition-colors hover:border-[#2563EB]/70"
+                  >
                     <dt className="font-heading text-sm font-bold text-[#0A192F] sm:text-base">
                       {item.literal ? item.key : t(item.key)}
                     </dt>
@@ -632,9 +635,9 @@ export default function LandingPage() {
                   className="animate-hero-glow pointer-events-none absolute top-1/2 left-1/2 -z-10 h-5/6 w-5/6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(37,99,235,0.14)_0%,rgba(59,130,246,0.06)_50%,transparent_75%)] blur-2xl"
                 />
 
-                <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.10)] backdrop-blur-md sm:p-6">
+                <div className="rounded-2xl border-[1.5px] border-slate-300/95 bg-white/95 p-5 shadow-[0_18px_45px_-15px_rgba(15,23,42,0.10)] backdrop-blur-md transition-colors hover:border-[#2563EB]/60 sm:p-6">
                   {/* Interactive Scenario Selector Pills */}
-                  <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200/80 pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-300/80 pb-4">
                     <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                       {t('Interactive Workbench')}
                     </span>
@@ -652,10 +655,10 @@ export default function LandingPage() {
                             role="tab"
                             aria-selected={selected}
                             onClick={() => setActiveScenarioIdx(idx)}
-                            className={`font-sans rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                            className={`font-sans rounded-full border-[1.5px] px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
                               selected
                                 ? 'border-[#2563EB] bg-[#2563EB] text-white'
-                                : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-[#2563EB]/40 hover:text-[#0A192F]'
+                                : 'border-slate-300/90 bg-slate-50 text-slate-600 hover:border-[#2563EB]/70 hover:text-[#0A192F]'
                             }`}
                           >
                             {t(scenario.tabLabel)}
@@ -687,7 +690,7 @@ export default function LandingPage() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 px-3.5 py-2.5">
+                      <div className="rounded-xl border border-slate-300/85 bg-[#F8FAFC]/95 px-3.5 py-2.5">
                         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                           {t('Category')}
                         </p>
@@ -695,7 +698,7 @@ export default function LandingPage() {
                           {t(activeCase.category)}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 px-3.5 py-2.5">
+                      <div className="rounded-xl border border-slate-300/85 bg-[#F8FAFC]/95 px-3.5 py-2.5">
                         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                           {t('Assigned Authority')}
                         </p>
@@ -706,7 +709,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* 4-Node Cobalt Timeline */}
-                    <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/90 p-3.5">
+                    <div className="rounded-xl border border-slate-300/85 bg-[#F8FAFC]/95 p-3.5">
                       <p className="font-mono flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
                         <History aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
                         {t('Resolution Progress')}
@@ -765,7 +768,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Official Remark Box */}
-                    <div className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/75 px-3.5 py-3">
+                    <div className="rounded-xl border border-slate-300/85 bg-[#F8FAFC]/95 px-3.5 py-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0A192F]">
                           <MessageSquare aria-hidden="true" className="h-3.5 w-3.5 text-[#2563EB]" />
@@ -780,7 +783,7 @@ export default function LandingPage() {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-end border-t border-slate-200/80 pt-3">
+                    <div className="flex items-center justify-end border-t border-slate-300/80 pt-3">
                       <Link
                         to={portalPath}
                         className="font-sans inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
@@ -799,7 +802,7 @@ export default function LandingPage() {
         {/* Section A — Choose Your Portal (3-Card Visual Grid) */}
         <section
           id="portals"
-          className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+          className="scroll-mt-28 border-t border-slate-200/80 px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
         >
           <div className="mx-auto max-w-7xl">
             <header className="mb-8 max-w-2xl">
@@ -822,13 +825,13 @@ export default function LandingPage() {
                 return (
                   <article
                     key={card.id}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-md transition-all hover:border-[#2563EB]/50 hover:shadow-[0_14px_34px_-20px_rgba(37,99,235,0.3)]"
+                    className="group flex flex-col overflow-hidden rounded-2xl border-[1.5px] border-slate-300/90 bg-white/95 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-all duration-200 hover:border-[#2563EB]/75 hover:shadow-[0_12px_28px_-10px_rgba(37,99,235,0.14)]"
                   >
                     <PortalHeaderIllustration id={card.id} />
 
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-[#EFF6FF] text-[#2563EB]">
                           <Icon aria-hidden="true" className="h-4 w-4" />
                         </span>
                         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -847,7 +850,7 @@ export default function LandingPage() {
                         {card.chips.map((chip) => (
                           <span
                             key={chip}
-                            className="font-mono rounded-md border border-slate-200/80 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-600"
+                            className="font-mono rounded-md border border-slate-300/85 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-600"
                           >
                             {t(chip)}
                           </span>
@@ -895,13 +898,13 @@ export default function LandingPage() {
                 return (
                   <article
                     key={step.badge}
-                    className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md sm:p-6"
+                    className="rounded-2xl border-[1.5px] border-slate-300/90 bg-white/95 p-5 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-all duration-200 hover:border-[#2563EB]/75 hover:shadow-[0_12px_28px_-10px_rgba(37,99,235,0.14)] sm:p-6"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-1 text-xs font-semibold tracking-wider text-[#2563EB]">
                         {t(step.badge)}
                       </span>
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-[#0A192F]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300/85 bg-slate-50 text-[#0A192F]">
                         <Icon aria-hidden="true" className="h-4 w-4" />
                       </span>
                     </div>
@@ -944,10 +947,10 @@ export default function LandingPage() {
                 return (
                   <article
                     key={wf.code}
-                    className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md transition-all hover:border-[#2563EB]/40 sm:p-6"
+                    className="overflow-hidden rounded-2xl border-[1.5px] border-slate-300/90 bg-white/95 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-all duration-200 hover:border-[#2563EB]/75 hover:shadow-[0_12px_28px_-10px_rgba(37,99,235,0.14)]"
                   >
                     {/* Studio Schema Header */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/90 bg-[#F8FAFC] px-5 py-3">
                       <span className="font-mono text-xs font-semibold text-[#2563EB]">
                         {t(wf.code)}
                       </span>
@@ -961,8 +964,8 @@ export default function LandingPage() {
                       </div>
                     </div>
 
-                    <div className="mt-4 flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
+                    <div className="flex items-start gap-3 p-5 sm:p-6">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-[#EFF6FF] text-[#2563EB]">
                         <Icon aria-hidden="true" className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
@@ -1002,9 +1005,9 @@ export default function LandingPage() {
                 return (
                   <article
                     key={cap.title}
-                    className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 backdrop-blur-md"
+                    className="rounded-2xl border-[1.5px] border-slate-300/90 bg-white/95 p-5 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-all duration-200 hover:border-[#2563EB]/75 hover:shadow-[0_12px_28px_-10px_rgba(37,99,235,0.14)]"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-[#EFF6FF] text-[#2563EB]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-[#EFF6FF] text-[#2563EB]">
                       <Icon aria-hidden="true" className="h-5 w-5" />
                     </span>
                     <h3 className="font-heading mt-4 text-lg font-bold tracking-tight text-[#0A192F] sm:text-xl">
@@ -1040,10 +1043,10 @@ export default function LandingPage() {
               </p>
             </header>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/95 shadow-xs backdrop-blur-md">
+            <div className="overflow-x-auto rounded-2xl border-[1.5px] border-slate-300/95 bg-white/95 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
               <table className="w-full min-w-[600px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200/80 bg-[#F8FAFC]">
+                  <tr className="border-b border-slate-300/85 bg-[#F8FAFC]">
                     <th className="font-mono px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('Capability')}
                     </th>
@@ -1058,11 +1061,11 @@ export default function LandingPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/70">
+                <tbody className="divide-y divide-slate-200/90">
                   {ACCESS_MATRIX_ROWS.map((row) => (
                     <tr
                       key={row.capability}
-                      className="transition-colors hover:bg-slate-50/70"
+                      className="transition-colors hover:bg-[#F8FAFC]"
                     >
                       <td className="font-sans px-5 py-3.5 font-medium text-[#0A192F]">
                         {t(row.capability)}
@@ -1118,7 +1121,7 @@ export default function LandingPage() {
                 return (
                   <article
                     key={item.question}
-                    className="rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-md"
+                    className="overflow-hidden rounded-2xl border-[1.5px] border-slate-300/90 bg-white/95 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md transition-colors hover:border-[#2563EB]/75"
                   >
                     <h3>
                       <button
@@ -1129,7 +1132,7 @@ export default function LandingPage() {
                         className="font-sans flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                       >
                         <span>{t(item.question)}</span>
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#2563EB]">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-300/85 bg-slate-50 text-[#2563EB]">
                           {expanded ? (
                             <Minus aria-hidden="true" className="h-3.5 w-3.5" />
                           ) : (
@@ -1139,7 +1142,7 @@ export default function LandingPage() {
                       </button>
                     </h3>
                     <div id={answerId} hidden={!expanded}>
-                      <p className="font-sans border-t border-slate-100 px-5 py-3.5 text-sm leading-relaxed text-slate-600">
+                      <p className="font-sans border-t border-slate-200/90 px-5 py-3.5 text-sm leading-relaxed text-slate-600">
                         {t(item.answer)}
                       </p>
                     </div>

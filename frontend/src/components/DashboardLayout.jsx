@@ -119,7 +119,7 @@ export default function DashboardLayout({
 
   const sidebarContent = (
     <div className="dashboard-sidebar-content flex h-full flex-col bg-transparent text-[#0A192F]">
-      <div className="flex items-center justify-between border-b border-slate-200/90 px-5 py-4">
+      <div className="flex items-center justify-between border-b-[1.5px] border-slate-300/85 px-5 py-4">
         <Link to={homePath} className="flex min-w-0 items-center">
           <BrandLogo className="h-10 w-auto max-w-[174px]" />
         </Link>
@@ -164,8 +164,8 @@ export default function DashboardLayout({
         </div>
       </nav>
 
-      <div className="border-t border-[#E2E8F0] p-4">
-        <div className="flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+      <div className="border-t-[1.5px] border-slate-300/85 p-4">
+        <div className="flex items-center gap-3 rounded-lg border-[1.5px] border-slate-300/90 bg-[#F8FAFC] p-3">
           {user?.avatarUrl ? (
             <img
               src={user.avatarUrl}
@@ -186,14 +186,14 @@ export default function DashboardLayout({
         </div>
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <RoleBadge role={user?.role} />
-          <span className="font-mono rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-xs font-medium text-[#475569]">
+          <span className="font-mono rounded-md border border-slate-300/85 bg-white px-2 py-0.5 text-xs font-medium text-[#475569]">
             {t(user?.department || 'Central')}
           </span>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-semibold text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0A192F]"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-3 py-2 text-sm font-semibold text-[#475569] transition-colors hover:border-[#2563EB]/75 hover:bg-[#F8FAFC] hover:text-[#0A192F]"
         >
           <LogOut className="h-3.5 w-3.5" />{t('Sign Out')}
         </button>
@@ -204,7 +204,7 @@ export default function DashboardLayout({
   return (
     <div className="dashboard-shell flex min-h-screen overflow-x-clip bg-transparent text-[#0A192F]">
       {/* Fixed Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200/90 bg-white/90 backdrop-blur-md lg:block">
+      <aside className="hidden w-64 shrink-0 border-r-[1.5px] border-slate-300/90 bg-white/95 backdrop-blur-md lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -215,7 +215,7 @@ export default function DashboardLayout({
             className="fixed inset-0 bg-[#0A192F]/30 backdrop-blur-[2px]"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] shrink-0 border-r border-slate-200/90 bg-white/90 shadow-xl backdrop-blur-md">
+          <aside className="relative z-10 w-72 max-w-[85vw] shrink-0 border-r-[1.5px] border-slate-300/90 bg-white/95 shadow-xl backdrop-blur-md">
             {sidebarContent}
           </aside>
         </div>
@@ -223,13 +223,13 @@ export default function DashboardLayout({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b-[1.5px] border-slate-300/90 bg-white/95 backdrop-blur-md">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="shrink-0 rounded-lg border border-slate-200/90 bg-white/90 p-2 text-[#475569] hover:bg-[#F8FAFC] lg:hidden"
+                className="shrink-0 rounded-lg border-[1.5px] border-slate-300/90 bg-white/95 p-2 text-[#475569] transition-colors hover:border-[#2563EB]/75 hover:bg-[#F8FAFC] lg:hidden"
                 aria-label={t('Open navigation menu')}
               >
                 <Menu className="h-5 w-5" />
@@ -257,7 +257,7 @@ export default function DashboardLayout({
               <Link
                 to="/profile"
                 aria-label={t('Open profile settings for {role}', { role: t(ROLE_LABELS[user?.role] || '') })}
-                className="flex items-center gap-1.5 rounded-lg transition-colors hover:bg-[#F8FAFC] sm:gap-2.5 sm:border sm:border-slate-200/90 sm:bg-white/90 sm:px-2.5 sm:py-1.5"
+                className="flex items-center gap-1.5 rounded-lg transition-colors hover:bg-[#F8FAFC] sm:gap-2.5 sm:border-[1.5px] sm:border-slate-300/90 sm:bg-white/95 sm:px-2.5 sm:py-1.5 sm:hover:border-[#2563EB]/75"
               >
                 <div className="hidden text-right lg:block">
                   <p className="text-sm font-semibold text-[#0A192F]">

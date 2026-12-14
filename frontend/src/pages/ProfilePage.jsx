@@ -60,8 +60,8 @@ export default function ProfilePage() {
       title="Profile Settings"
     >
       <div className="mx-auto max-w-2xl space-y-6">
-        <div className="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-          <div className="flex flex-wrap items-center gap-4 border-b border-slate-200 pb-5">
+        <div className="rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 p-6 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+          <div className="flex flex-wrap items-center gap-4 border-b border-slate-300/85 pb-5">
             {user?.avatarUrl ? (
               <img
                 src={user.avatarUrl}
@@ -89,7 +89,7 @@ export default function ProfilePage() {
               <p className="break-all text-sm text-slate-600">{user?.email}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <RoleBadge role={user?.role} />
-                <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700">
+                <span className="rounded-md border border-slate-300/85 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700">
                   {t(user?.department || 'Central Administration')}
                 </span>
               </div>
@@ -195,7 +195,7 @@ export default function ProfilePage() {
               />
             </div>
 
-            <div className="flex justify-end border-t border-slate-200 pt-4">
+            <div className="flex justify-end border-t border-slate-300/85 pt-4">
               <button
                 type="submit"
                 disabled={saving}

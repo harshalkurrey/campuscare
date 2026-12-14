@@ -457,8 +457,8 @@ export default function StudentDashboard() {
       ) : null}
 
       {/* My Complaints Section */}
-      <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
-        <div className="space-y-3 border-b border-slate-200 px-5 py-4">
+      <section className="mt-6 overflow-hidden rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
+        <div className="space-y-3 border-b border-slate-300/85 px-5 py-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
@@ -475,7 +475,7 @@ export default function StudentDashboard() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t('Search complaints')}
-                  className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
+                  className="w-full rounded-lg border-[1.5px] border-slate-300/90 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-hidden"
                 />
               </label>
 
@@ -483,7 +483,7 @@ export default function StudentDashboard() {
                 type="button"
                 onClick={fetchComplaints}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 disabled:opacity-60"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -541,9 +541,9 @@ export default function StudentDashboard() {
         ) : (
           <>
             {/* Mobile & Small Tablet Cards */}
-            <div className="divide-y divide-slate-200 md:hidden">
+            <div className="divide-y divide-slate-200/90 md:hidden">
               {filteredComplaints.map((c) => (
-                <article key={c.id} className="space-y-3 p-4">
+                <article key={c.id} className="space-y-3 p-4 transition-colors hover:bg-[#F8FAFC]/80">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="tabular-nums font-mono text-xs font-bold text-slate-900">
@@ -604,7 +604,7 @@ export default function StudentDashboard() {
                       onClick={() =>
                         setDrawerState({ id: c.id, tab: 'conversation' })
                       }
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700"
+                      className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75"
                     >
                       <MessageSquare className="h-3.5 w-3.5" /><Tx>
                       Chat
@@ -628,8 +628,8 @@ export default function StudentDashboard() {
 
             {/* Laptop & Desktop Table */}
             <div className="hidden overflow-x-auto md:block">
-              <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <table className="min-w-full divide-y divide-slate-200/90 text-left text-sm">
+                <thead className="border-b border-slate-300/85 bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="px-5 py-3"><Tx>Code &amp; Keys</Tx></th>
                     <th className="px-5 py-3"><Tx>Complaint</Tx></th>
@@ -639,11 +639,11 @@ export default function StudentDashboard() {
                     <th className="px-5 py-3 text-right"><Tx>Actions</Tx></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 bg-white/60">
+                <tbody className="divide-y divide-slate-200/90 bg-white/80">
                   {filteredComplaints.map((c) => (
                     <tr
                       key={c.id}
-                      className="align-top transition-colors hover:bg-slate-50/80"
+                      className="align-top transition-colors hover:bg-[#F8FAFC]"
                     >
                       <td className="whitespace-nowrap px-5 py-4">
                         <span className="tabular-nums block font-mono text-xs font-bold text-slate-900">
@@ -727,7 +727,7 @@ export default function StudentDashboard() {
                             onClick={() =>
                               setDrawerState({ id: c.id, tab: 'conversation' })
                             }
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50"
                           >
                             <MessageSquare className="h-3.5 w-3.5" /><Tx>
                             Chat
@@ -763,8 +763,8 @@ export default function StudentDashboard() {
           aria-modal="true"
           aria-labelledby="new-complaint-modal-title"
         >
-          <div className="animate-modal-in max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+          <div className="animate-modal-in max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-[1.5px] border-slate-300/95 bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-slate-300/85 px-6 py-4">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-mono tabular-nums rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-bold text-[#1D4ED8]">
@@ -1028,7 +1028,7 @@ export default function StudentDashboard() {
                   </div>
                 ) : null}
 
-                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div className="space-y-3 rounded-xl border-[1.5px] border-slate-300/90 bg-slate-50 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-500"><Tx>
                       Submission Summary

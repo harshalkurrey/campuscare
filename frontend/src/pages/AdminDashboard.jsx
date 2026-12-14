@@ -278,7 +278,7 @@ export default function AdminDashboard() {
             onClick={() =>
               exportComplaintsToCsv(filteredComplaints, 'campus-care-admin-report')
             }
-            className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border-[1.5px] border-slate-300/90 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 disabled:opacity-50 sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" /><Tx>
             Export CSV
@@ -287,7 +287,7 @@ export default function AdminDashboard() {
             type="button"
             onClick={fetchData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-300/90 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /><Tx>
             Refresh
@@ -334,7 +334,7 @@ export default function AdminDashboard() {
 
       {/* Segmented View Switcher */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200/90 bg-slate-100/90 p-1 backdrop-blur-sm">
+        <div className="flex max-w-full flex-wrap rounded-xl border-[1.5px] border-slate-300/90 bg-slate-100/90 p-1 backdrop-blur-sm">
           <button
             type="button"
             onClick={() => setActiveView('queue')}
@@ -367,7 +367,7 @@ export default function AdminDashboard() {
           onClick={() =>
             exportComplaintsToCsv(filteredComplaints, 'campus-care-admin-report')
           }
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:hidden"
+          className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50 disabled:opacity-50 sm:hidden"
         >
           <Download className="h-3.5 w-3.5" /><Tx>
           Export CSV
@@ -394,7 +394,7 @@ export default function AdminDashboard() {
       ) : null}
 
       {/* Filter Toolbar */}
-      <div className="mt-6 space-y-3 rounded-xl border border-slate-200/90 bg-white/90 px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+      <div className="mt-6 space-y-3 rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 px-5 py-4 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <h2 className="font-heading text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
@@ -412,7 +412,7 @@ export default function AdminDashboard() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('Search code, title, student...')}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:bg-white focus:outline-hidden"
+                className="w-full rounded-lg border-[1.5px] border-slate-300/90 bg-slate-50/70 py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:bg-white focus:outline-hidden"
               />
             </div>
 
@@ -420,7 +420,7 @@ export default function AdminDashboard() {
               aria-label={t('Filter by Department')}
               value={departmentFilter}
               onChange={(e) => setDepartmentFilter(e.target.value)}
-              className="ui-select w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden sm:w-auto"
+              className="ui-select w-full rounded-lg border-[1.5px] border-slate-300/90 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden sm:w-auto"
             >
               <option value="ALL"><Tx>All Departments</Tx></option>
               {availableDepartments.map((dept) => (
@@ -434,7 +434,7 @@ export default function AdminDashboard() {
               aria-label={t('Filter by Priority')}
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="ui-select w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden sm:w-auto"
+              className="ui-select w-full rounded-lg border-[1.5px] border-slate-300/90 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden sm:w-auto"
             >
               <option value="ALL"><Tx>All Priorities</Tx></option>
               {PRIORITIES.map((p) => (
@@ -472,7 +472,7 @@ export default function AdminDashboard() {
           />
         </div>
       ) : (
-        <section className="mt-6 rounded-xl border border-slate-200/90 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md">
+        <section className="mt-6 overflow-hidden rounded-xl border-[1.5px] border-slate-300/90 bg-white/95 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] backdrop-blur-md">
           {loading ? (
             <CardListSkeleton count={3} />
           ) : filteredComplaints.length === 0 ? (
@@ -493,7 +493,7 @@ export default function AdminDashboard() {
               }
             />
           ) : (
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-slate-200/90">
               {filteredComplaints.map((c) => {
                 const draft = drafts[c.id] || {
                   department: c.department,
@@ -506,7 +506,7 @@ export default function AdminDashboard() {
                 const isSaving = savingId === c.id;
 
                 return (
-                  <div key={c.id} className="p-5 transition-colors hover:bg-slate-50/40">
+                  <div key={c.id} className="p-5 transition-colors hover:bg-[#F8FAFC]/80">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
@@ -545,7 +545,7 @@ export default function AdminDashboard() {
                             onClick={() =>
                               setDrawerState({ id: c.id, tab: 'overview' })
                             }
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-slate-300/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB]/75 hover:bg-slate-50"
                           >
                             <Eye className="h-3.5 w-3.5" /><Tx>
                             Timeline
@@ -592,7 +592,7 @@ export default function AdminDashboard() {
                       <summary className="cursor-pointer text-xs font-semibold text-[#2563EB]"><Tx>
                         Update complaint
                       </Tx></summary>
-                      <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-12">
+                      <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border-[1.5px] border-slate-300/85 bg-[#F8FAFC] p-3.5 sm:grid-cols-2 lg:grid-cols-12">
                       <div className="lg:col-span-3">
                         <label
                           htmlFor={`admin-dept-${c.id}`}
